@@ -185,6 +185,14 @@ typedef enum {
     VB_BE_NEAR_DOOR,
 
     // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*EnBigpo` (the summoned Big Poe whose flames have all been found)
+    VB_BIG_POE_APPEAR_AFTER_FLAME_HUNT,
+
+    // #### `result`
     // ##### In `func_80A25D28`, for `*ObjIceblock`:
     // ```c
     // this->unk_26E[sp30] >= 11
@@ -1467,6 +1475,15 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // (this->unk_1E2 == 0) && (GET_PLAYER_FORM == PLAYER_FORM_HUMAN) &&
+    // (GET_CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_HERO)
+    // ```
+    // #### `args`
+    // - `*EnRr`
+    VB_LIKE_LIKE_STEAL_SHIELD,
+
+    // #### `result`
+    // ```c
     // play->actorCtx.actorLists[ACTORCAT_EXPLOSIVES].length >= 3
     // ```
     // #### `args`
@@ -2104,6 +2121,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // !(this->flags & EN_RD_FLAG_CANNOT_FREEZE_PLAYER)
+    // ```
+    // #### `args`
+    // - `*EnRd`
+    VB_REDEAD_FREEZE_PLAYER,
+
+    // #### `result`
+    // ```c
     // true
     // ```
     // #### `args`
@@ -2444,6 +2469,16 @@ typedef enum {
     // #### `args`
     // - None
     VB_STONE_HEISHI_SET_ACTION,
+
+    // #### `result`
+    // ```c
+    // (enemy->home.pos.x == fairy->home.pos.x) && (enemy->home.pos.y == fairy->home.pos.y) &&
+    //     (enemy->home.pos.z == fairy->home.pos.z)
+    // ```
+    // #### `args`
+    // - `*Actor` (the Stray Fairy looking for its host)
+    // - `*Actor` (the enemy being considered)
+    VB_STRAY_FAIRY_IS_HELD_BY_ENEMY,
 
     // #### `result`
     // ```c
