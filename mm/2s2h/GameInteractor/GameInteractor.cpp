@@ -67,6 +67,10 @@ void GameInteractor_ExecuteAfterEndOfCycleSave() {
     GameInteractor::Instance->ExecuteHooks<GameInteractor::AfterEndOfCycleSave>();
 }
 
+void GameInteractor_ExecuteAfterOwlSave() {
+    GameInteractor::Instance->ExecuteHooks<GameInteractor::AfterOwlSave>();
+}
+
 void GameInteractor_ExecuteBeforeMoonCrash() {
     GameInteractor::Instance->ExecuteHooks<GameInteractor::BeforeMoonCrash>();
 }
@@ -92,6 +96,10 @@ void GameInteractor_ExecuteOnSceneInit(s16 sceneId, s8 spawnNum) {
     GameInteractor::Instance->ExecuteHooks<GameInteractor::OnSceneInit>(sceneId, spawnNum);
     GameInteractor::Instance->ExecuteHooksForID<GameInteractor::OnSceneInit>(sceneId, sceneId, spawnNum);
     GameInteractor::Instance->ExecuteHooksForFilter<GameInteractor::OnSceneInit>(sceneId, spawnNum);
+}
+
+void GameInteractor_ExecuteOnSceneSpawnActors() {
+    GameInteractor::Instance->ExecuteHooks<GameInteractor::OnSceneSpawnActors>();
 }
 
 void GameInteractor_ExecuteOnRoomInit(s16 sceneId, s8 roomNum) {
@@ -206,6 +214,10 @@ void GameInteractor_ExecuteOnActorEntryHalfDaysBits(ActorEntry* actorEntry, s32*
     GameInteractor::Instance->ExecuteHooksForID<GameInteractor::OnActorEntryHalfDaysBits>(actorEntry->id & 0x1FFF,
                                                                                           actorEntry, halfDaysBits);
     GameInteractor::Instance->ExecuteHooksForFilter<GameInteractor::OnActorEntryHalfDaysBits>(actorEntry, halfDaysBits);
+}
+
+void GameInteractor_ExecuteOnPlayerSfx(u16 sfxId) {
+    GameInteractor::Instance->ExecuteHooks<GameInteractor::OnPlayerSfx>(sfxId);
 }
 
 void GameInteractor_ExecuteOnSceneFlagSet(s16 sceneId, FlagType flagType, u32 flag) {
