@@ -374,7 +374,7 @@ static void DrawTelescopeStar(Gfx** gfxP, PlayState* play, s32 starNum, Vec3f* p
     *gfxP = gfx;
 }
 
-static void OnSkyboxStarsCount(s32* count) {
+static void UpdateSkyboxStarsCount(s32* count) {
     f32 multiplier;
 
     // Once per frame, so the star loop never touches the config
