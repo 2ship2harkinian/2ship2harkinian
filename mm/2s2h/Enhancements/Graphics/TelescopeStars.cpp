@@ -436,7 +436,7 @@ static bool StarFieldEnabled() {
 }
 
 static void RegisterTelescopeStars() {
-    COND_HOOK(OnSkyboxStarsCount, StarFieldEnabled(), OnSkyboxStarsCount);
+    COND_HOOK(OnSkyboxStarsCount, StarFieldEnabled(), UpdateSkyboxStarsCount);
     COND_HOOK(OnSkyboxStarsPrepare, StarFieldEnabled(), OnSkyboxStarsPrepare);
 }
 
