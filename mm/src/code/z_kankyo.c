@@ -25,6 +25,7 @@ typedef struct {
 #include "global.h"
 #include "sys_cfb.h"
 #include "BenPort.h"
+#include "2s2h/GameInteractor/GameInteractor.h"
 #include "objects/gameplay_keep/gameplay_keep.h"
 #include "objects/gameplay_field_keep/gameplay_field_keep.h"
 
@@ -3299,9 +3300,13 @@ void Environment_DrawSkyboxStarsImpl(PlayState* play, Gfx** gfxP) {
     Vec3f* posPtr;
     s32 pad[2];
     f32(*viewProjectionMtxF)[4];
+    // 2S2H [Enhancement] Per star state handed to the skybox star hook
+    SkyboxStarDraw starDraw;
 
     gfx = *gfxP;
     negateY = Environment_IsSceneUpsideDown(play);
+    // 2S2H [Enhancement] A hook may scale up how many stars are drawn
+    GameInteractor_ExecuteOnSkyboxStarsCount(&sEnvSkyboxNumStars);
 
     Matrix_MtxToMtxF(play->view.viewingPtr, &play->billboardMtxF);
     Matrix_MtxToMtxF(&play->view.projection, &play->viewProjectionMtxF);
@@ -3386,6 +3391,18 @@ void Environment_DrawSkyboxStarsImpl(PlayState* play, Gfx** gfxP) {
             Color_RGBA8 color = D_801DD900[phi_v1 % ARRAY_COUNTU(D_801DD900)];
             gDPSetPrimColor(gfx++, 0, 0, color.r, color.g, color.b, color.a);
             phi_v1++;
+        }
+
+        // 2S2H [Enhancement] A hook may draw this star instead, or stop the loop
+        starDraw = SKYBOX_STAR_DRAW_VANILLA;
+        GameInteractor_ExecuteOnSkyboxStarsPrepare(&gfx, play, i, &pos, imgWidth, D_801F4F28, &starDraw);
+
+        if (starDraw == SKYBOX_STAR_DRAW_STOP) {
+            break;
+        }
+
+        if (starDraw == SKYBOX_STAR_DRAW_OVERRIDE) {
+            continue;
         }
 
         posPtr = &pos;

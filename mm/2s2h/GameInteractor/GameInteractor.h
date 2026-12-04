@@ -15,6 +15,13 @@ extern "C" {
 
 #include "GameInteractor_VanillaBehavior.h"
 
+// Outcome of the skybox star hook, telling the caller whether it still owns the draw
+typedef enum SkyboxStarDraw {
+    /* 0 */ SKYBOX_STAR_DRAW_VANILLA,  // draw it the vanilla way
+    /* 1 */ SKYBOX_STAR_DRAW_OVERRIDE, // the star was already drawn
+    /* 2 */ SKYBOX_STAR_DRAW_STOP      // out of display list budget, stop drawing stars
+} SkyboxStarDraw;
+
 typedef enum {
     FLAG_NONE,
     FLAG_WEEK_EVENT_REG,
@@ -514,6 +521,9 @@ void GameInteractor_ExecuteOnRoomInit(s16 sceneId, s8 roomNum);
 void GameInteractor_ExecuteAfterRoomSceneCommands(s16 sceneId, s8 roomNum);
 void GameInteractor_ExecuteOnPlayDrawWorldStart();
 void GameInteractor_ExecuteOnPlayDrawWorldEnd();
+void GameInteractor_ExecuteOnSkyboxStarsCount(s32* count);
+void GameInteractor_ExecuteOnSkyboxStarsPrepare(Gfx** gfxP, PlayState* play, s32 index, Vec3f* pos, u32 width, f32 fade,
+                                                SkyboxStarDraw* draw);
 void GameInteractor_ExecuteOnPlayDestroy();
 
 bool GameInteractor_ShouldActorInit(Actor* actor);
