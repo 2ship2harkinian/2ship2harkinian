@@ -4909,7 +4909,8 @@ void Message_DrawMain(PlayState* play, Gfx** gfxP) {
 
                     if (msgCtx->ocarinaAction == OCARINA_ACTION_FREE_PLAY_DONE) {
                         if (sLastPlayedSong == OCARINA_SONG_ELEGY) {
-                            if (GameInteractor_Should(
+                            if (GameInteractor_Should(VB_PROCESS_ELEGY, true) &&
+                                GameInteractor_Should(
                                     VB_ELEGY_CHECK_SCENE,
                                     (play->sceneId == SCENE_F40) || (play->sceneId == SCENE_F41) ||
                                         (play->sceneId == SCENE_IKANAMAE) || (play->sceneId == SCENE_CASTLE) ||

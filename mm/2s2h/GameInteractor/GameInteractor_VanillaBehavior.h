@@ -2083,6 +2083,14 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - None
+    VB_PROCESS_ELEGY,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `*ObjOshihiki`
     VB_PUSH_BLOCK_SET_SPEED,
 
