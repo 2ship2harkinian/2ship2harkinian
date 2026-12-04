@@ -12,58 +12,58 @@ extern "C" {
 // 2S2H [Enhancement] Telescope style stars: a round core with four diffraction spikes, whose vertex alpha carries
 // the shape. The geometry is static, so one star costs a matrix and a display list branch.
 
-static constexpr const char* CVAR_TELESCOPE_STARS = "gEnhancements.Graphics.TelescopeStars";
-static constexpr const char* CVAR_STAR_SIZE = "gEnhancements.Graphics.TelescopeStarSize";
-static constexpr const char* CVAR_STAR_INTENSITY = "gEnhancements.Graphics.TelescopeStarIntensity";
-static constexpr const char* CVAR_STAR_TWINKLE = "gEnhancements.Graphics.StarTwinkle";
-static constexpr const char* CVAR_STAR_TWINKLE_FREQUENCY = "gEnhancements.Graphics.StarTwinkleFrequency";
-static constexpr const char* CVAR_STAR_COUNT = "gEnhancements.Graphics.StarCountMultiplier";
+#define CVAR_TELESCOPE_STARS "gEnhancements.Graphics.TelescopeStars"
+#define CVAR_STAR_SIZE "gEnhancements.Graphics.TelescopeStarSize"
+#define CVAR_STAR_INTENSITY "gEnhancements.Graphics.TelescopeStarIntensity"
+#define CVAR_STAR_TWINKLE "gEnhancements.Graphics.StarTwinkle"
+#define CVAR_STAR_TWINKLE_FREQUENCY "gEnhancements.Graphics.StarTwinkleFrequency"
+#define CVAR_STAR_COUNT "gEnhancements.Graphics.StarCountMultiplier"
 
-static constexpr s32 STAR_CORE_SEGMENTS = 12;
-static constexpr f32 STAR_CORE_CENTER_ALPHA = 235.0f;
-static constexpr f32 STAR_CORE_INNER_RADIUS = 0.16f;
-static constexpr f32 STAR_CORE_INNER_ALPHA = 105.0f;
-static constexpr f32 STAR_CORE_RADIUS = 0.48f;
-static constexpr f32 STAR_ARM_MID_T = 0.55f; // ring position along the spike
-static constexpr f32 STAR_ARM_LENGTH_H = 0.55f;
-static constexpr f32 STAR_ARM_LENGTH_V = 0.47f;
-static constexpr f32 STAR_ARM_WIDTH_BASE = 0.060f;
-static constexpr f32 STAR_ARM_WIDTH_MID = 0.038f;
-static constexpr f32 STAR_ARM_WIDTH_TIP = 0.020f;
-static constexpr f32 STAR_ARM_ALPHA_H = 130.0f;
-static constexpr f32 STAR_ARM_ALPHA_V = 110.0f;
-static constexpr f32 STAR_ARM_MID_ALPHA = 0.45f; // ring alpha, relative to the base
-static constexpr f32 STAR_VTX_SCALE = 1000.0f;   // Vtx positions are s16, hence pre-multiplied
+#define STAR_CORE_SEGMENTS 12
+#define STAR_CORE_CENTER_ALPHA 235.0f
+#define STAR_CORE_INNER_RADIUS 0.16f
+#define STAR_CORE_INNER_ALPHA 105.0f
+#define STAR_CORE_RADIUS 0.48f
+#define STAR_ARM_MID_T 0.55f // ring position along the spike
+#define STAR_ARM_LENGTH_H 0.55f
+#define STAR_ARM_LENGTH_V 0.47f
+#define STAR_ARM_WIDTH_BASE 0.060f
+#define STAR_ARM_WIDTH_MID 0.038f
+#define STAR_ARM_WIDTH_TIP 0.020f
+#define STAR_ARM_ALPHA_H 130.0f
+#define STAR_ARM_ALPHA_V 110.0f
+#define STAR_ARM_MID_ALPHA 0.45f // ring alpha, relative to the base
+#define STAR_VTX_SCALE 1000.0f   // Vtx positions are s16, hence pre-multiplied
 
-static constexpr f32 STAR_REFERENCE_INTENSITY = 0.5f; // intensity the shape alphas are tuned for
-static constexpr f32 STAR_TWINKLE_MAX_FREQUENCY = 2.0f;
-static constexpr f32 STAR_TWINKLE_MIN_RATIO = 0.15f;
-static constexpr f32 STAR_TWINKLE_DEPTH = 0.5f;           // 0.5 dips to half brightness, 1.0 to invisible
-static constexpr f64 STAR_CYCLES_PER_SECOND = 46875000.0; // osGetTime() counts N64 cycles
-static constexpr f32 STAR_COUNT_MIN = 1.0f;
-static constexpr f32 STAR_COUNT_MAX = 3.0f;
-static constexpr s32 STAR_MIN_FREE_BYTES = 8192; // polyOpa headroom kept before the star draw stops
+#define STAR_REFERENCE_INTENSITY 0.5f // intensity the shape alphas are tuned for
+#define STAR_TWINKLE_MAX_FREQUENCY 2.0f
+#define STAR_TWINKLE_MIN_RATIO 0.15f
+#define STAR_TWINKLE_DEPTH 0.5f           // 0.5 dips to half brightness, 1.0 to invisible
+#define STAR_CYCLES_PER_SECOND 46875000.0 // osGetTime() counts N64 cycles
+#define STAR_COUNT_MIN 1.0f
+#define STAR_COUNT_MAX 3.0f
+#define STAR_MIN_FREE_BYTES 8192 // polyOpa headroom kept before the star draw stops
 
 // The cheap shape the multiplier's stars use: a fan to four spike tips and four inner corners
-static constexpr s32 STAR_SIMPLE_RIM_COUNT = 8;
-static constexpr s32 STAR_SIMPLE_VTX_COUNT = 1 + STAR_SIMPLE_RIM_COUNT;
-static constexpr f32 STAR_SIMPLE_CENTER_ALPHA = 235.0f;
-static constexpr f32 STAR_SIMPLE_CORNER_RADIUS = 0.20f;
-static constexpr f32 STAR_SIMPLE_CORNER_ALPHA = 150.0f;
-static constexpr f32 STAR_SIMPLE_TIP_RADIUS = 0.52f;
+#define STAR_SIMPLE_RIM_COUNT 8
+#define STAR_SIMPLE_VTX_COUNT (1 + STAR_SIMPLE_RIM_COUNT)
+#define STAR_SIMPLE_CENTER_ALPHA 235.0f
+#define STAR_SIMPLE_CORNER_RADIUS 0.20f
+#define STAR_SIMPLE_CORNER_ALPHA 150.0f
+#define STAR_SIMPLE_TIP_RADIUS 0.52f
 
-static constexpr s32 STAR_CENTER_VTX = 0;
-static constexpr s32 STAR_CORE_VTX_COUNT = 1 + (2 * STAR_CORE_SEGMENTS);
-static constexpr s32 STAR_VTX_COUNT = STAR_CORE_VTX_COUNT + (4 * 6); // two G_VTX commands
+#define STAR_CENTER_VTX 0
+#define STAR_CORE_VTX_COUNT (1 + (2 * STAR_CORE_SEGMENTS))
+#define STAR_VTX_COUNT (STAR_CORE_VTX_COUNT + (4 * 6)) // two G_VTX commands
 
 #define STAR_CORE_INNER_VTX(i) (1 + (i))
 #define STAR_CORE_OUTER_VTX(i) ((1 + STAR_CORE_SEGMENTS) + (i))
 #define STAR_ARM_VTX(arm, v) ((1 + (2 * STAR_CORE_SEGMENTS)) + (6 * (arm)) + (v))
 
 // One G_VTX, the triangles and the terminator: a whole shape is replayed by a single branch per star
-static constexpr s32 STAR_DLIST_TRIANGLES = (STAR_CORE_SEGMENTS / 2) + STAR_CORE_SEGMENTS + (4 * 2);
-static constexpr s32 STAR_DLIST_COUNT = 2 + STAR_DLIST_TRIANGLES + 1;
-static constexpr s32 STAR_SIMPLE_DLIST_COUNT = 1 + (STAR_SIMPLE_RIM_COUNT / 2) + 1;
+#define STAR_DLIST_TRIANGLES ((STAR_CORE_SEGMENTS / 2) + STAR_CORE_SEGMENTS + (4 * 2))
+#define STAR_DLIST_COUNT (2 + STAR_DLIST_TRIANGLES + 1)
+#define STAR_SIMPLE_DLIST_COUNT (1 + (STAR_SIMPLE_RIM_COUNT / 2) + 1)
 
 static Vtx sStarVtx[STAR_VTX_COUNT];
 static bool sStarVtxBuilt = false;
@@ -86,10 +86,6 @@ static bool sTwinkleEnabled = false;
 static f32 sTwinkleFrequency = 0.0f;
 static f32 sStarIntensity = STAR_REFERENCE_INTENSITY;
 static f32 sStarSizeMultiplier = 2.0f;
-
-static f32 StarSizeScale() {
-    return sStarIntensity / STAR_REFERENCE_INTENSITY;
-}
 
 // Same seed the star layout is built from, so a save always gets the same twinkle
 static u32 StarSeed() {
@@ -310,7 +306,7 @@ static void BuildStarDisplayLists() {
 
 static void DrawTelescopeStar(Gfx** gfxP, PlayState* play, s32 starNum, Vec3f* pos, u32 size, bool simple) {
     Gfx* gfx = *gfxP;
-    f32 alphaScale = StarSizeScale();
+    f32 alphaScale = sStarIntensity / STAR_REFERENCE_INTENSITY;
     f32 sizeMultiplier = sStarSizeMultiplier;
     f32 eyeDist;
     f32 distRatio;
@@ -391,8 +387,8 @@ static void UpdateSkyboxStarsCount(s32* count) {
     *count = (s32)(*count * multiplier);
 }
 
-static void OnSkyboxStarsPrepare(Gfx** gfxP, PlayState* play, s32 index, Vec3f* pos, u32 width,
-                                 const Color_RGBA8* color, f32 fade, SkyboxStarDraw* draw) {
+static void PrepareSkyboxStar(Gfx** gfxP, PlayState* play, s32 index, Vec3f* pos, u32 width, f32 fade,
+                              SkyboxStarDraw* draw) {
     Gfx* gfx = *gfxP;
     f32 tint = sTwinkleEnabled ? StarTwinkle(index) : 1.0f;
 
@@ -405,39 +401,34 @@ static void OnSkyboxStarsPrepare(Gfx** gfxP, PlayState* play, s32 index, Vec3f* 
         }
 
         if (index == 0) {
-            // RGB from the per star primitive color, alpha from the vertex color that holds the shape
-            gDPSetCombineLERP(gfx++, 0, 0, 0, PRIMITIVE, SHADE, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, SHADE, 0,
-                              PRIMITIVE, 0);
+            // RGB from the primitive color vanilla already sent, alpha from the shape times the environment color,
+            // which is where the sky fade lives
+            gDPSetCombineLERP(gfx++, 0, 0, 0, PRIMITIVE, SHADE, 0, ENVIRONMENT, 0, 0, 0, 0, PRIMITIVE, SHADE, 0,
+                              ENVIRONMENT, 0);
         }
+    }
 
-        // The telescope combine mode drops the environment color, so fold the dawn and dusk fade in here
-        gDPSetPrimColor(gfx++, 0, 0, color->r, color->g, color->b,
-                        (u8)CLAMP((f32)color->a * fade * tint, 0.0f, 255.0f));
+    // The twinkle rides on the environment alpha, which already holds the dawn and dusk fade
+    if (sTwinkleEnabled) {
+        gDPSetEnvColor(gfx++, 255, 255, 255, (u8)CLAMP(255.0f * fade * tint, 0.0f, 255.0f));
         *gfxP = gfx;
+    }
 
+    if (sTelescopeStars) {
         // The multiplier's stars are drawn with the cheap shape so that they still fit
         DrawTelescopeStar(gfxP, play, index, pos, width, index >= sVanillaStarCount);
 
         *draw = SKYBOX_STAR_DRAW_OVERRIDE;
-        return;
-    }
-
-    if (tint != 1.0f) {
-        gDPSetPrimColor(gfx++, 0, 0, color->r, color->g, color->b, (u8)CLAMP((f32)color->a * tint, 0.0f, 255.0f));
-        *gfxP = gfx;
-
-        *draw = SKYBOX_STAR_DRAW_TINTED;
     }
 }
 
-static bool StarFieldEnabled() {
-    return CVarGetInteger(CVAR_TELESCOPE_STARS, 0) != 0 || CVarGetInteger(CVAR_STAR_TWINKLE, 0) != 0 ||
-           CVarGetFloat(CVAR_STAR_COUNT, STAR_COUNT_MIN) > STAR_COUNT_MIN;
-}
+#define STAR_FIELD_ENABLED                                                                        \
+    (CVarGetInteger(CVAR_TELESCOPE_STARS, 0) != 0 || CVarGetInteger(CVAR_STAR_TWINKLE, 0) != 0 || \
+     CVarGetFloat(CVAR_STAR_COUNT, STAR_COUNT_MIN) > STAR_COUNT_MIN)
 
 static void RegisterTelescopeStars() {
-    COND_HOOK(OnSkyboxStarsCount, StarFieldEnabled(), UpdateSkyboxStarsCount);
-    COND_HOOK(OnSkyboxStarsPrepare, StarFieldEnabled(), OnSkyboxStarsPrepare);
+    COND_HOOK(OnSkyboxStarsCount, STAR_FIELD_ENABLED, UpdateSkyboxStarsCount);
+    COND_HOOK(OnSkyboxStarsPrepare, STAR_FIELD_ENABLED, PrepareSkyboxStar);
 }
 
 static RegisterShipInitFunc initFunc(RegisterTelescopeStars,

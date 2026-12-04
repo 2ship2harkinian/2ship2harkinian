@@ -120,10 +120,10 @@ void GameInteractor_ExecuteOnSkyboxStarsCount(s32* count) {
     GameInteractor::Instance->ExecuteHooks<GameInteractor::OnSkyboxStarsCount>(count);
 }
 
-void GameInteractor_ExecuteOnSkyboxStarsPrepare(Gfx** gfxP, PlayState* play, s32 index, Vec3f* pos, u32 width,
-                                                const Color_RGBA8* color, f32 fade, SkyboxStarDraw* draw) {
-    GameInteractor::Instance->ExecuteHooks<GameInteractor::OnSkyboxStarsPrepare>(gfxP, play, index, pos, width, color,
-                                                                                 fade, draw);
+void GameInteractor_ExecuteOnSkyboxStarsPrepare(Gfx** gfxP, PlayState* play, s32 index, Vec3f* pos, u32 width, f32 fade,
+                                                SkyboxStarDraw* draw) {
+    GameInteractor::Instance->ExecuteHooks<GameInteractor::OnSkyboxStarsPrepare>(gfxP, play, index, pos, width, fade,
+                                                                                 draw);
 }
 
 void GameInteractor_ExecuteOnPlayDestroy() {

@@ -3300,17 +3300,13 @@ void Environment_DrawSkyboxStarsImpl(PlayState* play, Gfx** gfxP) {
     Vec3f* posPtr;
     s32 pad[2];
     f32(*viewProjectionMtxF)[4];
-    // 2S2H [Enhancement] Per star state handed to the skybox star hooks
-    Color_RGBA8 color;
-    bool colorChanged;
+    // 2S2H [Enhancement] Per star state handed to the skybox star hook
     SkyboxStarDraw starDraw;
-    s32 starCount;
 
     gfx = *gfxP;
     negateY = Environment_IsSceneUpsideDown(play);
     // 2S2H [Enhancement] A hook may scale up how many stars are drawn
-    starCount = sEnvSkyboxNumStars;
-    GameInteractor_ExecuteOnSkyboxStarsCount(&starCount);
+    GameInteractor_ExecuteOnSkyboxStarsCount(&sEnvSkyboxNumStars);
 
     Matrix_MtxToMtxF(play->view.viewingPtr, &play->billboardMtxF);
     Matrix_MtxToMtxF(&play->view.projection, &play->viewProjectionMtxF);
@@ -3344,7 +3340,7 @@ void Environment_DrawSkyboxStarsImpl(PlayState* play, Gfx** gfxP) {
     //! FAKE:
     if (play->view.viewingPtr && play->view.viewingPtr && play->view.viewingPtr) {}
 
-    for (i = 0; i < starCount; i++) {
+    for (i = 0; i < sEnvSkyboxNumStars; i++) {
         if (i < 16) {
             pos.x = play->view.eye.x + (s32)D_801DD880[i].x;
             pos.y = play->view.eye.y + (s32)D_801DD880[i].y;
@@ -3387,20 +3383,19 @@ void Environment_DrawSkyboxStarsImpl(PlayState* play, Gfx** gfxP) {
             pos.y = -pos.y;
         }
 
-        colorChanged = false;
-
         if ((i < 15) || ((i == 15) && ((((void)0, gSaveContext.save.day) % 7) == 0))) {
-            color = D_801DD8E0[i % ARRAY_COUNTU(D_801DD8E0)];
-            colorChanged = true;
+            // 2S2H [Port] Switched from gDPSetColor to gDPSetPrimColor for Color_RGBA8 individual fields
+            Color_RGBA8 color = D_801DD8E0[i % ARRAY_COUNTU(D_801DD8E0)];
+            gDPSetPrimColor(gfx++, 0, 0, color.r, color.g, color.b, color.a);
         } else if (((i & 0x3F) == 0) || (i == 16)) {
-            color = D_801DD900[phi_v1 % ARRAY_COUNTU(D_801DD900)];
+            Color_RGBA8 color = D_801DD900[phi_v1 % ARRAY_COUNTU(D_801DD900)];
+            gDPSetPrimColor(gfx++, 0, 0, color.r, color.g, color.b, color.a);
             phi_v1++;
-            colorChanged = true;
         }
 
-        // 2S2H [Enhancement] A hook may tint this star, draw it entirely, or stop the loop
+        // 2S2H [Enhancement] A hook may draw this star instead, or stop the loop
         starDraw = SKYBOX_STAR_DRAW_VANILLA;
-        GameInteractor_ExecuteOnSkyboxStarsPrepare(&gfx, play, i, &pos, imgWidth, &color, D_801F4F28, &starDraw);
+        GameInteractor_ExecuteOnSkyboxStarsPrepare(&gfx, play, i, &pos, imgWidth, D_801F4F28, &starDraw);
 
         if (starDraw == SKYBOX_STAR_DRAW_STOP) {
             break;
@@ -3408,11 +3403,6 @@ void Environment_DrawSkyboxStarsImpl(PlayState* play, Gfx** gfxP) {
 
         if (starDraw == SKYBOX_STAR_DRAW_OVERRIDE) {
             continue;
-        }
-
-        if ((starDraw == SKYBOX_STAR_DRAW_VANILLA) && colorChanged) {
-            // 2S2H [Port] Switched from gDPSetColor to gDPSetPrimColor for Color_RGBA8 individual fields
-            gDPSetPrimColor(gfx++, 0, 0, color.r, color.g, color.b, color.a);
         }
 
         posPtr = &pos;
