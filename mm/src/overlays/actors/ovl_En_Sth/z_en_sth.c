@@ -745,8 +745,8 @@ void EnSth_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot,
             CLOSE_DISPS(play->state.gfxCtx);
         } else {
             OPEN_DISPS(play->state.gfxCtx);
-
-            if (this->sthFlags & STH_FLAG_DRAW_MASK_OF_TRUTH) {
+            if (GameInteractor_Should(VB_DRAW_MASK_OF_TRUTH_HUMAN, this->sthFlags & STH_FLAG_DRAW_MASK_OF_TRUTH,
+                                      this)) {
                 if (Object_IsLoaded(&play->objectCtx, this->maskOfTruthObjectSlot)) {
                     Matrix_Push();
                     Matrix_RotateZS(0x3A98, MTXMODE_APPLY);
