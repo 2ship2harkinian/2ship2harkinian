@@ -38,7 +38,7 @@ void ApplyOceanSpiderHouseHint(u16* textId, bool* loadFromMessageTable) {
     *loadFromMessageTable = false;
 }
 
-void drawMaskOfTruth(Vec3f* pos, Vec3s* rot, f32 scale) {
+void DrawMaskOfTruth(Vec3f* pos, Vec3s* rot, f32 scale) {
     OPEN_DISPS(gPlayState->state.gfxCtx);
     Matrix_Push();
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
@@ -82,44 +82,35 @@ void Rando::ActorBehavior::InitEnSshBehavior() {
 
     COND_VB_SHOULD(VB_DRAW_MASK_OF_TRUTH_SPIDER, IS_RANDO, {
         if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_SWAMP_SPIDER_HOUSE_MASK_OF_TRUTH].shuffled ||
-                RANDO_SAVE_CHECKS[RC_SWAMP_SPIDER_HOUSE_MASK_OF_TRUTH].cycleObtained) {
-                *should = true;
-                return;
+            if (*should && !RANDO_SAVE_CHECKS[RC_SWAMP_SPIDER_HOUSE_MASK_OF_TRUTH].cycleObtained) {
+                *should = false;
+                Vec3s rot;
+                rot.x = 20000;
+                rot.y = -13000;
+                rot.z = -1000;
+                Vec3f pos;
+                pos.x = 20.0f;
+                pos.y = -50.0f;
+                pos.z = 10.0f;
+                DrawMaskOfTruth(&pos, &rot, 10.0f);
             }
-            *should = false;
-            Vec3s rot;
-            rot.x = 20000;
-            rot.y = -13000;
-            rot.z = -1000;
-            Vec3f pos;
-            pos.x = 20.0f;
-            pos.y = -50.0f;
-            pos.z = 10.0f;
-            drawMaskOfTruth(&pos, &rot, 10.0f);
         }
     });
 
     COND_VB_SHOULD(VB_DRAW_MASK_OF_TRUTH_HUMAN, IS_RANDO, {
         EnSth* enSth = va_arg(args, EnSth*);
-        if (enSth->sthFlags & STH_FLAG_DRAW_MASK_OF_TRUTH) {
-            if (*should) {
-                if (!RANDO_SAVE_CHECKS[RC_SWAMP_SPIDER_HOUSE_MASK_OF_TRUTH].shuffled ||
-                    RANDO_SAVE_CHECKS[RC_SWAMP_SPIDER_HOUSE_MASK_OF_TRUTH].cycleObtained) {
-                    *should = true;
-                    return;
-                }
-                *should = false;
-                Vec3s rot;
-                rot.x = -5000;
-                rot.y = -16000;
-                rot.z = -11000;
-                Vec3f pos;
-                pos.x = 20.0f;
-                pos.y = 36.0f;
-                pos.z = 0.0f;
-                drawMaskOfTruth(&pos, &rot, 20.0f);
-            }
+        if (*should && enSth->sthFlags & STH_FLAG_DRAW_MASK_OF_TRUTH &&
+            !RANDO_SAVE_CHECKS[RC_SWAMP_SPIDER_HOUSE_MASK_OF_TRUTH].cycleObtained) {
+            *should = false;
+            Vec3s rot;
+            rot.x = -5000;
+            rot.y = -16000;
+            rot.z = -11000;
+            Vec3f pos;
+            pos.x = 20.0f;
+            pos.y = 36.0f;
+            pos.z = 0.0f;
+            DrawMaskOfTruth(&pos, &rot, 20.0f);
         }
     });
 }

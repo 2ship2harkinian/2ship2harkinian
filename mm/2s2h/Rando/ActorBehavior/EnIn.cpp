@@ -9,7 +9,7 @@ extern "C" {
 void func_808F3C40(EnIn* enIn, PlayState* play);
 }
 
-void drawRandoGaroMask(s32 limbIndex) {
+void DrawGaroMask(s32 limbIndex) {
 
     if (limbIndex == OBJECT_IN_LIMB_0C) {
         OPEN_DISPS(gPlayState->state.gfxCtx);
@@ -131,26 +131,17 @@ void Rando::ActorBehavior::InitEnInBehavior() {
 
     COND_VB_SHOULD(VB_DRAW_GARO_MASK, IS_RANDO, {
         if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_EAST_POSTMAN_HAT].shuffled ||
-                RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_EAST_POSTMAN_HAT].cycleObtained) {
-                *should = true;
-                return;
+            if (*should && !RANDO_SAVE_CHECKS[RC_GORMAN_TRACK_GARO_MASK].cycleObtained) {
+                *should = false;
             }
-            *should = false;
         }
     });
 
     COND_VB_SHOULD(VB_DRAW_CHASE_EQUIPMENT, IS_RANDO, {
         s32 limbIndex = va_arg(args, s32);
-        if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_GORMAN_TRACK_GARO_MASK].shuffled ||
-                RANDO_SAVE_CHECKS[RC_GORMAN_TRACK_GARO_MASK].cycleObtained) {
-                *should = true;
-                return;
-            }
+        if (*should && !RANDO_SAVE_CHECKS[RC_GORMAN_TRACK_GARO_MASK].cycleObtained) {
             *should = false;
-            drawRandoGaroMask(limbIndex);
+            DrawGaroMask(limbIndex);
         }
-        return;
     });
 }

@@ -14,13 +14,13 @@ static MtxF kafeiHandMatrix;
 static bool hasValidHeadMatrix = false;
 static bool hasValidHandMatrix = false;
 
-void stopMaskDraw(Gfx** dList1) {
+void StopMaskDraw(Gfx** dList1) {
     *dList1 = NULL;
     Matrix_Get(&kafeiHeadMatrix);
     hasValidHeadMatrix = true;
 }
 
-void stopMaskDrawInHand(Actor* actor) {
+void StopMaskDrawInHand(Actor* actor) {
     EnTest3* kafei = (EnTest3*)actor;
     if (BEN_ANIM_EQUAL((const char*)kafei->player.skelAnime.animation, gPlayerAnim_cl_maskoff) ||
         (kafei->player.stateFlags2 & PLAYER_STATE2_1000000)) {
@@ -29,7 +29,7 @@ void stopMaskDrawInHand(Actor* actor) {
     }
 }
 
-void drawReplacement() {
+void DrawKeatonMask() {
     OPEN_DISPS(gPlayState->state.gfxCtx);
     Matrix_Push();
     if (hasValidHeadMatrix) {
@@ -59,7 +59,7 @@ void drawReplacement() {
     hasValidHeadMatrix = false;
 }
 
-void drawPendant() {
+void DrawPendant() {
     OPEN_DISPS(gPlayState->state.gfxCtx);
     Matrix_Scale(10.0f, 10.0f, 10.0f, MTXMODE_APPLY);
     Matrix_Translate(50.0f, 50.0f, 0.0f, MTXMODE_APPLY);
@@ -71,7 +71,7 @@ void drawPendant() {
     CLOSE_DISPS(gPlayState->state.gfxCtx);
 }
 
-void drawPendantInHand(Actor* enTest3) {
+void DrawPendantInHand(Actor* enTest3) {
     OPEN_DISPS(gPlayState->state.gfxCtx);
     EnTest3* kafei = (EnTest3*)enTest3;
     Vec3f refPos;
@@ -92,60 +92,40 @@ void drawPendantInHand(Actor* enTest3) {
 void Rando::ActorBehavior::InitTest3Behavior() {
     COND_VB_SHOULD(VB_DRAW_KAFEI_KEATON_MASK, IS_RANDO, {
         Gfx** dList1 = va_arg(args, Gfx**);
-        if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_KEATON_MASK].shuffled ||
-                RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_KEATON_MASK].cycleObtained) {
-                *should = true;
-                return;
-            }
+        if (*should && !RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_KEATON_MASK].cycleObtained) {
             *should = false;
-            stopMaskDraw(dList1);
+            StopMaskDraw(dList1);
         }
     });
+
     COND_VB_SHOULD(VB_DRAW_KAFEI_PENDANT, IS_RANDO, {
-        if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_PENDANT_OF_MEMORIES].shuffled ||
-                RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_PENDANT_OF_MEMORIES].cycleObtained) {
-                *should = true;
-                return;
-            }
+        if (*should && !RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_PENDANT_OF_MEMORIES].cycleObtained) {
             *should = false;
-            drawPendant();
+            DrawPendant();
         }
     });
+
     COND_VB_SHOULD(VB_DRAW_KAFEI_KEATON_IN_HAND, IS_RANDO, {
         Actor* test3 = va_arg(args, Actor*);
-        if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_KEATON_MASK].shuffled ||
-                RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_KEATON_MASK].cycleObtained) {
-                *should = true;
-                return;
-            }
+        if (*should && !RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_KEATON_MASK].cycleObtained) {
             *should = false;
-            stopMaskDrawInHand(test3);
+            StopMaskDrawInHand(test3);
         }
     });
+
     COND_VB_SHOULD(VB_DRAW_KAFEI_GET_ITEM, IS_RANDO, {
         Actor* test3 = va_arg(args, Actor*);
         EnTest3* kafei = (EnTest3*)test3;
-        if (*should) {
-            if ((kafei->player.stateFlags1 & PLAYER_STATE1_400)) {
-                *should = true;
-                return;
-            } else {
-                if (!RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_PENDANT_OF_MEMORIES].shuffled ||
-                    RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_PENDANT_OF_MEMORIES].cycleObtained) {
-                    *should = true;
-                    return;
-                }
-                *should = false;
-                drawPendantInHand(test3);
-            }
+        if (*should && !(kafei->player.stateFlags1 & PLAYER_STATE1_400) &&
+            !RANDO_SAVE_CHECKS[RC_KAFEIS_HIDEOUT_PENDANT_OF_MEMORIES].cycleObtained) {
+            *should = false;
+            DrawPendantInHand(test3);
         }
     });
+
     COND_ID_HOOK(OnActorDraw, ACTOR_EN_TEST3, IS_RANDO, [](Actor* actor) {
         if (hasValidHandMatrix || hasValidHeadMatrix) {
-            drawReplacement();
+            DrawKeatonMask();
         }
     });
 }

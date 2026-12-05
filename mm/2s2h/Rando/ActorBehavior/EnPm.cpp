@@ -11,7 +11,7 @@ void Player_SetupTalk(PlayState* play, Player* player);
 s32 Player_SetupWaitForPutAway(PlayState* play, Player* player, AfterPutAwayFunc afterPutAwayFunc);
 }
 
-void drawRandoPostmanHat(Gfx** gfx) {
+void DrawPostmanHat(Gfx** gfx) {
     gPlayState->state.gfxCtx->polyOpa.p = *gfx;
     Matrix_Push();
     auto randoSaveCheck = RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_EAST_POSTMAN_HAT];
@@ -64,13 +64,10 @@ void Rando::ActorBehavior::InitEnPmBehavior() {
     COND_VB_SHOULD(VB_DRAW_POSTMAN_HAT, IS_RANDO, {
         Gfx** gfx = va_arg(args, Gfx**);
         if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_EAST_POSTMAN_HAT].shuffled ||
-                RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_EAST_POSTMAN_HAT].cycleObtained) {
-                *should = true;
-                return;
+            if (*should && !RANDO_SAVE_CHECKS[RC_CLOCK_TOWN_EAST_POSTMAN_HAT].cycleObtained) {
+                *should = false;
+                DrawPostmanHat(gfx);
             }
-            *should = false;
-            drawRandoPostmanHat(gfx);
         }
     });
 }

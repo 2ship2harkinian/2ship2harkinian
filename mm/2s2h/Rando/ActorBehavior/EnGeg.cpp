@@ -8,7 +8,7 @@ extern "C" {
 #include "overlays/actors/ovl_En_Geg/z_en_geg.h"
 }
 
-void drawRandoGeroMask() {
+void DrawGeroMask() {
     OPEN_DISPS(gPlayState->state.gfxCtx);
     Matrix_Push();
     Matrix_Scale(20.0f, 20.0f, 20.0f, MTXMODE_APPLY);
@@ -50,14 +50,9 @@ void Rando::ActorBehavior::InitEnGegBehavior() {
     });
 
     COND_VB_SHOULD(VB_DRAW_DON_GERO_MASK, IS_RANDO, {
-        if (*should) {
-            if (!RANDO_SAVE_CHECKS[RC_MOUNTAIN_VILLAGE_DON_GERO_MASK].shuffled ||
-                RANDO_SAVE_CHECKS[RC_MOUNTAIN_VILLAGE_DON_GERO_MASK].cycleObtained) {
-                *should = true;
-                return;
-            }
+        if (*should && !RANDO_SAVE_CHECKS[RC_MOUNTAIN_VILLAGE_DON_GERO_MASK].cycleObtained) {
             *should = false;
-            drawRandoGeroMask();
+            DrawGeroMask();
         }
     });
 }
