@@ -103,7 +103,7 @@ std::map < std::tuple<s16, s16, s16, s16>, RandoCheckId> objEtceteraMap {
     { { ACTOR_OBJ_ETCETERA, SCENE_KINSTA1, 1, 2 }, RC_SWAMP_SPIDER_HOUSE_MAIN_ROOM_UPPER_LEFT_DEKU_FLOWER, },
     { { ACTOR_OBJ_ETCETERA, SCENE_KINSTA1, 4, 2 }, RC_SWAMP_SPIDER_HOUSE_BIG_POT_ROOM_UPPER_DEKU_FLOWER, },
     { { ACTOR_OBJ_ETCETERA, SCENE_KINSTA1, 4, 12 }, RC_SWAMP_SPIDER_HOUSE_BIG_POT_ROOM_LOWER_DEKU_FLOWER, },
-    // Goron Village
+    // Goron Village, winter and spring
     { { ACTOR_OBJ_ETCETERA, SCENE_11GORONNOSATO, 0, 7 }, RC_GORON_VILLAGE_SCRUB_DEKU_FLOWER, },
     { { ACTOR_OBJ_ETCETERA, SCENE_11GORONNOSATO2, 0, 6 }, RC_GORON_VILLAGE_SCRUB_DEKU_FLOWER, },
     // Snowhead Temple
@@ -298,23 +298,20 @@ void Rando::ActorBehavior::InitObjEtceteraBehavior() {
         if ((player->stateFlags3 & PLAYER_STATE3_200) && (flower->dyna.actor.xzDistToPlayer < 20.0f) &&
             (flower->oscillationTimer >= 28)) {
             randoCheckId = GetObjectRandoCheckId(actor);
-            if (!RANDO_SAVE_CHECKS[randoCheckId].shuffled || RANDO_SAVE_CHECKS[randoCheckId].cycleObtained ||
-                randoCheckId == RC_UNKNOWN) {
-                return;
+            if (RANDO_SAVE_CHECKS[randoCheckId].shuffled && !RANDO_SAVE_CHECKS[randoCheckId].cycleObtained &&
+                randoCheckId != RC_UNKNOWN) {
+                RANDO_SAVE_CHECKS[randoCheckId].eligible = true;
             }
-            RANDO_SAVE_CHECKS[randoCheckId].eligible = true;
         }
     });
 
     COND_ID_HOOK(OnActorDraw, ACTOR_OBJ_ETCETERA, SHUFFLED_DEKU_FLOWERS,
                  [](Actor* actor) {
-                     RandoCheckId randoCheckId = RC_UNKNOWN;
-                     randoCheckId = GetObjectRandoCheckId(actor);
-                     if (!RANDO_SAVE_CHECKS[randoCheckId].shuffled || RANDO_SAVE_CHECKS[randoCheckId].cycleObtained ||
-                         randoCheckId == RC_UNKNOWN) {
-                         return;
+                     RandoCheckId randoCheckId = GetObjectRandoCheckId(actor);
+                     if (RANDO_SAVE_CHECKS[randoCheckId].shuffled && !RANDO_SAVE_CHECKS[randoCheckId].cycleObtained &&
+                         randoCheckId != RC_UNKNOWN) {
+                         Rando::ActorBehavior::SpawnDekuFlowerSparkle(actor);
                      }
-                     Rando::ActorBehavior::SpawnDekuFlowerSparkle(actor);
                  }
 
     );
@@ -328,10 +325,9 @@ void Rando::ActorBehavior::InitObjEtceteraBehavior() {
         } else {
             randoCheckId = IdentifyEtceteraBasedOnId(actor);
         }
-        if (!RANDO_SAVE_CHECKS[randoCheckId].shuffled || RANDO_SAVE_CHECKS[randoCheckId].cycleObtained ||
-            randoCheckId == RC_UNKNOWN) {
-            return;
+        if (RANDO_SAVE_CHECKS[randoCheckId].shuffled && !RANDO_SAVE_CHECKS[randoCheckId].cycleObtained &&
+            randoCheckId != RC_UNKNOWN) {
+            Rando::ActorBehavior::SetObjectRandoCheckId(actor, randoCheckId);
         }
-        Rando::ActorBehavior::SetObjectRandoCheckId(actor, randoCheckId);
     });
 }
