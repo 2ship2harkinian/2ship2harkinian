@@ -352,6 +352,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // gSaveContext.save.saveInfo.inventory.items[i + SLOT_BOTTLE_1] == ITEM_HOT_SPRING_WATER
+    // ```
+    // #### `args`
+    // - `s16` (bottle slot index, `BOTTLE_FIRST`..`BOTTLE_MAX - 1`)
+    VB_COOL_HOT_WATER,
+
+    // #### `result`
+    // ```c
     // (bean->unk_1E4 == 2) || (bean->unk_1E4 == 1)
     // ```
     // #### `args`
@@ -701,6 +709,17 @@ typedef enum {
     // ```c
     // true
     // ```
+    // Whether a pause page draws its 15 sections. A handler that draws the page itself sets this to false.
+    // #### `args`
+    // - `**Gfx` (`&gfx`)
+    // - `*Vtx` (the sections' vertices)
+    // - `*TexturePtr` (the sections' textures)
+    VB_DRAW_PAUSE_PAGE_SECTIONS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
     // #### `args`
     // - `*EnSlime`
     VB_DRAW_SLIME_BODY_ITEM,
@@ -902,6 +921,7 @@ typedef enum {
     // #### `args`
     // - `EquipSlot`
     // - `*ItemId`
+    // - `bool` (isDpad)
     VB_GET_ITEM_ON_BUTTON,
 
     // #### `result`
@@ -1306,6 +1326,24 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*f32`
+    // TODO: Convert to event
+    VB_HOOKSHOT_SET_SPEED,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*ArmsHook`
+    // TODO: Convert to event
+    VB_HOOKSHOT_SHOOT,
+
+    // #### `result`
+    // ```c
     // (!DynaPolyActor_IsPlayerAbove((DynaPolyActor*)this->actor.child) &&
     //  (player->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) ||
     // (gSaveContext.timerCurTimes[TIMER_ID_MINIGAME_2] <= SECONDS_TO_TIMER(0)) ||
@@ -1564,6 +1602,15 @@ typedef enum {
     // #### `args`
     // - None
     VB_MAGIC_SPIN_ATTACK_CHECK_FORM,
+
+    // Whether the mayoral meeting has broken up for the night of the Final Day.
+    // #### `result`
+    // ```c
+    // (gSaveContext.save.day == 3) && gSaveContext.save.isNight
+    // ```
+    // #### `args`
+    // - None
+    VB_MAYOR_MEETING_END_ON_FINAL_NIGHT,
 
     // #### `result`
     // ```c
