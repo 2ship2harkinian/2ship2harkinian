@@ -2,13 +2,12 @@
 #include "2s2h/GameInteractor/GameInteractor.h"
 #include "2s2h/Enhancements/FrameInterpolation/FrameInterpolation.h"
 #include "2s2h/ShipInit.hpp"
+#include "assets/2s2h_assets.h"
 
 extern "C" {
 #include "z64.h"
 #include "functions.h"
 #include "variables.h"
-
-#include "assets/objects/object_stk/object_stk.h"
 }
 
 #define UI_CVAR_NAME "gCheats.UnrestrictedItems"
@@ -53,7 +52,7 @@ void RegisterOcarinaAsFierceDeity() {
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, gPlayState->state.gfxCtx);
         gSPGrayscale(POLY_OPA_DISP++, true);
         gDPSetGrayscaleColor(POLY_OPA_DISP++, 210, 255, 255, 255);
-        gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gSkullKidOcarinaOfTimeDL);
+        gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gLinkFierceDeityOcarinaDL);
         gSPGrayscale(POLY_OPA_DISP++, false);
         Matrix_Pop();
 
