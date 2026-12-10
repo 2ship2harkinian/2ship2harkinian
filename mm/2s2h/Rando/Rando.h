@@ -9,6 +9,8 @@
 #define RANDO_SAVE_CHECKS gSaveContext.save.shipSaveInfo.rando.randoSaveChecks
 #define RANDO_SAVE_OPTIONS gSaveContext.save.shipSaveInfo.rando.randoSaveOptions
 #define RANDO_EVENTS gSaveContext.save.shipSaveInfo.rando.randoEvents
+#define SHUFFLED_DROPS \
+    (IS_RANDO && (RANDO_SAVE_OPTIONS[RO_SHUFFLE_ENEMY_DROPS] || RANDO_SAVE_OPTIONS[RO_SHUFFLE_WONDER_ITEMS]))
 
 namespace Rando {
 
