@@ -1966,10 +1966,12 @@ void BenMenu::AddEnhancements() {
             "other items."));
     AddWidget(path, "No Heart Drops", WIDGET_CVAR_CHECKBOX)
         .CVar("gEnhancements.DifficultyOptions.NoHeartDrops")
-        .Options(CheckboxOptions().Tooltip("Prevents spawning of any hearts or fairies."));
+        .Options(CheckboxOptions().Tooltip("Prevents spawning of any hearts or fairies. Does not affect shuffled "
+                                           "drop checks in rando."));
     AddWidget(path, "No Random Drops", WIDGET_CVAR_CHECKBOX)
         .CVar("gEnhancements.DifficultyOptions.NoRandomDrops")
-        .Options(CheckboxOptions().Tooltip("Prevents spawning of any collectibles."));
+        .Options(CheckboxOptions().Tooltip("Prevents spawning of any collectibles. Does not affect shuffled "
+                                           "drop checks in rando."));
     AddWidget(path, "Deku Guard Search Balls", WIDGET_CVAR_COMBOBOX)
         .CVar("gEnhancements.DifficultyOptions.DekuGuardSearchBalls")
         .Options(
