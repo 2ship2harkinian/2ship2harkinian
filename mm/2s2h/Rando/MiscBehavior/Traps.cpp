@@ -215,8 +215,10 @@ void Rando::MiscBehavior::OfferTrapItem() {
                     positional.y = GET_PLAYER(gPlayState)->actor.world.pos.y + 100.0f;
                     Item00Type rupee = ITEM00_RUPEE_GREEN;
                     int16_t spawnedRupees = 0;
-                    int16_t remainingRupees = currentRupees;
-                    for (int i = spawnedRupees; spawnedRupees < remainingRupees;) {
+                    // A full Tycoon wallet could potentially spawn too many red Rupees, crashing the game. Cap this at
+                    // the Giant's Wallet capacity of 500.
+                    int16_t remainingRupees = std::min(currentRupees, (int16_t)500);
+                    while (spawnedRupees < remainingRupees) {
                         if (currentRupees >= 20) {
                             rupee = ITEM00_RUPEE_RED;
                             spawnedRupees += 20;
