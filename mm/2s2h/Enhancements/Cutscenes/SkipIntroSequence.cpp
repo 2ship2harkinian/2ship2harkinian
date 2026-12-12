@@ -31,10 +31,6 @@ void RegisterSkipIntroSequence() {
         // This should be true forever, it is not "just" for "first cycle". Don't unset it in the first cycle skip.
         gSaveContext.save.isFirstCycle = true;
 
-        // Chest permanently missable, go ahead and mark it as opened
-        // Not giving the Deku Nuts themselves, as that interferes with action swap on fresh saves that skip the intro
-        gSaveContext.cycleSceneFlags[SCENE_OPENINGDAN].chest |= (1 << 0);
-
         if (FIRST_CYCLE_CVAR) {
             gSaveContext.save.playerForm = PLAYER_FORM_HUMAN;
             gSaveContext.save.saveInfo.playerData.isMagicAcquired = true;
