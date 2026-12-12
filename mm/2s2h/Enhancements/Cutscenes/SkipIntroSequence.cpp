@@ -43,9 +43,6 @@ void RegisterSkipIntroSequence() {
             gSaveContext.save.saveInfo.inventory.questItems |= (1 << QUEST_SONG_TIME) | (1 << QUEST_SONG_HEALING);
             gSaveContext.save.saveInfo.playerData.threeDayResetCount = 1;
 
-            // Lose nuts
-            AMMO(ITEM_DEKU_NUT) = 0;
-
             // Tatl's text at seeing the broken great fairy
             gSaveContext.cycleSceneFlags[SCENE_YOUSEI_IZUMI].switch0 |= (1 << 10);
 
