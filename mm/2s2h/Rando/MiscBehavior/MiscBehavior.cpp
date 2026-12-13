@@ -19,6 +19,7 @@ void Rando::MiscBehavior::OnFileLoad() {
     Rando::MiscBehavior::SariasSongHint();
     Rando::MiscBehavior::BankSignHint();
     Rando::MiscBehavior::InitTycoonWallet();
+    Rando::MiscBehavior::InitAdditionalTransitions();
 
     COND_HOOK(OnFlagSet, IS_RANDO, Rando::MiscBehavior::OnFlagSet);
     COND_HOOK(OnSceneFlagSet, IS_RANDO, Rando::MiscBehavior::OnSceneFlagSet);

@@ -25,6 +25,7 @@ void OfferTrapItem();
 void SariasSongHint();
 void BankSignHint();
 void InitTycoonWallet();
+void InitAdditionalTransitions();
 
 typedef struct {
     char tex[512];
