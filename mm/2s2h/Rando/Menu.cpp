@@ -882,7 +882,8 @@ static void DrawCheckPoolTab() {
     ImGui::PushStyleColor(ImGuiCol_Text, DIM_TEXT_COLOR);
     ImGui::TextWrapped("Everything before the Clock Tower Interior's winding hallway.");
     ImGui::PopStyleColor();
-    CheckPoolCheckbox("Deku Nut Chest", RO_SHUFFLE_OPENING_DUNGEON_CHEST, RCTYPE_OPENING_CHEST, "Single Deku Nut Chest.");
+    CheckPoolCheckbox("Deku Nut Chest", RO_SHUFFLE_OPENING_DUNGEON_CHEST, RCTYPE_OPENING_CHEST,
+                      "Single Deku Nut Chest.");
 
     UIWidgets::EndCard();
 

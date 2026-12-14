@@ -181,7 +181,8 @@ void GeneratePools(RandoSaveInfo& saveInfo, std::vector<RandoCheckId>& checkPool
             }
 
             // Opening Dungeon is everything before the winding hallway within the Clock Tower Interior.
-            if (randoStaticCheck.randoCheckType == RCTYPE_OPENING_CHEST && saveInfo.randoSaveOptions[RO_SHUFFLE_OPENING_DUNGEON_CHEST] == RO_GENERIC_NO) {
+            if (randoStaticCheck.randoCheckType == RCTYPE_OPENING_CHEST &&
+                saveInfo.randoSaveOptions[RO_SHUFFLE_OPENING_DUNGEON_CHEST] == RO_GENERIC_NO) {
                 continue;
             }
 
