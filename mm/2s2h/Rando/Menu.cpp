@@ -465,6 +465,7 @@ static RegisterShipInitFunc refreshMetricsInit(RefreshMetrics, {
                                                                    "gRando.Options.RO_SHUFFLE_GRASS_DROPS",
                                                                    "gRando.Options.RO_SHUFFLE_HIVE_DROPS",
                                                                    "gRando.Options.RO_SHUFFLE_OCARINA_BUTTONS",
+                                                                   "gRando.Options.RO_SHUFFLE_OPENING_DUNGEON",
                                                                    "gRando.Options.RO_SHUFFLE_OWL_STATUES",
                                                                    "gRando.Options.RO_SHUFFLE_POT_DROPS",
                                                                    "gRando.Options.RO_SHUFFLE_SHOPS",
@@ -874,6 +875,15 @@ static void DrawCheckPoolTab() {
         CheckPoolCheckbox(sceneryDropGroup.label, sceneryDropGroup.optionId, sceneryDropGroup.checkType,
                           sceneryDropGroup.tooltip);
     }
+    UIWidgets::EndCard();
+
+    UIWidgets::BeginCard("checkPoolOpening");
+    ImGui::SeparatorText("Opening Dungeon");
+    ImGui::PushStyleColor(ImGuiCol_Text, DIM_TEXT_COLOR);
+    ImGui::TextWrapped("Everything before the Clock Tower Interior's winding hallway.");
+    ImGui::PopStyleColor();
+    CheckPoolCheckbox("Deku Nut Chest", RO_SHUFFLE_OPENING_DUNGEON_CHEST, RCTYPE_OPENING_CHEST, "Single Deku Nut Chest.");
+
     UIWidgets::EndCard();
 
     UIWidgets::EndCardLayout();
