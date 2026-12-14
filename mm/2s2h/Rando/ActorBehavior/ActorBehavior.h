@@ -16,6 +16,7 @@ void SetObjectRandoCheckId(const void* object, RandoCheckId rc);
 void SpawnWonderItemSparkle(Vec3f* pos);
 void DrawWonderItemSparkle(Actor* actor, PlayState* play);
 
+void InitBgCtowerRotBehavior();
 void InitDmChar01Behavior();
 void InitDmChar05Behavior();
 void InitDmChar08Behavior();

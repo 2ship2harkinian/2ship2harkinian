@@ -68,6 +68,7 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(SOUTH_CLOCK_TOWN, 0),             ENTRANCE(CLOCK_TOWER_INTERIOR, 1), true),
+            EXIT(ENTRANCE(OPENING_DUNGEON, 1),              ENTRANCE(CLOCK_TOWER_INTERIOR, 0), true),
         },
     };
     Regions[RR_CLOCK_TOWER_ROOF] = RandoRegion{ .sceneId = SCENE_OKUJOU,

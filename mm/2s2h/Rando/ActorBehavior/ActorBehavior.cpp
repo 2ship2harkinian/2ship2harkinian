@@ -46,6 +46,7 @@ void Rando::ActorBehavior::Init() {
 }
 
 void Rando::ActorBehavior::OnFileLoad() {
+    Rando::ActorBehavior::InitBgCtowerRotBehavior();
     Rando::ActorBehavior::InitDmChar01Behavior();
     Rando::ActorBehavior::InitDmChar05Behavior();
     Rando::ActorBehavior::InitDmChar08Behavior();

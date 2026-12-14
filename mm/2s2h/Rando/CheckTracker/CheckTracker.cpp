@@ -132,6 +132,7 @@ std::vector<const char*> checkTypeIconList = {
     /*RCTYPE_BEEHIVE*/ gArcheryScoreIconTex,
     /*RCTYPE_MINIGAME*/ gArcheryScoreIconTex,
     /*RCTYPE_NPC*/ gItemIconBombersNotebookTex,
+    /*RCTYPE_OPENING_CHEST*/ gChestTrackerIcon,
     /*RCTYPE_OWL*/ gWorldMapOwlFaceTex,
     /*RCTYPE_POT*/ gPotTrackerIcon,
     /*RCTYPE_REMAINS*/ gItemIconBombersNotebookTex,

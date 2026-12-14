@@ -180,6 +180,12 @@ void GeneratePools(RandoSaveInfo& saveInfo, std::vector<RandoCheckId>& checkPool
                 }
             }
 
+            // Opening Dungeon is everything before the winding hallway within the Clock Tower Interior.
+            if (randoStaticCheck.randoCheckType == RCTYPE_OPENING_CHEST &&
+                saveInfo.randoSaveOptions[RO_SHUFFLE_OPENING_DUNGEON_CHEST] == RO_GENERIC_NO) {
+                continue;
+            }
+
             // Excluded checks are always left out of the check pool, but what happens to them depends on what their
             // vanilla item is worth. A check whose vanilla item is junk (grass, pots, snowballs...) has nothing worth
             // preserving, so it stays unshuffled and behaves exactly like it does in vanilla, and its item never enters
