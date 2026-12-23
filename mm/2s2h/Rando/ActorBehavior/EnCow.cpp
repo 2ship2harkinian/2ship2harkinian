@@ -1,10 +1,13 @@
 #include "ActorBehavior.h"
 #include <libultraship/bridge/consolevariablebridge.h>
 #include "2s2h/ObjectExtension/ActorListIndex.h"
+#include "assets/2s2h_assets.h"
 
 extern "C" {
 #include "variables.h"
 #include "overlays/actors/ovl_En_Cow/z_en_cow.h"
+Gfx* ResourceMgr_LoadGfxByName(const char* path);
+extern PlayState* gPlayState;
 }
 
 std::map<std::tuple<s16, s16, s16>, RandoCheckId> cowMap = {
@@ -18,6 +21,38 @@ std::map<std::tuple<s16, s16, s16>, RandoCheckId> cowMap = {
     { { SCENE_KAKUSIANA, 10, 3 }, RC_GREAT_BAY_COAST_COW_BACK },
     { { SCENE_KAKUSIANA, 10, 7 }, RC_GREAT_BAY_COAST_COW_FRONT },
 };
+
+static const char* EnCowGetNoseRingDL(EnCow* actor) {
+    if (!CVarGetInteger("gRando.CSMC", 0)) {
+        return gCowNoseRingRandomDL;
+    }
+
+    RandoCheckId randoCheckId = Rando::ActorBehavior::GetObjectRandoCheckId(actor);
+    RandoItemId randoItemId = Rando::ConvertItem(RANDO_SAVE_CHECKS[randoCheckId].randoItemId, randoCheckId);
+    RandoItemType randoItemType = Rando::StaticData::Items[randoItemId].randoItemType;
+
+    switch (randoItemType) {
+        case RITYPE_BOSS_KEY:
+            return gCowNoseRingBossKeyDL;
+        case RITYPE_HEALTH:
+            return gCowNoseRingHeartDL;
+        case RITYPE_LESSER:
+            return gCowNoseRingLesserDL;
+        case RITYPE_MAJOR:
+            return gCowNoseRingMajorDL;
+        case RITYPE_MASK:
+            return gCowNoseRingMaskDL;
+        case RITYPE_SKULLTULA_TOKEN:
+            return gCowNoseRingTokenDL;
+        case RITYPE_SMALL_KEY:
+            return gCowNoseRingSmallKeyDL;
+        case RITYPE_STRAY_FAIRY:
+            return gCowNoseRingFairyDL;
+        default:
+            return gCowNoseRingJunkDL;
+
+    }
+}
 
 void Rando::ActorBehavior::InitEnCowBehavior() {
     // Identify cow based on scene ID, room, and actor list index
@@ -73,6 +108,26 @@ void Rando::ActorBehavior::InitEnCowBehavior() {
     });
 
     bool shouldRegister = IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_COWS];
+
+    COND_VB_SHOULD(VB_HIDE_COW_NOSE_RING, shouldRegister, {
+        EnCow* enCow = va_arg(args, EnCow*);
+        RandoCheckId randoCheckId = GetObjectRandoCheckId(enCow);
+        if (randoCheckId == RC_UNKNOWN) {
+            return;
+        }
+        
+        if (!RANDO_SAVE_CHECKS[randoCheckId].cycleObtained) {
+            Gfx** dList = va_arg(args, Gfx**);
+            const char* noseRingDL = EnCowGetNoseRingDL(enCow);
+            if (noseRingDL != nullptr) {
+                Gfx* noseRing = ResourceMgr_LoadGfxByName(noseRingDL);
+                if (noseRing != nullptr) {
+                    *dList = noseRing;
+                    *should = false;
+                }
+            }
+        }
+    });
 
     COND_VB_SHOULD(VB_GIVE_ITEM_FROM_COW, shouldRegister, {
         // Original Should is the Range check, if it fails just Return.

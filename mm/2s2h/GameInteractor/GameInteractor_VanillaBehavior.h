@@ -1278,6 +1278,15 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - `*EnCow`
+    // - `**Gfx dList`
+    VB_HIDE_COW_NOSE_RING,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `u8` (btn)
     VB_INTERFACE_LOAD_DPAD_ITEM_ICON,
 
