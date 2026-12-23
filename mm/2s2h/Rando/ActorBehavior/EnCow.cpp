@@ -50,7 +50,6 @@ static const char* EnCowGetNoseRingDL(EnCow* actor) {
             return gCowNoseRingFairyDL;
         default:
             return gCowNoseRingJunkDL;
-
     }
 }
 
@@ -115,7 +114,7 @@ void Rando::ActorBehavior::InitEnCowBehavior() {
         if (randoCheckId == RC_UNKNOWN) {
             return;
         }
-        
+
         if (!RANDO_SAVE_CHECKS[randoCheckId].cycleObtained) {
             Gfx** dList = va_arg(args, Gfx**);
             const char* noseRingDL = EnCowGetNoseRingDL(enCow);
