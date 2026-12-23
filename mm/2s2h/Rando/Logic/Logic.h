@@ -781,6 +781,9 @@ inline bool CanKillEnemy(ActorId EnemyId) {
     }
 }
 
+#define CAN_SPAWN_GOSSIP_FAIRY (CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA))
+#define CAN_SPAWN_BIG_GOSSIP_FAIRY (CAN_PLAY_SONG(STORMS))
+
 } // namespace Logic
 
 } // namespace Rando
