@@ -1594,7 +1594,9 @@ void Player_UpdateBottleHeld(PlayState* play, Player* player, ItemId itemId, Pla
         player->heldItemAction = itemAction;
     }
 
-    player->itemAction = itemAction;
+    if (GameInteractor_Should(VB_PLAYER_UPDATE_BOTTLE_HELD, true)) {
+        player->itemAction = itemAction;
+    }
 }
 
 void Player_ReleaseLockOn(Player* player) {
@@ -3759,7 +3761,7 @@ s32 func_80128640(PlayState* play, Player* player, Gfx* dlist) {
         // Note this does not check for PLAYER_BOTTLE_NONE, which would produce an OoB access on sPlayerBottleColors.
         // Under normal circunstances it should not be a problem because of the previous
         // `player->leftHandType == PLAYER_MODELTYPE_LH_BOTTLE` check
-        if (bottle != PLAYER_BOTTLE_EMPTY) {
+        if (GameInteractor_Should(VB_DRAW_BOTTLE_CONTENTS, bottle != PLAYER_BOTTLE_EMPTY, bottle)) {
             Color_RGB8* bottleColor = &sPlayerBottleColors[bottle];
 
             gDPSetEnvColor(POLY_XLU_DISP++, bottleColor->r, bottleColor->g, bottleColor->b, 0);
