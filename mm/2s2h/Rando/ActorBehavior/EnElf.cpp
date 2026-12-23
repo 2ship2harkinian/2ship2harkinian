@@ -11,9 +11,9 @@ extern "C" {
 bool TryGiveFairyCheck(EnElf* enElf) {
     RandoCheckId randoCheckId = Rando::ActorBehavior::GetObjectRandoCheckId(enElf);
     if (randoCheckId != RC_UNKNOWN) {
-        RandoSaveCheck* randoSaveCheck = &RANDO_SAVE_CHECKS[randoCheckId];
-        if (randoSaveCheck->shuffled && !randoSaveCheck->cycleObtained) {
-            return randoSaveCheck->eligible = true;
+        RandoSaveCheck& randoSaveCheck = RANDO_SAVE_CHECKS[randoCheckId];
+        if (randoSaveCheck.shuffled && !randoSaveCheck.cycleObtained) {
+            return randoSaveCheck.eligible = true;
         }
     }
     return false;
