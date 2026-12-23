@@ -3,7 +3,7 @@
 #include "2s2h/GameInteractor/GameInteractor_VanillaBehavior.h"
 #include "2s2h/Enhancements/FrameInterpolation/FrameInterpolation.h"
 #include "2s2h/ShipInit.hpp"
-#include "assets/objects/object_custom_bottles/object_custom_bottles.h"
+#include "assets/custom/objects/object_custom_bottles/object_custom_bottles.h"
 
 #include <string>
 
