@@ -1,4 +1,3 @@
-#include "EnElf.h"
 #include "Rando/Rando.h"
 #include "ActorBehavior.h"
 
@@ -34,7 +33,7 @@ void EnElf_DrawCustom(Actor* thisx, PlayState* play) {
     Rando::DrawItem(Rando::ConvertItem(randoSaveCheck.randoItemId, randoCheckId), randoCheckId, thisx);
 }
 
-void SpawnRandoFairy(f32 posX, f32 posY, f32 posZ, RandoCheckId randoCheckId, s32 fairyType) {
+void Rando::SpawnRandoFairy(f32 posX, f32 posY, f32 posZ, RandoCheckId randoCheckId, s32 fairyType) {
     Actor* actor = Actor_Spawn(&gPlayState->actorCtx, gPlayState, ACTOR_EN_ELF, posX, posY, posZ, 0, 0, 0,
                                FAIRY_PARAMS(fairyType, false, 0));
     if (randoCheckId != RC_UNKNOWN && RANDO_SAVE_CHECKS[randoCheckId].shuffled &&

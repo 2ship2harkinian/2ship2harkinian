@@ -3,7 +3,6 @@
 #include "2s2h/ShipUtils.h"
 #include "2s2h/CustomMessage/CustomMessage.h"
 #include "2s2h/ObjectExtension/ActorListIndex.h"
-#include "2s2h/Rando/ActorBehavior/EnElf.h"
 
 #include <vector>
 
