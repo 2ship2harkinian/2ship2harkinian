@@ -64,17 +64,9 @@ static void RegisterCustomBottleContents() {
         PlayerBottle bottle = static_cast<PlayerBottle>(va_arg(args, int));
         const char* contentDLName = sCustomBottleContents[bottle];
 
-        Gfx* resolvedContent = nullptr;
-
-        if (contentDLName != nullptr) {
-            resolvedContent = ResourceMgr_LoadGfxByName(contentDLName);
-        }
-
-        if (resolvedContent != nullptr) {
-            if (ResourceMgr_DListExistsForCurrentAltState(contentDLName)) {
-                *should = false;
-                gSPDisplayList(gPlayState->state.gfxCtx->polyXlu.p++, resolvedContent);
-            }
+        if (contentDLName != nullptr && ResourceMgr_DListExistsForCurrentAltState(contentDLName)) {
+            *should = false;
+            gSPDisplayList(gPlayState->state.gfxCtx->polyXlu.p++, ResourceMgr_LoadGfxByName(contentDLName));
         }
     });
 
