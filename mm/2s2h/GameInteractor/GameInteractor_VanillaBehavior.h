@@ -1249,6 +1249,15 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - `*EnCow`
+    // - `**Gfx dList`
+    VB_HIDE_COW_NOSE_RING,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `*f32`
     // TODO: Convert to event
     VB_HOOKSHOT_SET_SPEED,
