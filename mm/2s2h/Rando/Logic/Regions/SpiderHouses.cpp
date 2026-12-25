@@ -285,6 +285,7 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_SWAMP_SPIDER_HOUSE_TREE_ROOM] = RandoRegion{ .name = "Tree Room", .sceneId = SCENE_KINSTA1,
         .checks = {
+            CHECK(RC_SWAMP_SKULLTULA_TREE_ROOM_BIG_GOSSIP_FAIRY, CAN_SPAWN_BIG_GOSSIP_FAIRY),
             CHECK(RC_SWAMP_SKULLTULA_TREE_ROOM_GOSSIP_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
             CHECK(RC_SWAMP_SKULLTULA_TREE_ROOM_GRASS_01, CanKillEnemy(ACTOR_EN_SW)),
             CHECK(RC_SWAMP_SKULLTULA_TREE_ROOM_GRASS_02, CanKillEnemy(ACTOR_EN_SW)),
