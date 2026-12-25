@@ -53,6 +53,8 @@ void SetExcludedChecksInConfig(std::vector<RandoCheckId>& excludedChecks);
 
 std::vector<RandoCheckId> FindMultiItemPlacement(RandoItemId randoItemId);
 
+void SpawnRandoFairy(f32 posX, f32 posY, f32 posZ, RandoCheckId randoCheckId, s32 fairyType);
+
 } // namespace Rando
 
 #endif
