@@ -43,6 +43,7 @@ static RegisterShipInitFunc initFunc([]() {
         .checks = {
             // TODO: Trick: Jumpslash to clip through (similar to Clock Town Straw).
             // Zora can just climb up, adding it to logic for now but if someone wants to make it a trick later feel free.
+            // This bean logic will need refactoring when entrance rando is merged.
             CHECK(RC_DOGGY_RACETRACK_CHEST, HAS_ITEM(ITEM_HOOKSHOT) || (CAN_USE_DAY2_RAIN_BEAN && CAN_BE_GORON && HAS_ITEM(ITEM_POWDER_KEG)) || CAN_BE_ZORA || CAN_GROW_BEAN_PLANT),
             CHECK(RC_DOGGY_RACETRACK_PIECE_OF_HEART,    HAS_ITEM(ITEM_MASK_TRUTH)),
             CHECK(RC_DOGGY_RACETRACK_POT_01, true),
