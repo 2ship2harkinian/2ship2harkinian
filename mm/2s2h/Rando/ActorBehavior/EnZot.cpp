@@ -44,7 +44,7 @@ void Rando::ActorBehavior::InitEnZotBehavior() {
         }
     });
     COND_VB_SHOULD(VB_GIVE_POT_GAME_REWARD, IS_RANDO, {
-        RandoSaveCheck randoSaveCheck = RANDO_SAVE_CHECKS[RC_ZORA_CAPE_POT_GAME_REWARD];
+        RandoSaveCheck& randoSaveCheck = RANDO_SAVE_CHECKS[RC_ZORA_CAPE_POT_GAME_REWARD];
         if (randoSaveCheck.shuffled && !randoSaveCheck.cycleObtained) {
             // Still charge for the pot replacement.
             Rupees_ChangeBy(-10);
