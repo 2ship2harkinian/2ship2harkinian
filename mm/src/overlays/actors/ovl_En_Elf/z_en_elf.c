@@ -436,13 +436,11 @@ void EnElf_Init(Actor* thisx, PlayState* play2) {
             EnElf_SetupAction(this, func_8088E0E0);
             func_8088C51C(this, 6);
             this->fairyFlags |= 8;
-            if (GameInteractor_Should(VB_SPAWN_FOUNTAIN_ELF, true, this)) {
-                s32 i;
+            s32 i;
 
-                for (i = 0; i < 8; i++) {
-                    Actor_Spawn(&play->actorCtx, play, ACTOR_EN_ELF, thisx->world.pos.x, thisx->world.pos.y - 30.0f,
-                                thisx->world.pos.z, 0, 0, 0, FAIRY_PARAMS(FAIRY_TYPE_6, false, 0));
-                }
+            for (i = 0; i < 8; i++) {
+                Actor_Spawn(&play->actorCtx, play, ACTOR_EN_ELF, thisx->world.pos.x, thisx->world.pos.y - 30.0f,
+                            thisx->world.pos.z, 0, 0, 0, FAIRY_PARAMS(FAIRY_TYPE_6, false, 0));
             }
             break;
 
@@ -695,8 +693,6 @@ void func_8088DD34(EnElf* this, PlayState* play) {
             if (this->fairyFlags & 0x400) {
                 Flags_SetCollectible(play, this->collectibleFlag);
             }
-        } else {
-            Actor_Kill(&this->actor);
         }
         return;
     }

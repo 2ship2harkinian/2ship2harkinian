@@ -2348,22 +2348,6 @@ typedef enum {
     // true
     // ```
     // #### `args`
-    // - `*EnElf`
-    VB_SPAWN_FOUNTAIN_ELF,
-
-    // #### `result`
-    // ```c
-    // true
-    // ```
-    // #### `args`
-    // - `*EnGs`
-    VB_SPAWN_GOSSIP_ELF,
-
-    // #### `result`
-    // ```c
-    // true
-    // ```
-    // #### `args`
     // - '*f32' (incrStep)
     // - '*f32' (maxSpeed)
     // - '*f32' (speed)
