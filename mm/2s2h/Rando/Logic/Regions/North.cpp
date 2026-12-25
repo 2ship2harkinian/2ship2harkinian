@@ -431,7 +431,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_SMALL_SNOWBALL_03, true),
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_TREE_01, true),
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_TREE_02, true),
-            CHECK(RC_ENEMY_DROP_TEKTITE, CanKillEnemy(ACTOR_EN_TITE) && (IS_DAY() || (CAN_USE_EXPLOSIVE() && IS_NIGHT()))),
+            CHECK(RC_ENEMY_DROP_TEKTITE, CanKillEnemy(ACTOR_EN_TITE) && (IS_DAY() || (CanKillEnemy(ACTOR_OBJ_SNOWBALL) && IS_NIGHT()))),
             CHECK(RC_ENEMY_DROP_BOE, CanKillEnemy(ACTOR_EN_MKK) && IS_NIGHT()), // Night only
             CHECK(RC_ENEMY_DROP_WOLFOS, CanKillEnemy(ACTOR_OBJ_SNOWBALL) && CanKillEnemy(ACTOR_EN_WF) && SECOND_DAY()), // Day 2 only
             CHECK(RC_ENEMY_DROP_SNAPPER, CanKillEnemy(ACTOR_OBJ_SNOWBALL) && CanKillEnemy(ACTOR_EN_KAME) && FINAL_DAY()), // Day 3 only
