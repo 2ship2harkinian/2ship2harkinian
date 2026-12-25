@@ -57,15 +57,14 @@ void Rando::ActorBehavior::InitObjSwprizeBehavior() {
             randoCheckId = (RandoCheckId)(it->second + i);
         }
         if (randoCheckId != RC_UNKNOWN && RANDO_SAVE_CHECKS[randoCheckId].shuffled) {
+            *should = false;
             if (!RANDO_SAVE_CHECKS[randoCheckId].cycleObtained) {
-                *should = false;
                 // Let z_obj_swprize do the heavy lifting with angles
                 *collectible = *SpawnSoilDrop(objSwprize->actor.world.pos, randoCheckId);
             }
             if (randoCheckId == RC_ROMANI_RANCH_DAY_1_SOFT_SOIL) {
                 // Allows getting both Romani Ranch day 1 and day 2/3 soil checks in one cycle.
                 Flags_UnsetSwitch(gPlayState, 20);
-                *should = false;
             }
         }
     });
