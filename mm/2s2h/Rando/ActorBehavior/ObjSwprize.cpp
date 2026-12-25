@@ -50,7 +50,7 @@ void Rando::ActorBehavior::InitObjSwprizeBehavior() {
         ObjSwprize* objSwprize = va_arg(args, ObjSwprize*);
         // Used to offset check id's when a soil patch produces a trio of items.
         s32 i = va_arg(args, s32);
-        Actor** collectible = va_arg(args, Actor**);
+        Actor* collectible = va_arg(args, Actor*);
         auto it = softSoilMap.find(
             { gPlayState->sceneId, gPlayState->roomCtx.curRoom.num, GetActorListIndex((Actor*)objSwprize) });
         if (it != softSoilMap.end()) {
@@ -60,7 +60,7 @@ void Rando::ActorBehavior::InitObjSwprizeBehavior() {
             if (!RANDO_SAVE_CHECKS[randoCheckId].cycleObtained) {
                 *should = false;
                 // Let z_obj_swprize do the heavy lifting with angles
-                *collectible = SpawnSoilDrop(objSwprize->actor.world.pos, randoCheckId);
+                *collectible = *SpawnSoilDrop(objSwprize->actor.world.pos, randoCheckId);
             }
             if (randoCheckId == RC_ROMANI_RANCH_DAY_1_SOFT_SOIL) {
                 // Allows getting both Romani Ranch day 1 and day 2/3 soil checks in one cycle.

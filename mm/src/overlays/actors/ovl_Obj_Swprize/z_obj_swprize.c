@@ -60,7 +60,7 @@ void func_80C253D0(ObjSwprize* this, PlayState* play) {
 
     if (type == 2) {
         for (i = 0; i < 3; i++) {
-            if (GameInteractor_Should(VB_OBJ_SWPRIZE_DROP_COLLECTIBLE, true, this, i, &collectible)) {
+            if (GameInteractor_Should(VB_OBJ_SWPRIZE_DROP_COLLECTIBLE, true, this, i, collectible)) {
                 collectible = Item_DropCollectible(play, &thisx->world.pos, temp_s0);
             }
             if (collectible != NULL) {
@@ -74,7 +74,7 @@ void func_80C253D0(ObjSwprize* this, PlayState* play) {
             }
         }
     } else {
-        if (GameInteractor_Should(VB_OBJ_SWPRIZE_DROP_COLLECTIBLE, true, this, 0, &collectible)) {
+        if (GameInteractor_Should(VB_OBJ_SWPRIZE_DROP_COLLECTIBLE, true, this, 0, collectible)) {
             collectible = Item_DropCollectible(play, &thisx->world.pos, temp_s0);
         }
         if ((collectible != NULL) && (sp78.y < 0.98f)) {

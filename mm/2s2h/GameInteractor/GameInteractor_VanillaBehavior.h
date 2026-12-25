@@ -1655,7 +1655,7 @@ typedef enum {
     // #### `args`
     // - `*ObjSwprize this`
     // - `s32 i`
-    // - `**Actor collectible`
+    // - `*Actor collectible`
     VB_OBJ_SWPRIZE_DROP_COLLECTIBLE,
 
     // #### `result`
