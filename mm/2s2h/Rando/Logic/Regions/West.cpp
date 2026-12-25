@@ -348,7 +348,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_ZORA_CAPE_WATERFALL_PIECE_OF_HEART,   CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)),
             CHECK(RC_ZORA_CAPE_NEAR_BEAVERS_POT_01,        true),
             CHECK(RC_ZORA_CAPE_NEAR_BEAVERS_POT_02,        true),
-            CHECK(RC_ZORA_CAPE_POT_GAME_REWARD,            CAN_BE_ZORA),
+            CHECK(RC_ZORA_CAPE_POT_GAME_REWARD,            CAN_BE_ZORA || (CAN_BE_GORON && HAS_ITEM(ITEM_POWDER_KEG))),
             CHECK(RC_ZORA_CAPE_TREE_01,                    true),
             CHECK(RC_ZORA_CAPE_TREE_02,                    true),
             CHECK(RC_ZORA_CAPE_TREE_03,                    HAS_ITEM(ITEM_HOOKSHOT)),
