@@ -131,7 +131,7 @@ void Rando::ActorBehavior::InitEnElfBehavior() {
 
     COND_HOOK(OnSceneFlagSet, shouldRegister, [](s16 sceneId, FlagType flagType, u32 flag) {
         if (flagType == FLAG_CYCL_SCENE_SWITCH) {
-            auto it = enElfMap.find({sceneId, gPlayState->roomCtx.curRoom.num, flag});
+            auto it = enElfMap.find({ sceneId, gPlayState->roomCtx.curRoom.num, flag });
             if (it == enElfMap.end()) {
                 return;
             }
