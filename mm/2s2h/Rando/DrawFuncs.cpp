@@ -1426,11 +1426,6 @@ extern void DrawClock(RandoItemId randoItemId, Actor* actor) {
     CLOSE_DISPS(gPlayState->state.gfxCtx);
 }
 
-// JasonTODO: these functions need to be organized like the enemy draws above.
-// Group them into limb overrides, draw snippets (bombers, townspeople, etc.),
-// and then the actual draw functions. Maybe the snippets can be renamed like
-// DrawTownspeople_Juggler(), DrawBombers_Jim(), etc.
-
 void Shared_TransformLimbDraw(PlayState* play, s32 limbIndex, Actor* thisx) {
     // Even if this does nothing, it must exist, as TransformLimbDrawOpa is not null checked before invocation.
     // Used for any NPC soul that needs it.

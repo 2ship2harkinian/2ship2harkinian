@@ -454,10 +454,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
         if (sceneId == SCENE_33ZORACITY) {
             if (DOOR_GET_TRANSITION_ID(actor) < 4 && IsNpcSoulMissing(RI_SOUL_NPC_ZORAS)) {
-                // << JasonTODO: this might be unnecessary
-                actor->params &= ~0x3FF;
-                actor->params |= (ENDOOR_TYPE_SCHEDULE << 7) | ENDOOR_SCH_TYPE_DAMPES_HOUSE;
-                // >>
                 enDoor->doorType = ENDOOR_TYPE_SCHEDULE;
                 enDoor->typeVar.schType = ENDOOR_SCH_TYPE_DAMPES_HOUSE;
             }
@@ -466,10 +462,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
                 CURRENT_DAY == 3 &&
                     (IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN) || IsNpcSoulMissing(RI_SOUL_NPC_SAKON) ||
                      IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY))) {
-                // << JasonTODO: this might be unnecessary
-                actor->params &= ~0x7F;
-                actor->params |= ENDOOR_SCH_TYPE_DAMPES_HOUSE;
-                // >>
                 enDoor->typeVar.schType = ENDOOR_SCH_TYPE_DAMPES_HOUSE;
             }
         }
@@ -484,10 +476,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
         if (sceneId == SCENE_33ZORACITY) {
             if (DOOR_GET_TRANSITION_ID(actor) < 4 && doorType == ENDOOR_TYPE_SCHEDULE &&
                 !IsNpcSoulMissing(RI_SOUL_NPC_ZORAS)) {
-                // << JasonTODO: this might be unnecessary
-                actor->params &= ~0x3FF;
-                actor->params |= (ENDOOR_TYPE_WHOLE_DAY << 7) | 0x7F;
-                // >>
                 enDoor->doorType = ENDOOR_TYPE_WHOLE_DAY;
                 enDoor->typeVar.halfDayCheck = 0x7f;
             }
@@ -497,10 +485,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
                 (CURRENT_DAY == 2 && !IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) && !IsNpcSoulMissing(RI_SOUL_NPC_POSTMAN) ||
                  CURRENT_DAY == 3 && !IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN) &&
                      !IsNpcSoulMissing(RI_SOUL_NPC_SAKON) && !IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY))) {
-                // << JasonTODO: this might be unnecessary
-                actor->params &= ~0x7F;
-                actor->params |= ENDOOR_SCH_TYPE_LAUNDRY_POOL;
-                // >>
                 enDoor->typeVar.schType = ENDOOR_SCH_TYPE_LAUNDRY_POOL;
             }
         }
