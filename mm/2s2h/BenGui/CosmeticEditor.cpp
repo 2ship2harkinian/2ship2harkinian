@@ -991,42 +991,6 @@ void CosmeticEditorWindow::DrawElement() {
                                    .Step(0.01f)
                                    .Size(ImVec2(300.0f, 0.0f))
                                    .Color(THEME_COLOR));
-    UIWidgets::CVarSliderFloat("Scale", CVAR_COSMETIC("tempScale"),
-                               UIWidgets::FloatSliderOptions()
-                                   .Format("%.3f")
-                                   .Min(0.002f)
-                                   .Max(0.05f)
-                                   .DefaultValue(0.01f)
-                                   .Step(0.001f)
-                                   .Size(ImVec2(300.0f, 0.0f))
-                                   .Color(THEME_COLOR));
-    UIWidgets::CVarSliderFloat("Y Translate", CVAR_COSMETIC("tempY"),
-                               UIWidgets::FloatSliderOptions()
-                                   .Format("%4.f")
-                                   .Min(-4000.0f)
-                                   .Max(4000.0f)
-                                   .DefaultValue(-2000.0f)
-                                   .Step(200.0f)
-                                   .Size(ImVec2(300.0f, 0.0f))
-                                   .Color(THEME_COLOR));
-    UIWidgets::CVarSliderFloat("Flame Scale", CVAR_COSMETIC("tempFlameScale"),
-                               UIWidgets::FloatSliderOptions()
-                                   .Format("%2.f")
-                                   .Min(2.0f)
-                                   .Max(100.0f)
-                                   .DefaultValue(10.0f)
-                                   .Step(1.0f)
-                                   .Size(ImVec2(300.0f, 0.0f))
-                                   .Color(THEME_COLOR));
-    UIWidgets::CVarSliderFloat("Flame Offset", CVAR_COSMETIC("tempFlameOffset"),
-                               UIWidgets::FloatSliderOptions()
-                                   .Format("%4.f")
-                                   .Min(-4000.0f)
-                                   .Max(4000.0f)
-                                   .DefaultValue(1000.0f)
-                                   .Step(200.0f)
-                                   .Size(ImVec2(300.0f, 0.0f))
-                                   .Color(THEME_COLOR));
     UIWidgets::CVarCheckbox(
         "Randomize all Cosmetics on Randomizer Generation", kCosmeticRandomizeOnSeedGenCvar,
         UIWidgets::CheckboxOptions()
