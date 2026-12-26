@@ -110,11 +110,7 @@ static const char* sCustomBottleContents[PLAYER_BOTTLE_MAX] = {
 
 static void RegisterCustomBottleContents() {
 
-    COND_VB_SHOULD(VB_DRAW_BOTTLE_CONTENTS, true, {
-        if (!ResourceMgr_IsAltAssetsEnabled()) {
-            return;
-        }
-
+    COND_VB_SHOULD(VB_DRAW_BOTTLE_CONTENTS, ResourceMgr_IsAltAssetsEnabled(), {
         PlayerBottle bottle = static_cast<PlayerBottle>(va_arg(args, int));
         const char* contentDLName = sCustomBottleContents[bottle];
 
