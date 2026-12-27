@@ -789,6 +789,7 @@ inline bool CanKillEnemy(ActorId EnemyId) {
          (BETWEEN(TIME_DAY1_AM_06_00, TIME_NIGHT1_PM_09_00) || BETWEEN(TIME_DAY2_AM_06_00, TIME_NIGHT2_PM_09_00)) || \
      HAS_NPC_SOUL(SHOPKEEPER_PARTTIMER) &&                                                                           \
          (BETWEEN(TIME_NIGHT1_PM_10_00, TIME_DAY2_AM_06_00) || BETWEEN(TIME_NIGHT2_PM_10_00, TIME_NIGHT3_PM_09_00)))
+#define CAN_TALK_TO_GIBDOS (HAS_NPC_SOUL(TALKING_GIBDOS) && HAS_ITEM(ITEM_MASK_GIBDO))
 
 } // namespace Logic
 
