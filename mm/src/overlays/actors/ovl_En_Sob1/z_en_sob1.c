@@ -195,7 +195,8 @@ u16 EnSob1_GetTalkOption(EnSob1* this, PlayState* play) {
     if (this->shopType == BOMB_SHOP) {
         if ((gSaveContext.save.day == 1) && (CURRENT_TIME >= CLOCK_TIME(6, 0))) {
             return 0x648;
-        } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG)) {
+        } else if (GameInteractor_Should(VB_EN_SOB1_HAS_BIGGER_BOMB_BAG,
+                                         CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG))) {
             return 0x649;
         } else {
             return 0x64A;

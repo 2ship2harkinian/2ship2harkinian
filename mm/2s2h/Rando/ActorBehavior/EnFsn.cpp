@@ -84,7 +84,7 @@ void Rando::ActorBehavior::InitEnFsnBehavior() {
     });
 
     COND_VB_SHOULD(VB_EN_FSN_HAS_BIGGER_BOMB_BAG, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS], {
-        if (IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY) && !IsNpcSoulMissing(RI_SOUL_NPC_SAKON)) {
+        if (IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY) || IsNpcSoulMissing(RI_SOUL_NPC_SAKON)) {
             *should = false;
         }
     });
