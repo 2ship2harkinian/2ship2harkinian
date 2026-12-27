@@ -1,10 +1,13 @@
 #include "ActorBehavior.h"
 #include <libultraship/bridge/consolevariablebridge.h>
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 extern "C" {
 #include "variables.h"
 
 #include "overlays/actors/ovl_Obj_Moon_Stone/z_obj_moon_stone.h"
+
+void func_80C06640(ObjMoonStone* objMoonStone, PlayState* play);
 }
 
 void ObjMoonstone_DrawCustom(Actor* thisx, PlayState* play) {
@@ -24,6 +27,13 @@ void ObjMoonstone_DrawCustom(Actor* thisx, PlayState* play) {
     }
 }
 
+void ObjMoonStone_IdleCustom(ObjMoonStone* objMoonStone, PlayState* play) {
+    if (!IsNpcSoulMissing(RI_SOUL_NPC_PROFESSOR_SHIKASHI)) {
+        // Make talkable again.
+        objMoonStone->actionFunc = func_80C06640;
+    }
+}
+
 void Rando::ActorBehavior::InitObjMoonStoneBehavior() {
     COND_ID_HOOK(OnActorInit, ACTOR_OBJ_MOON_STONE, IS_RANDO, [](Actor* actor) {
         // Only replace the draw if the stone would have been drawn normally
@@ -31,6 +41,14 @@ void Rando::ActorBehavior::InitObjMoonStoneBehavior() {
             actor->draw = ObjMoonstone_DrawCustom;
         }
     });
+
+    COND_ID_HOOK(OnActorInit, ACTOR_OBJ_MOON_STONE, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS],
+                 [](Actor* actor) {
+                     ObjMoonStone* objMoonStone = (ObjMoonStone*)actor;
+                     if (objMoonStone->unk194 == 0 && IsNpcSoulMissing(RI_SOUL_NPC_PROFESSOR_SHIKASHI)) {
+                         objMoonStone->actionFunc = ObjMoonStone_IdleCustom;
+                     }
+                 });
 
     COND_VB_SHOULD(VB_REVEAL_MOON_STONE_IN_CRATER, IS_RANDO, {
         ObjMoonStone* objMoonStone = va_arg(args, ObjMoonStone*);
