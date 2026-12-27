@@ -379,15 +379,15 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_ZORA_HALL_LULUS_ROOM] = RandoRegion{ .name = "Lulu's Room", .sceneId = SCENE_BANDROOM,
         .checks = {
-            CHECK(RC_ZORA_HALL_SCRUB_DEED,           HAS_NPC_SOUL(SCRUB_SALESMEN) && Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON),
-            CHECK(RC_ZORA_HALL_SCRUB_PIECE_OF_HEART, HAS_NPC_SOUL(SCRUB_SALESMEN) && Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON && CAN_BE_DEKU),
-            CHECK(RC_ZORA_HALL_SCRUB_POTION_REFILL,  HAS_NPC_SOUL(SCRUB_SALESMEN) && CAN_BE_ZORA),
+            CHECK(RC_ZORA_HALL_SCRUB_DEED,           HAS_NPC_SOUL(BUSINESS_SCRUBS) && Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON),
+            CHECK(RC_ZORA_HALL_SCRUB_PIECE_OF_HEART, HAS_NPC_SOUL(BUSINESS_SCRUBS) && Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON && CAN_BE_DEKU),
+            CHECK(RC_ZORA_HALL_SCRUB_POTION_REFILL,  HAS_NPC_SOUL(BUSINESS_SCRUBS) && CAN_BE_ZORA),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(ZORA_HALL, 3),                    ENTRANCE(ZORA_HALL_ROOMS, 2), true),
         },
         .events = {
-            EVENT(RE_ACCESS_GREEN_POTION_REFILL, HAS_NPC_SOUL(SCRUB_SALESMEN) && CAN_BE_ZORA),
+            EVENT(RE_ACCESS_GREEN_POTION_REFILL, HAS_NPC_SOUL(BUSINESS_SCRUBS) && CAN_BE_ZORA),
         },
     };
     Regions[RR_ZORA_HALL_MIKAUS_ROOM] = RandoRegion{ .name = "Mikau's Room", .sceneId = SCENE_BANDROOM,

@@ -494,6 +494,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_BEAVERS,                  DrawBeavers },
     { RI_SOUL_NPC_BOMB_SHOP_LADY,           DrawBombShopLady },
     { RI_SOUL_NPC_BOMBERS,                  DrawBombers },
+    { RI_SOUL_NPC_BUSINESS_SCRUBS,          DrawScrubSalesman },
     { RI_SOUL_NPC_BUTTERFLIES,              DrawButterflies },
     { RI_SOUL_NPC_CARPENTERS,               DrawCarpenter },
     { RI_SOUL_NPC_COWS,                     DrawCow },
@@ -537,13 +538,12 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_MR_BARTEN,                DrawMrBarten },
     { RI_SOUL_NPC_PAMELA_AND_FATHER,        DrawPamelaAndFather },
     { RI_SOUL_NPC_PIERRE,                   DrawPierre },
-    { RI_SOUL_NPC_PLAYGROUND_SCRUB,         DrawPlaygroundScrub },
+    { RI_SOUL_NPC_PLAYGROUND_SCRUBS,        DrawPlaygroundScrub },
     { RI_SOUL_NPC_POSTMAN,                  DrawPostman },
     { RI_SOUL_NPC_PROFESSOR_SHIKASHI,       DrawProfessorShikashi },
     { RI_SOUL_NPC_ROMANI,                   DrawRomani },
     { RI_SOUL_NPC_ROSA_SISTERS,             DrawRosaSisters },
     { RI_SOUL_NPC_SAKON,                    DrawSakon },
-    { RI_SOUL_NPC_SCRUB_SALESMEN,           DrawScrubSalesman },
     { RI_SOUL_NPC_SHARP,                    DrawComposerSharp },
     { RI_SOUL_NPC_SHIRO,                    DrawShiro },
     { RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP,   DrawShootingGallerySwamp },
@@ -778,6 +778,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_BEAVERS:
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
         case RI_SOUL_NPC_BOMBERS:
+        case RI_SOUL_NPC_BUSINESS_SCRUBS:
         case RI_SOUL_NPC_BUTTERFLIES:
         case RI_SOUL_NPC_CARPENTERS:
         case RI_SOUL_NPC_COWS:
@@ -821,13 +822,12 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_MR_BARTEN:
         case RI_SOUL_NPC_PAMELA_AND_FATHER:
         case RI_SOUL_NPC_PIERRE:
-        case RI_SOUL_NPC_PLAYGROUND_SCRUB:
+        case RI_SOUL_NPC_PLAYGROUND_SCRUBS:
         case RI_SOUL_NPC_POSTMAN:
         case RI_SOUL_NPC_PROFESSOR_SHIKASHI:
         case RI_SOUL_NPC_ROMANI:
         case RI_SOUL_NPC_ROSA_SISTERS:
         case RI_SOUL_NPC_SAKON:
-        case RI_SOUL_NPC_SCRUB_SALESMEN:
         case RI_SOUL_NPC_SHARP:
         case RI_SOUL_NPC_SHIRO:
         case RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP:

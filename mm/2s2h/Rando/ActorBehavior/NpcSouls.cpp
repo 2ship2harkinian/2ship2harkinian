@@ -61,6 +61,10 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_BOMBERS2,     RI_SOUL_NPC_BOMBERS },
     { ACTOR_EN_BOMJIMA,      RI_SOUL_NPC_BOMBERS },
     { ACTOR_EN_BOMJIMB,      RI_SOUL_NPC_BOMBERS },
+    // Business Scrubs
+    { ACTOR_EN_SCOPENUTS,    RI_SOUL_NPC_BUSINESS_SCRUBS },
+    { ACTOR_EN_AKINDONUTS,   RI_SOUL_NPC_BUSINESS_SCRUBS },
+    { ACTOR_EN_SELLNUTS,     RI_SOUL_NPC_BUSINESS_SCRUBS },
     // Butterflies
     { ACTOR_EN_BUTTE,        RI_SOUL_NPC_BUTTERFLIES },
     // Town and Milk Road Carpenters
@@ -162,7 +166,7 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     // Pierre the Scarecrow
     { ACTOR_EN_KAKASI,       RI_SOUL_NPC_PIERRE },
     // Playground Scrubs
-    { ACTOR_EN_LIFT_NUTS,    RI_SOUL_NPC_PLAYGROUND_SCRUB },
+    { ACTOR_EN_LIFT_NUTS,    RI_SOUL_NPC_PLAYGROUND_SCRUBS },
     // Postman - Moving and Counting Game
     { ACTOR_EN_PM,           RI_SOUL_NPC_POSTMAN },
     { ACTOR_EN_MM3,          RI_SOUL_NPC_POSTMAN },
@@ -175,10 +179,6 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_RZ,           RI_SOUL_NPC_ROSA_SISTERS },
     // Sakon
     { ACTOR_EN_SUTTARI,      RI_SOUL_NPC_SAKON },
-    // Scrub Salesmen
-    { ACTOR_EN_SCOPENUTS,    RI_SOUL_NPC_SCRUB_SALESMEN },
-    { ACTOR_EN_AKINDONUTS,   RI_SOUL_NPC_SCRUB_SALESMEN },
-    { ACTOR_EN_SELLNUTS,     RI_SOUL_NPC_SCRUB_SALESMEN },
     // Shiro
     { ACTOR_EN_STONE_HEISHI, RI_SOUL_NPC_SHIRO },
     // Soldiers
@@ -330,9 +330,9 @@ bool ShouldPreventDekuFlowerInit(Actor* actor) {
         (sceneId == SCENE_20SICHITAI || sceneId == SCENE_20SICHITAI2) && actorListIndex == 5 ||
         sceneId == SCENE_11GORONNOSATO || sceneId == SCENE_11GORONNOSATO2 || sceneId == SCENE_BANDROOM ||
         sceneId == SCENE_IKANA && actorListIndex == 2) {
-        return IsNpcSoulMissing(RI_SOUL_NPC_SCRUB_SALESMEN);
+        return IsNpcSoulMissing(RI_SOUL_NPC_BUSINESS_SCRUBS);
     } else if (sceneId == SCENE_DEKUTES && (actorListIndex == 0 || actorListIndex == 1)) {
-        return IsNpcSoulMissing(RI_SOUL_NPC_PLAYGROUND_SCRUB);
+        return IsNpcSoulMissing(RI_SOUL_NPC_PLAYGROUND_SCRUBS);
     }
     return false;
 }

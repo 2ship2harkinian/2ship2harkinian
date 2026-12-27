@@ -376,6 +376,7 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_BEAVERS:
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
         case RI_SOUL_NPC_BOMBERS:
+        case RI_SOUL_NPC_BUSINESS_SCRUBS:
         case RI_SOUL_NPC_BUTTERFLIES:
         case RI_SOUL_NPC_CARPENTERS:
         case RI_SOUL_NPC_COWS:
@@ -419,13 +420,12 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_MR_BARTEN:
         case RI_SOUL_NPC_PAMELA_AND_FATHER:
         case RI_SOUL_NPC_PIERRE:
-        case RI_SOUL_NPC_PLAYGROUND_SCRUB:
+        case RI_SOUL_NPC_PLAYGROUND_SCRUBS:
         case RI_SOUL_NPC_POSTMAN:
         case RI_SOUL_NPC_PROFESSOR_SHIKASHI:
         case RI_SOUL_NPC_ROMANI:
         case RI_SOUL_NPC_ROSA_SISTERS:
         case RI_SOUL_NPC_SAKON:
-        case RI_SOUL_NPC_SCRUB_SALESMEN:
         case RI_SOUL_NPC_SHARP:
         case RI_SOUL_NPC_SHIRO:
         case RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP:

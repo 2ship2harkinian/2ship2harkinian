@@ -239,6 +239,7 @@ std::map<RandoItemId, RandoStaticItem> Items = {
     RI(RI_SOUL_NPC_BEAVERS,                     "the", "Soul of Beavers",                                               RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BOMB_SHOP_LADY,              "the", "Soul of Bomb Shop Lady",                                        RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BOMBERS,                     "the", "Soul of Bombers",                                               RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
+    RI(RI_SOUL_NPC_BUSINESS_SCRUBS,             "the", "Soul of Business Scrubs",                                       RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BUTTERFLIES,                 "the", "Soul of Butterflies",                                           RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_CARPENTERS,                  "the", "Soul of Carpenters",                                            RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_COWS,                        "the", "Soul of Cows",                                                  RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
@@ -282,13 +283,12 @@ std::map<RandoItemId, RandoStaticItem> Items = {
     RI(RI_SOUL_NPC_MR_BARTEN,                   "the", "Soul of Mr Barten",                                             RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_PAMELA_AND_FATHER,           "the", "Soul of Pamela And Father",                                     RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_PIERRE,                      "the", "Soul of Pierre",                                                RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
-    RI(RI_SOUL_NPC_PLAYGROUND_SCRUB,            "the", "Soul of Playground Scrubs",                                     RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
+    RI(RI_SOUL_NPC_PLAYGROUND_SCRUBS,           "the", "Soul of Playground Scrubs",                                     RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_POSTMAN,                     "the", "Soul of Postman",                                               RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_PROFESSOR_SHIKASHI,          "the", "Soul of Professor Shikashi",                                    RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_ROMANI,                      "the", "Soul of Romani",                                                RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_ROSA_SISTERS,                "the", "Soul of Rosa Sisters",                                          RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_SAKON,                       "the", "Soul of Sakon",                                                 RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
-    RI(RI_SOUL_NPC_SCRUB_SALESMEN,              "the", "Soul of Scrub Salesmen",                                        RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_SHARP,                       "the", "Soul of Sharp",                                                 RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_SHIRO,                       "the", "Soul of Shiro",                                                 RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP,      "the", "Soul of Swamp Shooting Gallery Guy",                            RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
@@ -550,6 +550,7 @@ const char* GetIconTexturePath(RandoItemId randoItemId) {
         case RI_SOUL_NPC_BEAVERS:
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
         case RI_SOUL_NPC_BOMBERS:
+        case RI_SOUL_NPC_BUSINESS_SCRUBS:
         case RI_SOUL_NPC_BUTTERFLIES:
         case RI_SOUL_NPC_CARPENTERS:
         case RI_SOUL_NPC_COWS:
@@ -593,13 +594,12 @@ const char* GetIconTexturePath(RandoItemId randoItemId) {
         case RI_SOUL_NPC_MR_BARTEN:
         case RI_SOUL_NPC_PAMELA_AND_FATHER:
         case RI_SOUL_NPC_PIERRE:
-        case RI_SOUL_NPC_PLAYGROUND_SCRUB:
+        case RI_SOUL_NPC_PLAYGROUND_SCRUBS:
         case RI_SOUL_NPC_POSTMAN:
         case RI_SOUL_NPC_PROFESSOR_SHIKASHI:
         case RI_SOUL_NPC_ROMANI:
         case RI_SOUL_NPC_ROSA_SISTERS:
         case RI_SOUL_NPC_SAKON:
-        case RI_SOUL_NPC_SCRUB_SALESMEN:
         case RI_SOUL_NPC_SHARP:
         case RI_SOUL_NPC_SHIRO:
         case RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP:
