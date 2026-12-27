@@ -1,4 +1,3 @@
 <DisplayList Version="0">
-    <CallDisplayList Path="objects/object_stk/gSkullKidOcarinaOfTimeDL"/>
-    <EndDisplayList/>
+    <JumpToDisplayList Path="objects/object_stk/gSkullKidOcarinaOfTimeDL"/>
 </DisplayList>
