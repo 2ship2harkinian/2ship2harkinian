@@ -18,7 +18,7 @@ using namespace Rando::Logic;
 static RegisterShipInitFunc initFunc([]() {
     Regions[RR_CUCCO_SHACK] = RandoRegion{ .sceneId = SCENE_F01C,
         .checks = {
-            CHECK(RC_ROMANI_RANCH_GROG, HAS_NPC_SOUL(GROG) && HAS_ITEM(ITEM_MASK_BREMEN)),
+            CHECK(RC_ROMANI_RANCH_GROG, HAS_NPC_SOUL(GROG) && HAS_NPC_SOUL(CUCCOS) && HAS_ITEM(ITEM_MASK_BREMEN)),
             CHECK(RC_CUCCO_SHACK_LARGE_CRATE_01, true),
             CHECK(RC_CUCCO_SHACK_LARGE_CRATE_02, true),
             CHECK(RC_CUCCO_SHACK_LARGE_CRATE_03, true),
@@ -44,7 +44,7 @@ static RegisterShipInitFunc initFunc([]() {
             // TODO: Trick: Jumpslash to clip through (similar to Clock Town Straw).
             // Zora can just climb up, adding it to logic for now but if someone wants to make it a trick later feel free.
             CHECK(RC_DOGGY_RACETRACK_CHEST, HAS_ITEM(ITEM_HOOKSHOT) || CAN_USE_DAY2_RAIN_BEAN || CAN_BE_ZORA),
-            CHECK(RC_DOGGY_RACETRACK_PIECE_OF_HEART, HAS_NPC_SOUL(MAMAMU_YAN) && HAS_ITEM(ITEM_MASK_TRUTH)),
+            CHECK(RC_DOGGY_RACETRACK_PIECE_OF_HEART, HAS_NPC_SOUL(MAMAMU_YAN) && HAS_NPC_SOUL(DOGS) && HAS_ITEM(ITEM_MASK_TRUTH)),
             CHECK(RC_DOGGY_RACETRACK_POT_01, true),
             CHECK(RC_DOGGY_RACETRACK_POT_02, true),
             CHECK(RC_DOGGY_RACETRACK_POT_03, true),
@@ -138,7 +138,7 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(TERMINA_FIELD, 5),                ENTRANCE(MILK_ROAD, 0), true),
-            EXIT(ENTRANCE(ROMANI_RANCH, 0),                 ENTRANCE(MILK_ROAD, 1), AFTER(TIME_DAY3_AM_06_00) || RANDO_EVENTS[RE_DESTROY_MILK_ROAD_BOULDER]),
+            EXIT(ENTRANCE(ROMANI_RANCH, 0),                 ENTRANCE(MILK_ROAD, 1), AFTER(TIME_DAY3_AM_06_00) && HAS_NPC_SOUL(CARPENTERS) || RANDO_EVENTS[RE_DESTROY_MILK_ROAD_BOULDER]),
             EXIT(ENTRANCE(GORMAN_TRACK, 0),                 ENTRANCE(MILK_ROAD, 3), true),
         },
         .connections = {
