@@ -1785,6 +1785,22 @@ extern void DrawCucco() {
     DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
+s32 EnFsn_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == FSN_LIMB_TOUPEE) {
+        *dList = NULL;
+    }
+    return false;
+}
+
+void EnFsn_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == FSN_LIMB_HEAD) {
+        OPEN_DISPS(play->state.gfxCtx);
+        gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gFsnGlassesFrameDL);
+        gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gFsnGlassesLensesDL);
+        CLOSE_DISPS(play->state.gfxCtx);
+    }
+}
+
 extern void DrawCuriosityShopMan() {
     f32 scale = 0.01f;
     f32 yTrans = -3200.0f;
@@ -1799,7 +1815,8 @@ extern void DrawCuriosityShopMan() {
 
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
-    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnFsn_OverrideLimbDraw, EnFsn_PostLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     f32 flameOffset = 1200.0f;
