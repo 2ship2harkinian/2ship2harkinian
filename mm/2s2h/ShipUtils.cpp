@@ -112,6 +112,7 @@ std::array<const char*, 34> miscellaneousTextures = {
     gStrayFairyWoodfallIconTex,
     gTimerClockIconTex,
     gTriforcePieceTex,
+    gGrabTex,
     gFlippersTex,
     gWorldMapOwlFaceTex,
     gameplay_keep_Tex_053140,
