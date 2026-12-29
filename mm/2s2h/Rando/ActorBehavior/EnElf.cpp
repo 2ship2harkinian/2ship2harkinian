@@ -173,13 +173,21 @@ void Rando::ActorBehavior::InitEnElfBehavior() {
 
     COND_ID_HOOK(OnActorInit, ACTOR_EN_GS, shouldRegister, [](Actor* actor) {
         EnGs* stone = (EnGs*)actor;
+
+        // Is a smaller grotto gossip stone
+        if (stone->actor.params == ENGS_2) {
+            return;
+        }
+
         RandoGossipFairy randoGossipFairy = IdentifyGossipStoneFairy(stone->switchFlag);
 
         if (randoGossipFairy.randoCheckId == RC_UNKNOWN) {
             return;
         }
 
-        fairySpawnMap[randoGossipFairy.randoCheckId] = actor->world.pos;
+        Vec3f pos = actor->world.pos;
+        pos.y += 40.0f;
+        fairySpawnMap[randoGossipFairy.randoCheckId] = pos;
     });
 
     COND_HOOK(OnSceneInit, shouldRegister, [](s16 sceneId, s8 spawnNum) { fairySpawnMap.clear(); });
