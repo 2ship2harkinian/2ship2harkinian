@@ -306,7 +306,7 @@ bool ShouldPreventEnInvadepohInit(Actor* actor) {
 bool ShouldPreventShopkeepersInit(Actor* actor) {
     s16 sceneId = gPlayState->sceneId;
     if (sceneId == SCENE_8ITEMSHOP) {
-        if (CURRENT_DAY != 3 && CURRENT_TIME < CLOCK_TIME(21, 0)) {
+        if (CURRENT_DAY != 3 && CURRENT_TIME < CLOCK_TIME(21, 0) && CURRENT_TIME > CLOCK_TIME(6, 0)) {
             return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
         }
         return IsNpcSoulMissing(RI_SOUL_NPC_SHOPKEEPER_PARTTIMER);
