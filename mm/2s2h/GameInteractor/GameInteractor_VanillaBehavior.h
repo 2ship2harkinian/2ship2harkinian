@@ -629,6 +629,17 @@ typedef enum {
     // ```c
     // true
     // ```
+    // Whether a pause page draws its 15 sections. A handler that draws the page itself sets this to false.
+    // #### `args`
+    // - `**Gfx` (`&gfx`)
+    // - `*Vtx` (the sections' vertices)
+    // - `*TexturePtr` (the sections' textures)
+    VB_DRAW_PAUSE_PAGE_SECTIONS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
     // #### `args`
     // - `*EnSlime`
     VB_DRAW_SLIME_BODY_ITEM,
@@ -1054,6 +1065,14 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - None
+    VB_GIVE_POT_GAME_REWARD,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `*EnMaYto`
     VB_GIVE_ROMANI_MASK,
 
@@ -1232,6 +1251,24 @@ typedef enum {
     // #### `args`
     // - None
     VB_HAVE_ROMANI_MASK,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*f32`
+    // TODO: Convert to event
+    VB_HOOKSHOT_SET_SPEED,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*ArmsHook`
+    // TODO: Convert to event
+    VB_HOOKSHOT_SHOOT,
 
     // #### `result`
     // ```c
