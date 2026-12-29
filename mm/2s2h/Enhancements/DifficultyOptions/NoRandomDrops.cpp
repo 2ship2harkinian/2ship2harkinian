@@ -1,14 +1,17 @@
 #include <libultraship/bridge/consolevariablebridge.h>
 #include "2s2h/GameInteractor/GameInteractor.h"
 #include "2s2h/ShipInit.hpp"
+#include "Rando/Rando.h"
 
 #define CVAR_NAME "gEnhancements.DifficultyOptions.NoRandomDrops"
 #define CVAR CVarGetInteger(CVAR_NAME, 0)
 
-#define DISABLE_VB_DROP(vb) COND_VB_SHOULD(vb, CVAR, { *should = false; })
-
 void RegisterNoRandomDrops() {
     COND_VB_SHOULD(VB_DROP_COLLECTIBLE, CVAR, {
+        // If we are playing rando and have shuffled some drops, just ignore this setting
+        if (SHUFFLED_DROPS) {
+            return;
+        }
         Vec3f unused = va_arg(args, Vec3f);
         u32 params = va_arg(args, u32);
         u32 param10000 = params & 0x10000;
