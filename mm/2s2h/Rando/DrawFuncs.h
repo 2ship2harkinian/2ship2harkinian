@@ -85,7 +85,6 @@ void DrawDarmani();
 void DrawDekuButler();
 void DrawDekuKing();
 void DrawDekuPrincess();
-void DrawDekus();
 void DrawDog();
 void DrawEvan();
 void DrawFisherman();

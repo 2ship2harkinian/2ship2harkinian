@@ -251,7 +251,6 @@ std::map<RandoItemId, RandoStaticItem> Items = {
     RI(RI_SOUL_NPC_DEKU_BUTLER,                 "the", "Soul of Deku Butler",                                           RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_DEKU_KING,                   "the", "Soul of Deku King",                                             RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_DEKU_PRINCESS,               "the", "Soul of Deku Princess",                                         RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
-    RI(RI_SOUL_NPC_DEKUS,                       "the", "Soul of Dekus",                                                 RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_DOGS,                        "the", "Soul of Dogs",                                                  RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_EVAN,                        "the", "Soul of Evan",                                                  RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_FISHERMAN,                   "the", "Soul of Fisherman",                                             RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
@@ -562,7 +561,6 @@ const char* GetIconTexturePath(RandoItemId randoItemId) {
         case RI_SOUL_NPC_DEKU_BUTLER:
         case RI_SOUL_NPC_DEKU_KING:
         case RI_SOUL_NPC_DEKU_PRINCESS:
-        case RI_SOUL_NPC_DEKUS:
         case RI_SOUL_NPC_DOGS:
         case RI_SOUL_NPC_EVAN:
         case RI_SOUL_NPC_FISHERMAN:

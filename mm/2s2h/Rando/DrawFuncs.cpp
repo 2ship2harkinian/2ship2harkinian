@@ -1933,26 +1933,6 @@ extern void DrawDekuPrincess() {
     DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
-extern void DrawDekus() {
-    f32 scale = 0.01f;
-    f32 yTrans = -2200.0f;
-    f32 flameScale = 10.0f;
-    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDekuPalaceGuardEyeOpenTex);
-    SETUP_DRAW(DEKU_PALACE_GUARD_LIMB_MAX);
-
-    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
-    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_SKEL(DEKU_PALACE_GUARD_LIMB_MAX, gDekuPalaceGuardSkel, gDekuPalaceGuardWaitAnim);
-
-    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
-    SkelAnime_DrawOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, NULL, NULL, NULL);
-
-    CLOSE_DISPS(gPlayState->state.gfxCtx);
-    f32 flameOffset = 200.0f;
-    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
-}
-
 extern void DrawDog() {
     f32 scale = 0.01f;
     f32 yTrans = -3200.0f;

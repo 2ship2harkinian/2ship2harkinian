@@ -506,7 +506,6 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_DEKU_BUTLER,              DrawDekuButler },
     { RI_SOUL_NPC_DEKU_KING,                DrawDekuKing },
     { RI_SOUL_NPC_DEKU_PRINCESS,            DrawDekuPrincess },
-    { RI_SOUL_NPC_DEKUS,                    DrawDekus },
     { RI_SOUL_NPC_DOGS,                     DrawDog },
     { RI_SOUL_NPC_EVAN,                     DrawEvan },
     { RI_SOUL_NPC_FISHERMAN,                DrawFisherman },
@@ -790,7 +789,6 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_DEKU_BUTLER:
         case RI_SOUL_NPC_DEKU_KING:
         case RI_SOUL_NPC_DEKU_PRINCESS:
-        case RI_SOUL_NPC_DEKUS:
         case RI_SOUL_NPC_DOGS:
         case RI_SOUL_NPC_EVAN:
         case RI_SOUL_NPC_FISHERMAN:

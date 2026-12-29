@@ -605,7 +605,6 @@ bool Rando::IsItemObtainable(RandoItemId randoItemId, RandoCheckId randoCheckId)
         case RI_SOUL_NPC_DEKU_BUTLER:
         case RI_SOUL_NPC_DEKU_KING:
         case RI_SOUL_NPC_DEKU_PRINCESS:
-        case RI_SOUL_NPC_DEKUS:
         case RI_SOUL_NPC_DOGS:
         case RI_SOUL_NPC_EVAN:
         case RI_SOUL_NPC_FISHERMAN:

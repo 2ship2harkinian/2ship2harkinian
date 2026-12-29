@@ -91,11 +91,6 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_DNQ,          RI_SOUL_NPC_DEKU_KING },
     // Deku Princess
     { ACTOR_EN_DNP,          RI_SOUL_NPC_DEKU_PRINCESS },
-    // Deku Guards
-    { ACTOR_EN_HIDDEN_NUTS,  RI_SOUL_NPC_DEKUS },
-    { ACTOR_EN_DNS,          RI_SOUL_NPC_DEKUS },
-    { ACTOR_EN_LOOK_NUTS,    RI_SOUL_NPC_DEKUS },
-    { ACTOR_EN_GUARD_NUTS,   RI_SOUL_NPC_DEKUS },
     // Dogs
     { ACTOR_EN_RACEDOG,      RI_SOUL_NPC_DOGS },
     { ACTOR_EN_DG,           RI_SOUL_NPC_DOGS },
