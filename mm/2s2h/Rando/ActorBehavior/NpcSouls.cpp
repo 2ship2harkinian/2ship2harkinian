@@ -214,15 +214,11 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
 };
 // clang-format on
 
-bool HaveNpcSoul(RandoItemId randoItemId) {
-    if (randoItemId != RI_UNKNOWN) {
-        return Flags_GetRandoInf(NPC_SOUL_RI_TO_RANDO_INF(randoItemId));
-    }
-    return true;
-}
-
 bool IsNpcSoulMissing(RandoItemId randoItemId) {
-    return !HaveNpcSoul(randoItemId);
+    if (randoItemId != RI_UNKNOWN) {
+        return !Flags_GetRandoInf(NPC_SOUL_RI_TO_RANDO_INF(randoItemId));
+    }
+    return false;
 }
 
 bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
@@ -247,6 +243,11 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
             } else if (sceneId == SCENE_BACKTOWN) {
                 // Sakon doesn't wait on Bomb Shop Lady if she doesn't exist.
                 return IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY);
+            } else if (sceneId == SCENE_IKANA) {
+                // Sakon doesn't open his hideout unless he can steal/sell Bigger Bomb Bag.
+                return CURRENT_DAY == 3 && CURRENT_TIME >= CLOCK_TIME(18, 0) &&
+                       (IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY) ||
+                        IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN));
             }
             break;
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
@@ -546,7 +547,7 @@ void RegisterAltSkipMilkCutscenes() {
     // When the player has Story Cutscenes skipped.
     COND_VB_SHOULD(VB_PLAY_TRANSITION_CS, CVAR && IS_RANDO, {
         if (gSaveContext.save.cutsceneIndex == 0x0 && gSaveContext.save.entrance == ENTRANCE(ROMANI_RANCH, 11) &&
-            RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_ON && IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
+            RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_YES && IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
             gSaveContext.save.cutsceneIndex = 0;
             gSaveContext.save.entrance = ENTRANCE(TERMINA_FIELD, 13);
             CLEAR_WEEKEVENTREG(WEEKEVENTREG_31_80);

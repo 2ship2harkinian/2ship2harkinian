@@ -15,7 +15,7 @@ void RegisterSkipMilkRunCutscenes() {
     // Skip initial ride cutscene to Gorman Track
     COND_VB_SHOULD(VB_PLAY_TRANSITION_CS, CVAR, {
         if (gSaveContext.save.cutsceneIndex == 0x0 && gSaveContext.save.entrance == ENTRANCE(ROMANI_RANCH, 11) &&
-            (!IS_RANDO || RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_OFF ||
+            (!IS_RANDO || RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_NO ||
              !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS))) {
             gSaveContext.save.cutsceneIndex = 0;
             gSaveContext.save.entrance = ENTRANCE(GORMAN_TRACK, 4);

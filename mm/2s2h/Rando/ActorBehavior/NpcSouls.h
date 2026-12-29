@@ -7,6 +7,4 @@
 
 extern bool IsNpcSoulMissing(RandoItemId randoItemId);
 
-extern bool HaveNpcSoul(RandoItemId randoItemId);
-
 #endif // NPCSOULS_H

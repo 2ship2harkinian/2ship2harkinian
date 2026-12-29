@@ -125,7 +125,7 @@ void Rando::ActorBehavior::InitEnMaYtoBehavior() {
     COND_VB_SHOULD(VB_PLAY_TRANSITION_CS, IS_RANDO, {
         if (gSaveContext.save.cutsceneIndex == 0x0 && gSaveContext.save.entrance == ENTRANCE(TERMINA_FIELD, 13) &&
             !RANDO_SAVE_CHECKS[RC_CREMIA_ESCORT].cycleObtained) {
-            if (RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_OFF ||
+            if (RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_NO ||
                 !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
                 RANDO_SAVE_CHECKS[RC_CREMIA_ESCORT].eligible = true;
                 Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_RECEIVED_ROMANIS_MASK);
