@@ -2748,7 +2748,9 @@ typedef enum {
     RC_TERMINA_FIELD_GOSSIP_STONE_GROTTO_3_GOSSIP_FAIRY,
     RC_TERMINA_FIELD_GOSSIP_STONE_GROTTO_4_GOSSIP_FAIRY,
     RC_ZORA_CAPE_GOSSIP_FAIRY,
-    RC_CUCCO_SHACK_BIG_GOSSIP_FAIRY, // Non-alphabetical so they're a constant distance from their normal fairy counterparts.
+
+    // Non - alphabetical so they're a constant distance from their normal fairy counterparts
+    RC_CUCCO_SHACK_BIG_GOSSIP_FAIRY,
     RC_DOGGY_RACETRACK_BIG_GOSSIP_FAIRY,
     RC_GREAT_BAY_COAST_BIG_GOSSIP_FAIRY,
     RC_IKANA_CANYON_BIG_GOSSIP_FAIRY_DOCK,
