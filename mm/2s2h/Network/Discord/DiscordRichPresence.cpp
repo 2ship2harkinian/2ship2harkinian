@@ -129,7 +129,7 @@ class DiscordPresenceClient {
     bool ready = false;
     std::vector<uint8_t> receivedData;
 
-    [[nodiscard]] bool IsConnected() const {
+    bool IsConnected() const {
 #ifdef _WIN32
         return pipe != INVALID_HANDLE_VALUE;
 #else
@@ -137,7 +137,7 @@ class DiscordPresenceClient {
 #endif
     }
 
-    [[nodiscard]] static std::string GetRandomizerCheckCount() {
+    static std::string GetRandomizerCheckCount() {
         uint32_t collected = 0;
         uint32_t totalShuffled = 0;
         for (const auto& [_, randoStaticCheck] : Rando::StaticData::Checks) {
@@ -152,7 +152,7 @@ class DiscordPresenceClient {
         return std::to_string(collected) + "/" + std::to_string(totalShuffled);
     }
 
-    [[nodiscard]] static std::string GetCycleTimeState() {
+    static std::string GetCycleTimeState() {
         if ((CURRENT_DAY == 3) && (CURRENT_TIME < CLOCK_TIME(6, 0))) {
             return "Final Hours";
         }
@@ -181,7 +181,7 @@ class DiscordPresenceClient {
     }
 
     // do not display day and time on discord in giants' chamber, clock tower roof, moon, moon trials, or majora's lair
-    [[nodiscard]] static bool ShouldDisplayCycleTime(s16 sceneId) {
+    static bool ShouldDisplayCycleTime(s16 sceneId) {
         switch (sceneId) {
             case SCENE_OKUJOU:
             case SCENE_SOUGEN:
@@ -197,7 +197,7 @@ class DiscordPresenceClient {
         }
     }
 
-    [[nodiscard]] static PresenceState GetPresenceState() {
+    static PresenceState GetPresenceState() {
         if (gSaveContext.gameMode == GAMEMODE_TITLE_SCREEN) {
             return { .details = "Title Screen" };
         }
@@ -290,7 +290,7 @@ class DiscordPresenceClient {
         receivedData.clear();
     }
 
-    [[nodiscard]] bool Connect() {
+    bool Connect() {
 #ifdef _WIN32
         for (uint32_t index = 0; index < 10; index++) {
             const std::wstring pipeName = L"\\\\?\\pipe\\discord-ipc-" + std::to_wstring(index);
@@ -361,7 +361,7 @@ class DiscordPresenceClient {
         return true;
     }
 
-    [[nodiscard]] bool SetActivity(const PresenceState& presence) {
+    bool SetActivity(const PresenceState& presence) {
         nlohmann::json activity = {
             { "details", presence.details },
             { "assets",
@@ -399,7 +399,7 @@ class DiscordPresenceClient {
         static_cast<void>(SendFrame(DiscordOpcode::Frame, payload));
     }
 
-    [[nodiscard]] bool SendFrame(DiscordOpcode opcode, const nlohmann::json& payload) {
+    bool SendFrame(DiscordOpcode opcode, const nlohmann::json& payload) {
         const std::string serializedPayload = payload.dump();
         std::vector<uint8_t> frame(8 + serializedPayload.size());
         WriteUint32(frame.data(), static_cast<uint32_t>(opcode));
@@ -408,7 +408,7 @@ class DiscordPresenceClient {
         return WriteAll(frame.data(), frame.size());
     }
 
-    [[nodiscard]] bool ReadAvailable() {
+    bool ReadAvailable() {
 #ifdef _WIN32
         while (true) {
             DWORD bytesAvailable = 0;
@@ -445,7 +445,7 @@ class DiscordPresenceClient {
         return ProcessReceivedFrames();
     }
 
-    [[nodiscard]] bool ProcessReceivedFrames() {
+    bool ProcessReceivedFrames() {
         while (receivedData.size() >= 8) {
             const DiscordOpcode opcode = static_cast<DiscordOpcode>(ReadUint32(receivedData.data()));
             const uint32_t payloadSize = ReadUint32(receivedData.data() + 4);
@@ -477,7 +477,7 @@ class DiscordPresenceClient {
         return true;
     }
 
-    [[nodiscard]] bool WriteAll(const uint8_t* data, size_t size) {
+    bool WriteAll(const uint8_t* data, size_t size) {
 #ifdef _WIN32
         while (size > 0) {
             DWORD bytesWritten = 0;
@@ -529,7 +529,7 @@ class DiscordPresenceClient {
         buffer[3] = static_cast<uint8_t>(value >> 24);
     }
 
-    [[nodiscard]] static uint32_t ReadUint32(const uint8_t* buffer) {
+    static uint32_t ReadUint32(const uint8_t* buffer) {
         return static_cast<uint32_t>(buffer[0]) | (static_cast<uint32_t>(buffer[1]) << 8) |
                (static_cast<uint32_t>(buffer[2]) << 16) | (static_cast<uint32_t>(buffer[3]) << 24);
     }
@@ -538,7 +538,7 @@ class DiscordPresenceClient {
         return "shipwright-presence-" + std::to_string(nextNonce++);
     }
 
-    [[nodiscard]] static uint32_t GetCurrentProcessId() {
+    static uint32_t GetCurrentProcessId() {
 #ifdef _WIN32
         return ::GetCurrentProcessId();
 #else
@@ -547,7 +547,7 @@ class DiscordPresenceClient {
     }
 
 #ifndef _WIN32
-    [[nodiscard]] static std::vector<std::string> GetIpcDirectories() {
+    static std::vector<std::string> GetIpcDirectories() {
         std::vector<std::string> directories;
         for (const char* environmentVariable : { "XDG_RUNTIME_DIR", "TMPDIR", "TMP", "TEMP" }) {
             const char* value = std::getenv(environmentVariable);
