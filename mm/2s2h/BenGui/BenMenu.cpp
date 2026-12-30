@@ -439,10 +439,10 @@ void BenMenu::AddSettings() {
     AddWidget(path, "Discord Rich Presence", WIDGET_CVAR_CHECKBOX)
         .CVar("DiscordRichPresence")
         .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
-        .Options(CheckboxOptions().Tooltip("Displays your game activity on Discord. It shows your current game mode, "
-                                           "location, and ingame day and time."));
+        .Options(CheckboxOptions().DefaultValue(true).Tooltip("Displays your game activity on Discord. It shows your "
+                                                              "current game mode, location, and ingame day and time."));
     auto discordPresenceDisabledFunc = [](WidgetInfo& info) {
-        info.options->disabled = !CVarGetInteger("DiscordRichPresence", 0);
+        info.options->disabled = !CVarGetInteger("DiscordRichPresence", 1);
         info.options->disabledTooltip = "This option requires Discord Rich Presence to be enabled.";
     };
     AddWidget(path, "Show Randomizer Check Count", WIDGET_CVAR_CHECKBOX)

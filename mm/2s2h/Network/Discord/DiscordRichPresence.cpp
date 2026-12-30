@@ -564,7 +564,7 @@ class DiscordPresenceClient {
 void RegisterDiscordPresence() {
     static bool wasEnabled = false;
     static bool initialized = false;
-    const bool enabled = CVarGetInteger(DiscordPresenceCvar, 0);
+    const bool enabled = CVarGetInteger(DiscordPresenceCvar, 1);
     if (enabled) {
         DiscordPresenceClient::GetInstance().Start();
         if (initialized && !wasEnabled) {
@@ -597,7 +597,7 @@ void RegisterDiscordPresence() {
 }
 
 void Update() {
-    if (CVarGetInteger(DiscordPresenceCvar, 0)) {
+    if (CVarGetInteger(DiscordPresenceCvar, 1)) {
         auto& client = DiscordPresenceClient::GetInstance();
         client.Start();
         client.Update();
