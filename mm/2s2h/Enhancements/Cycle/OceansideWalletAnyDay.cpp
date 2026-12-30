@@ -16,8 +16,8 @@ void RegisterOceansideWalletAnyDay() {
         Actor* actor = va_arg(args, Actor*);
 
         if (actor->id != ACTOR_EN_STH || STH_GET_TYPE(actor) != STH_TYPE_OCEANSIDE_SPIDER_HOUSE_GREET ||
-            IS_RANDO && (RANDO_SAVE_CHECKS[RC_OCEAN_SPIDER_HOUSE_DAY_2_REWARD].shuffled ||
-                         RANDO_SAVE_CHECKS[RC_OCEAN_SPIDER_HOUSE_DAY_3_REWARD].shuffled)) {
+            (IS_RANDO && (RANDO_SAVE_CHECKS[RC_OCEAN_SPIDER_HOUSE_DAY_2_REWARD].shuffled ||
+                         RANDO_SAVE_CHECKS[RC_OCEAN_SPIDER_HOUSE_DAY_3_REWARD].shuffled))) {
             return;
         }
 
