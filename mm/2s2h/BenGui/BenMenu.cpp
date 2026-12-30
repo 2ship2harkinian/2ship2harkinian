@@ -7,6 +7,7 @@
 #include "DeveloperTools/CollisionViewer.h"
 #include "2s2h/Enhancements/Enhancements.h"
 #include "2s2h/Enhancements/GfxPatcher/AuthenticGfxPatches.h"
+#include "2s2h/Network/Discord/DiscordRichPresence.h"
 #include "2s2h/PresetManager/PresetManager.h"
 #include "HudEditor.h"
 #include "Notification.h"
@@ -434,6 +435,24 @@ void BenMenu::AddSettings() {
         .CVar("gEnhancements.Mods.AlternateAssetsHotkey")
         .Options(
             CheckboxOptions().Tooltip("Allows pressing the Tab key to toggle alternate assets.").DefaultValue(true));
+#if defined(_WIN32) || defined(__linux__) || defined(__APPLE__)
+    AddWidget(path, "Discord Rich Presence", WIDGET_CVAR_CHECKBOX)
+        .CVar("DiscordRichPresence")
+        .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
+        .Options(CheckboxOptions().DefaultValue(true).Tooltip("Displays your game activity on Discord. It shows your "
+                                                              "current game mode, location, and ingame day and time."));
+    auto discordPresenceDisabledFunc = [](WidgetInfo& info) {
+        info.options->disabled = !CVarGetInteger("DiscordRichPresence", 1);
+        info.options->disabledTooltip = "This option requires Discord Rich Presence to be enabled.";
+    };
+    AddWidget(path, "Show Randomizer Check Count", WIDGET_CVAR_CHECKBOX)
+        .CVar("DiscordRandoChecks")
+        .PreFunc(discordPresenceDisabledFunc)
+        .Callback([](WidgetInfo&) { DiscordRichPresence::Update(); })
+        .Options(CheckboxOptions().DefaultValue(true).Tooltip(
+            "Displays your Randomizer check counter on Discord. Recommended to disable if you do not want your seed "
+            "potentially spoiled."));
+#endif
     AddWidget(path, "Reset Button Combination:", WIDGET_CVAR_BTN_SELECTOR)
         .CVar("gSettings.ResetBtn")
         .Options(BtnSelectorOptions().DefaultValue(BTN_CUSTOM_MODIFIER2));

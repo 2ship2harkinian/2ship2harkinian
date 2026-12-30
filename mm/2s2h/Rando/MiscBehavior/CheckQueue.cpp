@@ -4,6 +4,7 @@
 #include "2s2h/CustomItem/CustomItem.h"
 #include "2s2h/CustomMessage/CustomMessage.h"
 #include "2s2h/BenGui/Notification.h"
+#include "2s2h/Network/Discord/DiscordRichPresence.h"
 #include "2s2h/Rando/StaticData/StaticData.h"
 #include "2s2h/ShipUtils.h"
 #include "Traps.h"
@@ -95,6 +96,7 @@ void Rando::MiscBehavior::CheckQueue() {
                         randoSaveCheck.cycleObtained = true;
                         randoSaveCheck.obtained = true;
                         randoSaveCheck.eligible = false;
+                        DiscordRichPresence::Update();
                         queued = false;
                         CUSTOM_ITEM_PARAM = randoItemId;
                     },
