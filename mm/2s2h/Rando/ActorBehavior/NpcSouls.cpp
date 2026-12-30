@@ -98,6 +98,7 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_ZOS,          RI_SOUL_NPC_EVAN },
     // Fisherman
     { ACTOR_EN_TSN,          RI_SOUL_NPC_FISHERMAN },
+    { ACTOR_EN_JGAME_TSN,    RI_SOUL_NPC_FISHERMAN },
     // Frogs
     { ACTOR_EN_MINIFROG,     RI_SOUL_NPC_FROGS },
     // Gabora and Zubora
