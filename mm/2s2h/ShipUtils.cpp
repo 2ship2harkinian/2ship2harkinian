@@ -101,6 +101,7 @@ std::array<const char*, 34> miscellaneousTextures = {
     gDungeonStrayFairySnowheadIconTex,
     gDungeonStrayFairyStoneTowerIconTex,
     gDungeonStrayFairyWoodfallIconTex,
+    gMapChestIconTex,
     gPotTrackerIcon,
     gQuestIconGoldSkulltulaTex,
     gMagicArrowEquipEffectTex,
@@ -365,6 +366,9 @@ void LoadGuiTextures() {
             ->LoadGuiTexture(path, path, "", ImVec4(1, 1, 1, 1));
     }
     for (const auto entry : miscellaneousTextures) {
+        if (IS_MISSING_ASSET(entry)) {
+            continue;
+        }
         std::dynamic_pointer_cast<Fast::Fast3dGui>(Ship::Context::GetRawInstance()->GetWindow()->GetGui())
             ->LoadGuiTexture(entry, entry, "", ImVec4(1, 1, 1, 1));
     }
