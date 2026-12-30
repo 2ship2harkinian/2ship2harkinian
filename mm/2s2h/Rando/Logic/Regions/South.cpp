@@ -46,7 +46,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(DEKU_PALACE, 3),                  ENTRANCE(DEKU_KINGS_CHAMBER, 1), true),
         },
         .events = {
-            EVENT(RE_ACCESS_PICTOGRAPH_MONKEY, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
+            EVENT(RE_ACCESS_PICTOGRAPH_MONKEY, HAS_ITEM(ITEM_PICTOGRAPH_BOX) && HAS_NPC_SOUL(MONKEYS)),
         }
     };
     Regions[RR_DEKU_KINGS_CHAMBER] = RandoRegion{ .sceneId = SCENE_DEKU_KING,
@@ -512,7 +512,7 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .events = {
             EVENT(RE_ACCESS_PICTOGRAPH_SWAMP_GENERIC, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
-            EVENT(RE_ACCESS_PICTOGRAPH_MONKEY, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
+            EVENT(RE_ACCESS_PICTOGRAPH_MONKEY, HAS_ITEM(ITEM_PICTOGRAPH_BOX) && HAS_NPC_SOUL(MONKEYS)),
         }
     };
     Regions[RR_SOUTHERN_SWAMP_SOUTH_UPPER] = RandoRegion{ .name = "Upper South Section", .sceneId = SCENE_20SICHITAI,
@@ -549,9 +549,9 @@ static RegisterShipInitFunc initFunc([]() {
         .checks = {
             // Also requires poison to not be cleared
             CHECK(RC_TOURIST_INFORMATION_ARCHERY, RANDO_EVENTS[RE_SAVED_KOUME] && RANDO_EVENTS[RE_CLEARED_WOODFALL_TEMPLE]),
-            CHECK(RC_TOURIST_INFORMATION_BAD_PHOTO, CAN_ACCESS(PICTOGRAPH_SWAMP_GENERIC)),
+            CHECK(RC_TOURIST_INFORMATION_BAD_PHOTO, HAS_NPC_SOUL(TOURIST_GUIDE) && CAN_ACCESS(PICTOGRAPH_SWAMP_GENERIC)),
             CHECK(RC_TOURIST_INFORMATION_GOOD_PHOTO, HAS_NPC_SOUL(TOURIST_GUIDE) && (CAN_ACCESS(PICTOGRAPH_TINGLE) || CAN_ACCESS(PICTOGRAPH_DEKU_KING))),
-            CHECK(RC_TOURIST_INFORMATION_OKAY_PHOTO, CAN_ACCESS(PICTOGRAPH_BIG_OCTO) || CAN_ACCESS(PICTOGRAPH_MONKEY)),
+            CHECK(RC_TOURIST_INFORMATION_OKAY_PHOTO, HAS_NPC_SOUL(TOURIST_GUIDE) && (CAN_ACCESS(PICTOGRAPH_BIG_OCTO) || CAN_ACCESS(PICTOGRAPH_MONKEY))),
             CHECK(RC_TOURIST_INFORMATION_PICTOBOX, RANDO_EVENTS[RE_SAVED_KOUME]),
         },
         .exits = { //     TO                                         FROM
@@ -659,9 +659,9 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_WOODS_OF_MYSTERY_GRASS_21, HAS_NPC_SOUL(MONKEYS) && SECOND_DAY()),
             CHECK(RC_WOODS_OF_MYSTERY_GRASS_22, HAS_NPC_SOUL(MONKEYS) && FINAL_DAY()),
             CHECK(RC_WOODS_OF_MYSTERY_GRASS_23, HAS_NPC_SOUL(MONKEYS) && FINAL_DAY()),
-            CHECK(RC_WOODS_OF_MYSTERY_SIGN_01,  true),
-            CHECK(RC_WOODS_OF_MYSTERY_SIGN_02,  true),
-            CHECK(RC_WOODS_OF_MYSTERY_SIGN_03,  true),
+            CHECK(RC_WOODS_OF_MYSTERY_SIGN_01,  HAS_NPC_SOUL(MONKEYS)),
+            CHECK(RC_WOODS_OF_MYSTERY_SIGN_02,  HAS_NPC_SOUL(MONKEYS)),
+            CHECK(RC_WOODS_OF_MYSTERY_SIGN_03,  HAS_NPC_SOUL(MONKEYS)),
             CHECK(RC_ENEMY_DROP_SNAPPER, HAS_NPC_SOUL(MONKEYS) && CAN_BE_DEKU && CanKillEnemy(ACTOR_EN_KAME)),
         },
         .exits = { //     TO                                         FROM
@@ -670,7 +670,6 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .events = {
             EVENT(RE_SAVED_KOUME, HAS_NPC_SOUL(KOUME) && HAS_NPC_SOUL(MONKEYS) && HAS_BOTTLE && (CAN_ACCESS(RED_POTION_REFILL) || CAN_ACCESS(BLUE_POTION_REFILL))),
-            // This soul check might be redundant, but better safe than sorry for future shuffles.
             EVENT(RE_MEET_KOTAKE_WOODS, (HAS_NPC_SOUL(KOTAKE) && HAS_NPC_SOUL(KOUME) && HAS_NPC_SOUL(MONKEYS)) && (SECOND_DAY() || FINAL_DAY())),
         },
     };
