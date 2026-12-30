@@ -62,7 +62,7 @@ static RegisterShipInitFunc initFunc([]() {
     Regions[RR_MOON_LINK_TRIAL_GARO_ROOM] = RandoRegion{ .sceneId = SCENE_LAST_LINK,
         .checks = {
             CHECK(RC_ENEMY_DROP_GARO_MASTER, CanKillEnemy(ACTOR_EN_JSO2)),
-            CHECK(RC_MOON_TRIAL_LINK_GARO_MASTER_CHEST, HAS_ITEM(ITEM_HOOKSHOT)),
+            CHECK(RC_MOON_TRIAL_LINK_GARO_MASTER_CHEST, CanKillEnemy(ACTOR_EN_JSO2) && HAS_ITEM(ITEM_HOOKSHOT)),
         },
         .connections = {
             CONNECTION(RR_MOON_LINK_TRIAL_ENTRANCE, CanKillEnemy(ACTOR_EN_DINOFOS)),

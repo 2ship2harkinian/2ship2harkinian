@@ -75,7 +75,7 @@ static RegisterShipInitFunc initFunc([]() {
         .events = {
             EVENT(RE_ACCESS_SPRING_WATER, true),
             EVENT(RE_ACCESS_FISH, true),
-            EVENT(RE_ACCESS_WELL_HOT_SPRING_WATER, HAS_ITEM(ITEM_BOW))
+            EVENT(RE_ACCESS_WELL_HOT_SPRING_WATER, CanKillEnemy(ACTOR_EN_WDHAND) && HAS_ITEM(ITEM_BOW))
         },
     };
     Regions[RR_BENEATH_THE_WELL_ENTRANCE] = RandoRegion{ .name = "Entrance", .sceneId = SCENE_REDEAD,
