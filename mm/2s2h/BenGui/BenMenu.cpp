@@ -1529,6 +1529,9 @@ void BenMenu::AddEnhancements() {
     // Song Enhancements
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Ocarina", WIDGET_SEPARATOR_TEXT);
+    AddWidget(path, "Play Ocarina as Fierce Deity", WIDGET_CVAR_CHECKBOX)
+        .CVar("gEnhancements.Songs.FierceDeityOcarina")
+        .Options(CheckboxOptions().Tooltip("Allows Fierce Deity to also play the Ocarina of Time."));
     AddWidget(path, "Better Song of Double Time", WIDGET_CVAR_CHECKBOX)
         .CVar("gEnhancements.Songs.BetterSongOfDoubleTime")
         .Options(CheckboxOptions().Tooltip(
