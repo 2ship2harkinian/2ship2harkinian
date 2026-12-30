@@ -579,7 +579,6 @@ void RegisterDiscordPresence() {
     initialized = true;
 
     COND_HOOK(OnSceneInit, enabled, [](s8, s8) { Update(); });
-    COND_HOOK(OnTitleScreenReady, enabled, []() { Update(); });
     COND_HOOK(OnFileSelectReady, enabled, []() { Update(); });
     COND_HOOK(OnGameStateMainFinish, enabled, []() {
         static s32 lastTimeSlot = -1;
