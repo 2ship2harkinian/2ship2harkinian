@@ -527,6 +527,14 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - None
+    VB_DRAW_BOTTLE_GLASS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `s16` (button)
     // - `s16` (alpha)
     // - `bool` (isDpad)

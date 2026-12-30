@@ -14,6 +14,9 @@ Gfx* ResourceMgr_LoadGfxByName(const char* path);
 bool ResourceMgr_IsAltAssetsEnabled();
 }
 
+#define dgCustomBottleDL "__OTR__objects/object_custom_equip/gCustomBottleDL"
+static const ALIGN_ASSET(2) char gCustomBottleDL[] = dgCustomBottleDL;
+
 #define dgCustomBottleRedPotionDL "__OTR__objects/object_custom_equip/gCustomBottleRedPotionDL"
 static const ALIGN_ASSET(2) char gCustomBottleRedPotionDL[] = dgCustomBottleRedPotionDL;
 
@@ -109,6 +112,13 @@ static const char* sCustomBottleContents[PLAYER_BOTTLE_MAX] = {
 };
 
 static void RegisterCustomBottleContents() {
+
+    COND_VB_SHOULD(VB_DRAW_BOTTLE_GLASS, ResourceMgr_IsAltAssetsEnabled(), {
+        if (ResourceMgr_DListExistsForCurrentAltState(gCustomBottleDL)) {
+            *should = false;
+            gSPDisplayList(gPlayState->state.gfxCtx->polyXlu.p++, ResourceMgr_LoadGfxByName(gCustomBottleDL));
+        }
+    });
 
     COND_VB_SHOULD(VB_DRAW_BOTTLE_CONTENTS, ResourceMgr_IsAltAssetsEnabled(), {
         PlayerBottle bottle = static_cast<PlayerBottle>(va_arg(args, int));
