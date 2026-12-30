@@ -516,6 +516,22 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // bottle != PLAYER_BOTTLE_EMPTY
+    // ```
+    // #### `args`
+    // - `PlayerBottle` (bottle)
+    VB_DRAW_BOTTLE_CONTENTS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_DRAW_BOTTLE_GLASS,
+
+    // #### `result`
+    // ```c
     // true
     // ```
     // #### `args`
@@ -2008,6 +2024,14 @@ typedef enum {
     // #### `args`
     // - `*Actor`
     VB_PLAYER_CUTSCENE_ACTION,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_PLAYER_UPDATE_BOTTLE_HELD,
 
     // #### `result`
     // ```c
