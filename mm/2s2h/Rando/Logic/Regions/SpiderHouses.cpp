@@ -58,7 +58,10 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_OCEAN_SPIDER_HOUSE_ENTRANCE_UPPER] = RandoRegion{ .name = "Entrance Upper", .sceneId = SCENE_KINDAN2,
         .checks = {
-            CHECK(RC_OCEAN_SPIDER_HOUSE_WALLET, HAS_ENOUGH_SKULLTULA_TOKENS(SCENE_KINDAN2)),
+            CHECK(RC_OCEAN_SPIDER_HOUSE_DAY_2_REWARD, HAS_ENOUGH_SKULLTULA_TOKENS(SCENE_KINDAN2) && SECOND_DAY()),
+            CHECK(RC_OCEAN_SPIDER_HOUSE_DAY_3_REWARD, HAS_ENOUGH_SKULLTULA_TOKENS(SCENE_KINDAN2) && FINAL_DAY()),
+            CHECK(RC_OCEAN_SPIDER_HOUSE_WALLET, HAS_ENOUGH_SKULLTULA_TOKENS(SCENE_KINDAN2) && ((!RANDO_SAVE_CHECKS[RC_OCEAN_SPIDER_HOUSE_DAY_2_REWARD].shuffled &&
+                                                !RANDO_SAVE_CHECKS[RC_OCEAN_SPIDER_HOUSE_DAY_3_REWARD].shuffled) || FIRST_DAY())),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(GREAT_BAY_COAST, 8),          ENTRANCE(OCEANSIDE_SPIDER_HOUSE, 0), true)
