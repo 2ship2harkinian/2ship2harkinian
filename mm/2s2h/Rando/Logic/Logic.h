@@ -3,6 +3,7 @@
 
 #include "Rando/Rando.h"
 #include "Rando/ActorBehavior/Souls.h"
+#include "Rando/ActorBehavior/NpcSouls.h"
 #include "2s2h/GameInteractor/GameInteractor.h"
 #include "2s2h/ShipUtils.h"
 
@@ -191,7 +192,8 @@ void ValidateRegionTimeOwnership(RandoRegionId regionId, RandoCheckId checkId, u
      (IS_DEKU && HAS_ITEM(ITEM_MASK_DEKU)) || (IS_GORON && HAS_ITEM(ITEM_MASK_GORON)))
 #define CHECK_MAX_HP(TARGET_HP) ((TARGET_HP * 16) <= gSaveContext.save.saveInfo.playerData.healthCapacity)
 #define HAS_MAGIC (gSaveContext.save.saveInfo.playerData.isMagicAcquired)
-#define CAN_HOOK_SCARECROW (HAS_ITEM(ITEM_HOOKSHOT) && canPlaySong(OCARINA_SONG_SCARECROW_SPAWN))
+#define CAN_HOOK_SCARECROW \
+    (HAS_NPC_SOUL(PIERRE) && HAS_ITEM(ITEM_HOOKSHOT) && canPlaySong(OCARINA_SONG_SCARECROW_SPAWN))
 #define CAN_USE_EXPLOSIVE                             \
     (HAS_ITEM(ITEM_BOMB) || HAS_ITEM(ITEM_BOMBCHU) || \
      (HAS_ITEM(ITEM_MASK_BLAST) && GET_CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) > EQUIP_VALUE_SHIELD_NONE))
@@ -781,6 +783,20 @@ inline bool CanKillEnemy(ActorId EnemyId) {
             return false;
     }
 }
+
+inline bool HasNpcSoul(s32 flag) {
+    return RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_NO || Flags_GetRandoInf(flag);
+}
+
+#define HAS_NPC_SOUL(name) (HasNpcSoul(RANDO_INF_OBTAINED_SOUL_OF_NPC_##name))
+#define CAN_BUY_FROM_TRADING_POST                                                                                    \
+    (HAS_NPC_SOUL(CURIOSITY_SHOP_MAN) &&                                                                             \
+         (BETWEEN(TIME_DAY1_AM_06_00, TIME_NIGHT1_PM_09_00) || BETWEEN(TIME_DAY2_AM_06_00, TIME_NIGHT2_PM_09_00)) || \
+     HAS_NPC_SOUL(SHOPKEEPER_PARTTIMER) &&                                                                           \
+         (BETWEEN(TIME_NIGHT1_PM_10_00, TIME_DAY2_AM_06_00) || BETWEEN(TIME_NIGHT2_PM_10_00, TIME_NIGHT3_PM_09_00)))
+#define CAN_TALK_TO_GIBDOS (HAS_NPC_SOUL(TALKING_GIBDOS) && HAS_ITEM(ITEM_MASK_GIBDO))
+#define SAKON_CAN_SELL_STOLEN_BAG \
+    (HAS_NPC_SOUL(CURIOSITY_SHOP_MAN) && HAS_NPC_SOUL(SAKON) && HAS_NPC_SOUL(BOMB_SHOP_LADY))
 
 } // namespace Logic
 

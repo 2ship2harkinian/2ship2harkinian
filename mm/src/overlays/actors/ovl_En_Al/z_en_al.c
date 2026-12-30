@@ -825,7 +825,9 @@ s32 func_80BDEC2C(EnAl* this, PlayState* play) {
         this->unk_4E6 = 0;
         this->msgScriptCallback = NULL;
         this->actor.child = this->unk_368;
-        this->msgScript = EnAl_GetMsgScript(this, play);
+        if (GameInteractor_Should(VB_EN_AL_START_CONVERSATION, true, this)) {
+            this->msgScript = EnAl_GetMsgScript(this, play);
+        }
         this->unk_4C2 |= 0x20;
         this->actionFunc = func_80BDF6C4;
         ret = true;

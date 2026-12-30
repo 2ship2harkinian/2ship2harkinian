@@ -2271,7 +2271,7 @@ void DrawFlagsTab() {
             ImGui::EndGroup();
             break;
         case RANDO_INF:
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < 10; i++) {
                 ImGui::PushID(i);
                 ImGui::AlignTextToFramePadding();
                 ImGui::Text("%02d", i);

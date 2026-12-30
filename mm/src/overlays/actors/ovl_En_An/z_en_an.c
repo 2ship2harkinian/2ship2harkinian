@@ -13,6 +13,8 @@
 #include "assets/objects/object_mask_kerfay/object_mask_kerfay.h"
 #include "assets/objects/object_msmo/object_msmo.h"
 
+#include "2s2h/GameInteractor/GameInteractor.h"
+
 #define FLAGS                                                                                  \
     (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED | \
      ACTOR_FLAG_DRAW_CULLING_DISABLED)
@@ -2174,7 +2176,7 @@ MsgScript* EnAn_GetMsgScript(EnAn* this, PlayState* play) {
             return sAnjuMsgScript_80B58A44;
         }
 
-        if (SCRIPT_TIME_NOW < SCRIPT_TIME(14, 18)) {
+        if (GameInteractor_Should(VB_PREVENT_SETUP_MIDNIGHT_MEETING, SCRIPT_TIME_NOW < SCRIPT_TIME(14, 18))) {
             return sAnjuMsgScript_80B58ABC;
         }
 

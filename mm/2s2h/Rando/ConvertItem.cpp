@@ -1,5 +1,6 @@
 #include "Rando/Rando.h"
 #include "Rando/ActorBehavior/Souls.h"
+#include "Rando/ActorBehavior/NpcSouls.h"
 #include "Rando/MiscBehavior/ClockShuffle.h"
 #include "2s2h/ShipUtils.h"
 #include "2s2h/ShipInit.hpp"
@@ -585,6 +586,84 @@ bool Rando::IsItemObtainable(RandoItemId randoItemId, RandoCheckId randoCheckId)
         case RI_SOUL_ENEMY_WIZROBE:
         case RI_SOUL_ENEMY_WOLFOS:
             return !Flags_GetRandoInf(SOUL_RI_TO_RANDO_INF(randoItemId));
+        case RI_SOUL_NPC_ANJU:
+        case RI_SOUL_NPC_ANJUS_GRANDMA:
+        case RI_SOUL_NPC_BANK_TELLER:
+        case RI_SOUL_NPC_BEAN_SELLER:
+        case RI_SOUL_NPC_BEAVERS:
+        case RI_SOUL_NPC_BOMB_SHOP_LADY:
+        case RI_SOUL_NPC_BOMBERS:
+        case RI_SOUL_NPC_BUSINESS_SCRUBS:
+        case RI_SOUL_NPC_BUTTERFLIES:
+        case RI_SOUL_NPC_CARPENTERS:
+        case RI_SOUL_NPC_COWS:
+        case RI_SOUL_NPC_CREMIA:
+        case RI_SOUL_NPC_CUCCOS:
+        case RI_SOUL_NPC_CURIOSITY_SHOP_MAN:
+        case RI_SOUL_NPC_DAMPE:
+        case RI_SOUL_NPC_DARMANI:
+        case RI_SOUL_NPC_DEKU_BUTLER:
+        case RI_SOUL_NPC_DEKU_KING:
+        case RI_SOUL_NPC_DEKU_PRINCESS:
+        case RI_SOUL_NPC_DOGS:
+        case RI_SOUL_NPC_EVAN:
+        case RI_SOUL_NPC_FISHERMAN:
+        case RI_SOUL_NPC_FLAT:
+        case RI_SOUL_NPC_FROGS:
+        case RI_SOUL_NPC_GABORA_AND_ZUBORA:
+        case RI_SOUL_NPC_GORMAN_BROS:
+        case RI_SOUL_NPC_GORMAN:
+        case RI_SOUL_NPC_GORON_ELDER:
+        case RI_SOUL_NPC_GORON_ELDERS_SON:
+        case RI_SOUL_NPC_GORONS:
+        case RI_SOUL_NPC_GROG:
+        case RI_SOUL_NPC_GURU_GURU:
+        case RI_SOUL_NPC_HONEY_AND_DARLING:
+        case RI_SOUL_NPC_KAEPORA_GAEBORA:
+        case RI_SOUL_NPC_KAFEI:
+        case RI_SOUL_NPC_KAMARO:
+        case RI_SOUL_NPC_KEATON:
+        case RI_SOUL_NPC_KOTAKE:
+        case RI_SOUL_NPC_KOUME:
+        case RI_SOUL_NPC_LOTTERY_SHOP_PERSON:
+        case RI_SOUL_NPC_LULU:
+        case RI_SOUL_NPC_MADAME_AROMA:
+        case RI_SOUL_NPC_MAMAMU_YAN:
+        case RI_SOUL_NPC_MARINE_RESEARCHER:
+        case RI_SOUL_NPC_MAYOR_DOTOUR:
+        case RI_SOUL_NPC_MIKAU:
+        case RI_SOUL_NPC_MONKEYS:
+        case RI_SOUL_NPC_MR_BARTEN:
+        case RI_SOUL_NPC_PAMELA_AND_FATHER:
+        case RI_SOUL_NPC_PIERRE:
+        case RI_SOUL_NPC_PLAYGROUND_SCRUBS:
+        case RI_SOUL_NPC_POSTMAN:
+        case RI_SOUL_NPC_PROFESSOR_SHIKASHI:
+        case RI_SOUL_NPC_ROMANI:
+        case RI_SOUL_NPC_ROSA_SISTERS:
+        case RI_SOUL_NPC_SAKON:
+        case RI_SOUL_NPC_SHARP:
+        case RI_SOUL_NPC_SHIRO:
+        case RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP:
+        case RI_SOUL_NPC_SHOOTING_GALLERY_TOWN:
+        case RI_SOUL_NPC_SHOPKEEPER_BOMB:
+        case RI_SOUL_NPC_SHOPKEEPER_GORON:
+        case RI_SOUL_NPC_SHOPKEEPER_PARTTIMER:
+        case RI_SOUL_NPC_SHOPKEEPER_ZORA:
+        case RI_SOUL_NPC_SOLDIERS:
+        case RI_SOUL_NPC_SPIDER_HOUSE_OCEAN_MAN:
+        case RI_SOUL_NPC_SPIDER_HOUSE_SWAMP_MAN:
+        case RI_SOUL_NPC_SPIRIT_HOUSE_OWNER:
+        case RI_SOUL_NPC_SWORDSMAN:
+        case RI_SOUL_NPC_TALKING_GIBDOS:
+        case RI_SOUL_NPC_TINGLE:
+        case RI_SOUL_NPC_TOILET_HAND:
+        case RI_SOUL_NPC_TOTO:
+        case RI_SOUL_NPC_TOURIST_GUIDE:
+        case RI_SOUL_NPC_TOWNSPEOPLE:
+        case RI_SOUL_NPC_TREASURE_CHEST_SHOP_GIRL:
+        case RI_SOUL_NPC_ZORAS:
+            return !Flags_GetRandoInf(NPC_SOUL_RI_TO_RANDO_INF(randoItemId));
         case RI_ABILITY_SWIM:
             return !Flags_GetRandoInf(RANDO_INF_OBTAINED_SWIM);
         case RI_FROG_BLUE:

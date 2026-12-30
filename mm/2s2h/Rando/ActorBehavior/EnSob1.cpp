@@ -1,4 +1,5 @@
 #include "ActorBehavior.h"
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 extern "C" {
 #include "overlays/actors/ovl_En_Sob1/z_en_sob1.h"
@@ -31,6 +32,13 @@ void Rando::ActorBehavior::InitEnSob1Behavior() {
         if (RANDO_SAVE_CHECKS[RC_BOMB_SHOP_ITEM_01].shuffled && actor->params == 2) { // Bomb Shop Owner
             Matrix_Put(&sLeftHandMtxF);
             EnSob1_DrawCustomItem(actor, gPlayState);
+        }
+    });
+
+    COND_VB_SHOULD(VB_EN_SOB1_HAS_BIGGER_BOMB_BAG, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS], {
+        if (IsNpcSoulMissing(RI_SOUL_NPC_SAKON) && !IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY)) {
+            // It's after the time Bomb Shop Lady walks through North Clock Town
+            *should = CURRENT_DAY > 1 || CURRENT_TIME > CLOCK_TIME(0, 30);
         }
     });
 }

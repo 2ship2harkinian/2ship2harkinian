@@ -779,6 +779,10 @@ s32 MsgEvent_CheckItem(Actor* actor, PlayState* play, u8** script, MsgScriptCall
     u16 item = SCRIPT_PACK_16(cmd->itemH, cmd->itemL);
     s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
 
+    if (!GameInteractor_Should(VB_MSG_SCRIPT_CHECK_ITEM, true, actor, item)) {
+        return false;
+    }
+
     if (INV_CONTENT(item) == item) {
         *script += skip;
     }

@@ -422,6 +422,13 @@ void LoadAvailableWindows() {
         .items = GetItemsFromRange(TRACKER_ITEM_RANDO, RI_SOUL_ENEMY_ALIEN, RI_SOUL_ENEMY_WOLFOS),
     });
 
+    itemTrackerGroupsAvailable.push_back(TrackerGroup{
+        .name = "NPC Souls",
+        .columns = 6,
+        .scale = 1.0f,
+        .items = GetItemsFromRange(TRACKER_ITEM_RANDO, RI_SOUL_NPC_ANJU, RI_SOUL_NPC_ZORAS),
+    });
+
     itemTrackerGroupsAvailable.push_back(TrackerGroup{ .name = "Owl Statues",
                                                        .columns = 5,
                                                        .scale = 1.0f,

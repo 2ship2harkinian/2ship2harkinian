@@ -10,6 +10,8 @@
 #include "overlays/effects/ovl_Effect_Ss_Hitmark/z_eff_ss_hitmark.h"
 #include "objects/gameplay_keep/gameplay_keep.h"
 
+#include "2s2h/GameInteractor/GameInteractor.h"
+
 #define FLAGS                                                                                  \
     (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED | \
      ACTOR_FLAG_DRAW_CULLING_DISABLED)
@@ -1140,11 +1142,13 @@ void ObjUm_RanchWaitPathFinished(ObjUm* this, PlayState* play) {
         case OBJUM_PATH_STATE_1:
         case OBJUM_PATH_STATE_FINISH:
             if (CHECK_WEEKEVENTREG(WEEKEVENTREG_31_80)) {
-                CutsceneManager_Stop(this->dyna.actor.csId);
-                play->nextEntrance = ENTRANCE(MILK_ROAD, 5);
-                play->transitionType = TRANS_TYPE_64;
-                gSaveContext.nextTransitionType = TRANS_TYPE_FADE_WHITE;
-                play->transitionTrigger = TRANS_TRIGGER_START;
+                if (GameInteractor_Should(VB_FULL_CREMIA_ESCORT, true, this)) {
+                    CutsceneManager_Stop(this->dyna.actor.csId);
+                    play->nextEntrance = ENTRANCE(MILK_ROAD, 5);
+                    play->transitionType = TRANS_TYPE_64;
+                    gSaveContext.nextTransitionType = TRANS_TYPE_FADE_WHITE;
+                    play->transitionTrigger = TRANS_TRIGGER_START;
+                }
             } else {
                 func_80B79524(this);
             }

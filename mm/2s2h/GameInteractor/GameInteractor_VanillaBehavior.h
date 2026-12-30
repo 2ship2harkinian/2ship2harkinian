@@ -801,11 +801,43 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*ObjUm`
+    VB_FULL_CREMIA_ESCORT,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*EnAl`
+    VB_EN_AL_START_CONVERSATION,
+
+    // #### `result`
+    // ```c
+    // !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)
+    // ```
+    // #### `args`
+    // - None
+    VB_EN_FSN_HAS_BIGGER_BOMB_BAG,
+
+    // #### `result`
+    // ```c
     // false
     // ```
     // #### `args`
     // - None
     VB_EN_FSN_HAS_ITEMS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*ScheduleOutput`
+    VB_EN_GM_START_CONVERSATION,
 
     // #### `result`
     // ```c
@@ -824,6 +856,14 @@ typedef enum {
     // - `*EnGs`
     // - `*PlayState`
     VB_EN_GS_FINISH_OCARINA_ON_RESET,
+
+    // #### `result`
+    // ```c
+    // CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG)
+    // ```
+    // #### `args`
+    // - None
+    VB_EN_SOB1_HAS_BIGGER_BOMB_BAG,
 
     // #### `result`
     // ```c
@@ -1567,6 +1607,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)
+    // ```
+    // #### `args`
+    // - None
+    VB_MOVE_GORMAN_GATES,
+
+    // #### `result`
+    // ```c
     // CHECK_BTN_ALL(controller->press.button, BTN_A) || ...
     // ```
     // #### `args`
@@ -1604,6 +1652,15 @@ typedef enum {
     // #### `args`
     // - None
     VB_MSG_PLAY_INPUT_COUNT_SOUND,
+
+    // #### `result`
+    // ```c
+    //
+    // ```
+    // #### `args`
+    // - `*Actor`
+    // - `s16 itemId`
+    VB_MSG_SCRIPT_CHECK_ITEM,
 
     // #### `result`
     // ```c
@@ -2096,6 +2153,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // SCRIPT_TIME_NOW < SCRIPT_TIME(14, 18)
+    // ```
+    // #### `args`
+    // - None
+    VB_PREVENT_SETUP_MIDNIGHT_MEETING,
+
+    // #### `result`
+    // ```c
     // true
     // ```
     // #### `args`
@@ -2263,6 +2328,14 @@ typedef enum {
     // - `*Player`
     // - `u32` (damage flags)
     VB_SET_PLAYER_CYLINDER_OC_FLAGS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_SET_WINDFISH_FLAGS,
 
     // #### `result`
     // ```c

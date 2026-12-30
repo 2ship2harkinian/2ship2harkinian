@@ -237,6 +237,13 @@ void GeneratePools(RandoSaveInfo& saveInfo, std::vector<RandoCheckId>& checkPool
         }
     }
 
+    // NPC Souls
+    if (saveInfo.randoSaveOptions[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_YES) {
+        for (int i = RI_SOUL_NPC_ANJU; i <= RI_SOUL_NPC_ZORAS; i++) {
+            itemPool.push_back((RandoItemId)i);
+        }
+    }
+
     // Shuffle Time
     if (saveInfo.randoSaveOptions[RO_CLOCK_SHUFFLE] == RO_GENERIC_YES) {
         auto clockShuffleMode = saveInfo.randoSaveOptions[RO_CLOCK_SHUFFLE_PROGRESSIVE];

@@ -319,8 +319,9 @@ void EnFsn_CursorLeftRight(EnFsn* this) {
 
 s16 EnFsn_GetSpecialItemId(void) {
     if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_BOUGHT_CURIOSITY_SHOP_SPECIAL_ITEM) && (CURRENT_DAY == 3)) {
-        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
-            !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)) {
+        if (GameInteractor_Should(VB_EN_FSN_HAS_BIGGER_BOMB_BAG,
+                                  !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
+                                      !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD))) {
             return SI_BOMB_BAG_30_1;
         }
         return SI_MASK_ALL_NIGHT;
@@ -475,8 +476,9 @@ s32 EnFsn_FacingShopkeeperDialogResult(EnFsn* this, PlayState* play) {
                 this->actor.textId = 0x29FB;
             } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_BOUGHT_CURIOSITY_SHOP_SPECIAL_ITEM)) {
                 this->actor.textId = 0x29FF;
-            } else if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
-                       !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)) {
+            } else if (GameInteractor_Should(VB_EN_FSN_HAS_BIGGER_BOMB_BAG,
+                                             !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
+                                                 !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD))) {
                 this->actor.textId = 0x29D7;
             } else {
                 this->actor.textId = 0x29D8;
@@ -909,8 +911,9 @@ void EnFsn_AskBuyOrSell(EnFsn* this, PlayState* play) {
                 case 0x29D2:
                     if (CHECK_WEEKEVENTREG(WEEKEVENTREG_BOUGHT_CURIOSITY_SHOP_SPECIAL_ITEM)) {
                         this->actor.textId = 0x2A01;
-                    } else if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
-                               !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)) {
+                    } else if (GameInteractor_Should(VB_EN_FSN_HAS_BIGGER_BOMB_BAG,
+                                                     !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
+                                                         !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD))) {
                         this->actor.textId = 0x29D3;
                     } else {
                         this->actor.textId = 0x29D4;

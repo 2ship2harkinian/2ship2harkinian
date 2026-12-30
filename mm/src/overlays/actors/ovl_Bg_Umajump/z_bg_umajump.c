@@ -7,6 +7,8 @@
 #include "z_bg_umajump.h"
 #include "assets/objects/object_umajump/object_umajump.h"
 
+#include "GameInteractor/GameInteractor.h"
+
 #define FLAGS 0x00000000
 
 void BgUmajump_Init(Actor* thisx, PlayState* play);
@@ -131,11 +133,12 @@ void BgUmajump_Update(Actor* thisx, PlayState* play) {
         Actor_SetObjectDependency(play, &this->dyna.actor);
 
         if (this->dyna.actor.params == BG_UMAJUMP_TYPE_5) {
-            if (CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) {
+            if (GameInteractor_Should(VB_MOVE_GORMAN_GATES, CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS))) {
                 DynaPolyActor_LoadMesh(play, &this->dyna, &object_umajump_Colheader_001558);
             }
         } else if (this->dyna.actor.params == BG_UMAJUMP_TYPE_6) {
-            if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) {
+            if (!GameInteractor_Should(VB_MOVE_GORMAN_GATES,
+                                       CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS))) {
                 DynaPolyActor_LoadMesh(play, &this->dyna, &object_umajump_Colheader_001558);
             }
         } else if ((this->dyna.actor.params == BG_UMAJUMP_TYPE_4) || (this->dyna.actor.params == BG_UMAJUMP_TYPE_3)) {
@@ -152,11 +155,14 @@ void BgUmajump_Update(Actor* thisx, PlayState* play) {
             this->dyna.actor.update = func_8091A5A0;
         } else if ((this->dyna.actor.params == BG_UMAJUMP_TYPE_5) || (this->dyna.actor.params == BG_UMAJUMP_TYPE_6)) {
             if (this->dyna.actor.params == BG_UMAJUMP_TYPE_5) {
-                if ((this->dyna.bgId == BGACTOR_NEG_ONE) && CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) {
+                if ((this->dyna.bgId == BGACTOR_NEG_ONE) &&
+                    GameInteractor_Should(VB_MOVE_GORMAN_GATES,
+                                          CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS))) {
                     DynaPolyActor_LoadMesh(play, &this->dyna, &object_umajump_Colheader_001558);
                 }
             } else if ((this->dyna.actor.params == BG_UMAJUMP_TYPE_6) && (this->dyna.bgId == BGACTOR_NEG_ONE) &&
-                       (!CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS) ||
+                       (!GameInteractor_Should(VB_MOVE_GORMAN_GATES,
+                                               CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) ||
                         ((gSaveContext.save.day == 2) && (gSaveContext.save.isNight == true) &&
                          ((CURRENT_TIME >= CLOCK_TIME(5, 30)) && (CURRENT_TIME <= CLOCK_TIME(6, 0)))))) {
                 DynaPolyActor_LoadMesh(play, &this->dyna, &object_umajump_Colheader_001558);
@@ -187,18 +193,23 @@ void func_8091A5A0(Actor* thisx, PlayState* play) {
     }
 
     if (this->dyna.actor.params == BG_UMAJUMP_TYPE_5) {
-        if ((this->dyna.bgId == BGACTOR_NEG_ONE) && CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) {
+        if ((this->dyna.bgId == BGACTOR_NEG_ONE) &&
+            GameInteractor_Should(VB_MOVE_GORMAN_GATES, CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS))) {
             DynaPolyActor_LoadMesh(play, &this->dyna, &object_umajump_Colheader_001558);
-        } else if ((this->dyna.bgId != BGACTOR_NEG_ONE) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) {
+        } else if ((this->dyna.bgId != BGACTOR_NEG_ONE) &&
+                   !GameInteractor_Should(VB_MOVE_GORMAN_GATES,
+                                          CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS))) {
             DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, this->dyna.bgId);
         }
     } else if (this->dyna.actor.params == BG_UMAJUMP_TYPE_6) {
         if ((this->dyna.bgId == BGACTOR_NEG_ONE) &&
-            (!CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS) ||
+            (!GameInteractor_Should(VB_MOVE_GORMAN_GATES, CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) ||
              ((gSaveContext.save.day == 2) && (gSaveContext.save.isNight == true) &&
               (CURRENT_TIME >= CLOCK_TIME(5, 30)) && (CURRENT_TIME <= CLOCK_TIME(6, 0))))) {
             DynaPolyActor_LoadMesh(play, &this->dyna, &object_umajump_Colheader_001558);
-        } else if ((this->dyna.bgId != BGACTOR_NEG_ONE) && CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS) &&
+        } else if ((this->dyna.bgId != BGACTOR_NEG_ONE) &&
+                   GameInteractor_Should(VB_MOVE_GORMAN_GATES,
+                                         CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)) &&
                    ((gSaveContext.save.day != 2) || (gSaveContext.save.isNight != true) ||
                     (CURRENT_TIME < CLOCK_TIME(5, 30)) || (CURRENT_TIME > CLOCK_TIME(6, 0)))) {
             DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, this->dyna.bgId);

@@ -7,6 +7,8 @@
 #include "z_en_toto.h"
 #include "2s2h/GameInteractor/GameInteractor.h"
 
+#include <stdio.h>
+
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY)
 
 #define ENTOTO_WEEK_EVENT_FLAGS (CHECK_WEEKEVENTREG(WEEKEVENTREG_50_01) || CHECK_WEEKEVENTREG(WEEKEVENTREG_51_80))
@@ -607,10 +609,12 @@ s32 func_80BA4A00(EnToto* this, PlayState* play) {
             }
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_69);
             if (this->unk2B3 == 0xF) {
-                if (CURRENT_DAY == 1) {
-                    SET_WEEKEVENTREG(WEEKEVENTREG_50_01);
-                } else {
-                    SET_WEEKEVENTREG(WEEKEVENTREG_51_80);
+                if (GameInteractor_Should(VB_SET_WINDFISH_FLAGS, true)) {
+                    if (CURRENT_DAY == 1) {
+                        SET_WEEKEVENTREG(WEEKEVENTREG_50_01);
+                    } else {
+                        SET_WEEKEVENTREG(WEEKEVENTREG_51_80);
+                    }
                 }
             } else {
                 func_80BA402C(this, play);

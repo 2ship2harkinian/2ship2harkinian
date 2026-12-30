@@ -1,6 +1,7 @@
 #include "ActorBehavior.h"
 #include <libultraship/bridge/consolevariablebridge.h>
 #include "2s2h/Rando/Logic/Logic.h"
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 extern "C" {
 #include "variables.h"
@@ -54,4 +55,18 @@ void Rando::ActorBehavior::InitEnTotoBehavior() {
             }
         }
     });
+
+    COND_VB_SHOULD(VB_START_CUTSCENE, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS], {
+        s16* csId = va_arg(args, s16*);
+        Actor* actor = va_arg(args, Actor*);
+
+        if (gPlayState->sceneId == SCENE_MILK_BAR && *csId == 14 && IsNpcSoulMissing(RI_SOUL_NPC_GORMAN)) {
+            *should = false;
+            // "Bravo!!! ..."
+            Message_StartTextbox(gPlayState, 0x2B34, actor);
+        }
+    });
+
+    COND_VB_SHOULD(VB_SET_WINDFISH_FLAGS, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS],
+                   { *should = !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN); });
 }

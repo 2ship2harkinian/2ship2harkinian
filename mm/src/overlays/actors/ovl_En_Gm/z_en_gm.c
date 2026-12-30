@@ -7,6 +7,8 @@
 #include "z_en_gm.h"
 #include "overlays/actors/ovl_En_Door/z_en_door.h"
 
+#include "GameInteractor/GameInteractor.h"
+
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED)
 
 void EnGm_Init(Actor* thisx, PlayState* play);
@@ -958,7 +960,9 @@ s32 func_8094EE84(EnGm* this, PlayState* play) {
         this->unk_3E0 = 0;
         this->msgScriptCallback = NULL;
         this->actor.child = this->unk_268;
-        this->msgScript = EnGm_GetMsgScript(this, play);
+        if (GameInteractor_Should(VB_EN_GM_START_CONVERSATION, true, this)) {
+            this->msgScript = EnGm_GetMsgScript(this, play);
+        }
 
         if ((this->scheduleResult == 5) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_50_01) &&
             !CHECK_WEEKEVENTREG(WEEKEVENTREG_51_80) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_75_02)) {

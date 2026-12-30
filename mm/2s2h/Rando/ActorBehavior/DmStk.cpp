@@ -86,8 +86,11 @@ void Rando::ActorBehavior::InitDmStkBehavior() {
             Matrix_TranslateRotateZYX(&pos, &rot);
 
             auto randoSaveCheck = RANDO_SAVE_CHECKS[RC_CLOCK_TOWER_ROOF_OCARINA];
-            Rando::DrawItem(Rando::ConvertItem(randoSaveCheck.randoItemId, RC_CLOCK_TOWER_ROOF_OCARINA),
-                            RC_CLOCK_TOWER_ROOF_OCARINA, dmStk);
+
+            if (randoSaveCheck.randoItemId < RI_SOUL_NPC_ANJU || randoSaveCheck.randoItemId > RI_SOUL_NPC_ZORAS) {
+                Rando::DrawItem(Rando::ConvertItem(randoSaveCheck.randoItemId, RC_CLOCK_TOWER_ROOF_OCARINA),
+                                RC_CLOCK_TOWER_ROOF_OCARINA, dmStk);
+            }
         }
     });
 

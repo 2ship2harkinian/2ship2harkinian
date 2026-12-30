@@ -1,5 +1,6 @@
 #include "ActorBehavior.h"
 #include <libultraship/bridge/consolevariablebridge.h>
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 extern "C" {
 #include "variables.h"
@@ -80,5 +81,11 @@ void Rando::ActorBehavior::InitEnFsnBehavior() {
         enFsn->actionFunc = EnFsn_ResumeInteraction;
         SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_PRIORITY_MAIL);
         *should = false;
+    });
+
+    COND_VB_SHOULD(VB_EN_FSN_HAS_BIGGER_BOMB_BAG, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS], {
+        if (IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY) || IsNpcSoulMissing(RI_SOUL_NPC_SAKON)) {
+            *should = false;
+        }
     });
 }

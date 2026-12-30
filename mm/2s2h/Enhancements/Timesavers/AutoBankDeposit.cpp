@@ -4,6 +4,7 @@
 #include "2s2h/Rando/Rando.h"
 #include "2s2h/CustomMessage/CustomMessage.h"
 #include "2s2h/CustomItem/CustomItem.h"
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 #define CVAR_NAME "gEnhancements.Timesavers.AutoBankDeposit"
 #define CVAR CVarGetInteger(CVAR_NAME, 0)
@@ -153,7 +154,9 @@ static void HandleWalletOverflow() {
 
 static void RegisterAutoBankDeposit() {
     COND_VB_SHOULD(VB_DISCARD_EXCESS_RUPEES, CVAR, {
-        HandleWalletOverflow();
+        if (!IS_RANDO || !RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] || !IsNpcSoulMissing(RI_SOUL_NPC_BANK_TELLER)) {
+            HandleWalletOverflow();
+        }
 
         if (gSaveContext.rupeeAccumulator == 0) {
             *should = true;

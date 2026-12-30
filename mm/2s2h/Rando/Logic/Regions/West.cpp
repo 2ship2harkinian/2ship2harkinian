@@ -13,13 +13,13 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .events = {
             // TODO: Should this be a check?
-            EVENT(RE_ACCESS_SEAHORSE, RANDO_EVENTS[RE_ACCESS_PIRATE_PICTURE] && HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
+            EVENT(RE_ACCESS_SEAHORSE, HAS_NPC_SOUL(FISHERMAN) && RANDO_EVENTS[RE_ACCESS_PIRATE_PICTURE] && HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
         },
     };
     Regions[RR_GREAT_BAY_COAST_COW_GROTTO] = RandoRegion{ .name = "Great Bay Coast Cow Grotto", .sceneId = SCENE_KAKUSIANA,
         .checks = {
-            CHECK(RC_GREAT_BAY_COAST_COW_BACK, CAN_PLAY_SONG(EPONA)),
-            CHECK(RC_GREAT_BAY_COAST_COW_FRONT, CAN_PLAY_SONG(EPONA)),
+            CHECK(RC_GREAT_BAY_COAST_COW_BACK, HAS_NPC_SOUL(COWS) && CAN_PLAY_SONG(EPONA)),
+            CHECK(RC_GREAT_BAY_COAST_COW_FRONT, HAS_NPC_SOUL(COWS) && CAN_PLAY_SONG(EPONA)),
             CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_GRASS_01, true),
             CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_GRASS_02, true),
             CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_GRASS_03, true),
@@ -92,9 +92,9 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_GRASS_70, true),
             CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_GRASS_71, true),
             CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_GRASS_72, true),
-            CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_BUTTERFLY_01, HAS_ITEM(ITEM_DEKU_STICK)),
-            CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_BUTTERFLY_02, HAS_ITEM(ITEM_DEKU_STICK)),
-            CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_BUTTERFLY_03, HAS_ITEM(ITEM_DEKU_STICK)),
+            CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_BUTTERFLY_01, HAS_NPC_SOUL(BUTTERFLIES) && HAS_ITEM(ITEM_DEKU_STICK)),
+            CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_BUTTERFLY_02, HAS_NPC_SOUL(BUTTERFLIES) && HAS_ITEM(ITEM_DEKU_STICK)),
+            CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_BUTTERFLY_03, HAS_NPC_SOUL(BUTTERFLIES) && HAS_ITEM(ITEM_DEKU_STICK)),
             CHECK(RC_ENEMY_DROP_GIANT_BEE, CAN_USE_PROJECTILE && CanKillEnemy(ACTOR_EN_BEE)), // In a beehive
             CHECK(RC_GREAT_BAY_COAST_COW_GROTTO_BEEHIVE, CAN_USE_PROJECTILE),
         },
@@ -127,7 +127,7 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_GREAT_BAY_COAST] = RandoRegion{ .sceneId = SCENE_30GYOSON,
         .checks = {
-            CHECK(RC_GREAT_BAY_COAST_MIKAU, CAN_USE_ABILITY(SWIM) && CAN_PLAY_SONG(HEALING)),
+            CHECK(RC_GREAT_BAY_COAST_MIKAU, HAS_NPC_SOUL(MIKAU) && CAN_USE_ABILITY(SWIM) && CAN_PLAY_SONG(HEALING)),
             CHECK(RC_GREAT_BAY_COAST_POT_03, true),
             CHECK(RC_GREAT_BAY_COAST_POT_04, true),
             CHECK(RC_GREAT_BAY_COAST_GRASS_01, true),
@@ -135,8 +135,8 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_GREAT_BAY_COAST_GRASS_03, true),
             CHECK(RC_GREAT_BAY_COAST_GRASS_04, true),
             CHECK(RC_GREAT_BAY_COAST_GRASS_05, true),
-            CHECK(RC_GREAT_BAY_COAST_BUTTERFLY_01, HAS_ITEM(ITEM_DEKU_STICK)),
-            CHECK(RC_GREAT_BAY_COAST_BUTTERFLY_02, HAS_ITEM(ITEM_DEKU_STICK)),
+            CHECK(RC_GREAT_BAY_COAST_BUTTERFLY_01, HAS_NPC_SOUL(BUTTERFLIES) && HAS_ITEM(ITEM_DEKU_STICK)),
+            CHECK(RC_GREAT_BAY_COAST_BUTTERFLY_02, HAS_NPC_SOUL(BUTTERFLIES) && HAS_ITEM(ITEM_DEKU_STICK)),
             CHECK(RC_GREAT_BAY_COAST_TREE_02, true),
             CHECK(RC_GREAT_BAY_COAST_TREE_03, true),
             CHECK(RC_GREAT_BAY_COAST_TREE_04, true),
@@ -172,8 +172,8 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_GREAT_BAY_COAST_POT_11, true),
             CHECK(RC_GREAT_BAY_COAST_POT_12, true),
             CHECK(RC_GREAT_BAY_COAST_LAB_SIGN, true),
-            CHECK(RC_GREAT_BAY_COAST_TINGLE_MAP_01, (HAS_ITEM(ITEM_BOW) || HAS_ITEM(ITEM_HOOKSHOT)) && CAN_AFFORD(RC_GREAT_BAY_COAST_TINGLE_MAP_01)),
-            CHECK(RC_GREAT_BAY_COAST_TINGLE_MAP_02, (HAS_ITEM(ITEM_BOW) || HAS_ITEM(ITEM_HOOKSHOT)) && CAN_AFFORD(RC_GREAT_BAY_COAST_TINGLE_MAP_02)),
+            CHECK(RC_GREAT_BAY_COAST_TINGLE_MAP_01, HAS_NPC_SOUL(TINGLE) && (HAS_ITEM(ITEM_BOW) || HAS_ITEM(ITEM_HOOKSHOT)) && CAN_AFFORD(RC_GREAT_BAY_COAST_TINGLE_MAP_01)),
+            CHECK(RC_GREAT_BAY_COAST_TINGLE_MAP_02, HAS_NPC_SOUL(TINGLE) && (HAS_ITEM(ITEM_BOW) || HAS_ITEM(ITEM_HOOKSHOT)) && CAN_AFFORD(RC_GREAT_BAY_COAST_TINGLE_MAP_02)),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(MARINE_RESEARCH_LAB, 0),          ENTRANCE(GREAT_BAY_COAST, 7), true),
@@ -182,7 +182,7 @@ static RegisterShipInitFunc initFunc([]() {
             CONNECTION(RR_GREAT_BAY_COAST, CAN_USE_ABILITY(SWIM)),
         },
         .events = {
-            EVENT(RE_ACCESS_PICTOGRAPH_TINGLE, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
+            EVENT(RE_ACCESS_PICTOGRAPH_TINGLE, HAS_NPC_SOUL(TINGLE) && HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
         },
         .oneWayEntrances = {
             ENTRANCE(GREAT_BAY_COAST, 11), // From Song of Soaring
@@ -190,7 +190,7 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_GREAT_BAY_COAST_MINIGAME_PLATFORMS] = RandoRegion{ .sceneId = SCENE_30GYOSON,
         .checks = {
-            CHECK(RC_GREAT_BAY_COAST_FISHERMAN_MINIGAME, RANDO_EVENTS[RE_CLEARED_GREAT_BAY_TEMPLE] && (HAS_ITEM(ITEM_HOOKSHOT)) && (BETWEEN(TIME_DAY1_AM_07_00, TIME_NIGHT1_AM_04_00) || BETWEEN(TIME_DAY2_AM_07_00, TIME_NIGHT2_AM_04_00) || BETWEEN(TIME_DAY3_AM_07_00, TIME_NIGHT3_AM_04_00))),
+            CHECK(RC_GREAT_BAY_COAST_FISHERMAN_MINIGAME, HAS_NPC_SOUL(FISHERMAN) && RANDO_EVENTS[RE_CLEARED_GREAT_BAY_TEMPLE] && (HAS_ITEM(ITEM_HOOKSHOT)) && (BETWEEN(TIME_DAY1_AM_07_00, TIME_NIGHT1_AM_04_00) || BETWEEN(TIME_DAY2_AM_07_00, TIME_NIGHT2_AM_04_00) || BETWEEN(TIME_DAY3_AM_07_00, TIME_NIGHT3_AM_04_00))),
             CHECK(RC_GREAT_BAY_COAST_TREE_01, true),
         },
         .connections = {
@@ -239,7 +239,7 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_MARINE_RESEARCH_LAB] = RandoRegion{ .sceneId = SCENE_LABO,
         .checks = {
-            CHECK(RC_GREAT_BAY_COAST_NEW_WAVE_BOSSA_NOVA, CAN_BE_ZORA && HAS_ITEM(ITEM_OCARINA_OF_TIME) && RANDO_EVENTS[RE_ACCESS_ZORA_EGG] >= 7),
+            CHECK(RC_GREAT_BAY_COAST_NEW_WAVE_BOSSA_NOVA, HAS_NPC_SOUL(MARINE_RESEARCHER) && CAN_BE_ZORA && HAS_ITEM(ITEM_OCARINA_OF_TIME) && RANDO_EVENTS[RE_ACCESS_ZORA_EGG] >= 7),
             CHECK(RC_GREAT_BAY_COAST_MARINE_LAB_FISH_PIECE_OF_HEART, HAS_BOTTLE && CAN_ACCESS(FISH)),
         },
         .exits = { //     TO                                         FROM
@@ -293,8 +293,8 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_WATERFALL_RAPIDS] = RandoRegion{ .sceneId = SCENE_35TAKI,
         .checks = {
-            CHECK(RC_WATERFALL_RAPIDS_BEAVER_RACE_01, CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)),
-            CHECK(RC_WATERFALL_RAPIDS_BEAVER_RACE_02, CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)),
+            CHECK(RC_WATERFALL_RAPIDS_BEAVER_RACE_01, HAS_NPC_SOUL(BEAVERS) && CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)),
+            CHECK(RC_WATERFALL_RAPIDS_BEAVER_RACE_02, HAS_NPC_SOUL(BEAVERS) && CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(ZORA_CAPE, 4),                    ENTRANCE(WATERFALL_RAPIDS, 0), true),
@@ -317,7 +317,7 @@ static RegisterShipInitFunc initFunc([]() {
             CONNECTION(RR_ZORA_CAPE, CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)),
         },
         .events = {
-            EVENT(RE_ACCESS_PICTOGRAPH_LULU, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
+            EVENT(RE_ACCESS_PICTOGRAPH_LULU, HAS_ITEM(ITEM_PICTOGRAPH_BOX) && HAS_NPC_SOUL(LULU)),
         },
         .oneWayEntrances = {
             ENTRANCE(ZORA_CAPE, 6), // From Song of Soaring
@@ -366,7 +366,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_ZORA_CAPE_WATERFALL_PIECE_OF_HEART,   CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)),
             CHECK(RC_ZORA_CAPE_NEAR_BEAVERS_POT_01,        true),
             CHECK(RC_ZORA_CAPE_NEAR_BEAVERS_POT_02,        true),
-            CHECK(RC_ZORA_CAPE_POT_GAME_REWARD,            CAN_BE_ZORA || (CAN_BE_GORON && HAS_ITEM(ITEM_POWDER_KEG))),
+            CHECK(RC_ZORA_CAPE_POT_GAME_REWARD,            HAS_NPC_SOUL(ZORAS) && (CAN_BE_ZORA || (CAN_BE_GORON && HAS_ITEM(ITEM_POWDER_KEG)))),
             CHECK(RC_ZORA_CAPE_TREE_01,                    true),
             CHECK(RC_ZORA_CAPE_TREE_02,                    true),
             CHECK(RC_ZORA_CAPE_TREE_03,                    HAS_ITEM(ITEM_HOOKSHOT)),
@@ -391,7 +391,7 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_ZORA_HALL_EVANS_ROOM] = RandoRegion{ .name = "Evan's Room", .sceneId = SCENE_BANDROOM,
         .checks = {
-            CHECK(RC_ZORA_HALL_EVANS_PIECE_OF_HEART,        (canPlaySong(OCARINA_SONG_EVAN_PART1) && canPlaySong(OCARINA_SONG_EVAN_PART2))),
+            CHECK(RC_ZORA_HALL_EVANS_PIECE_OF_HEART,        HAS_NPC_SOUL(EVAN) && (canPlaySong(OCARINA_SONG_EVAN_PART1) && canPlaySong(OCARINA_SONG_EVAN_PART2))),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(ZORA_HALL, 4),                    ENTRANCE(ZORA_HALL_ROOMS, 3), true),
@@ -404,15 +404,15 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_ZORA_HALL_LULUS_ROOM] = RandoRegion{ .name = "Lulu's Room", .sceneId = SCENE_BANDROOM,
         .checks = {
-            CHECK(RC_ZORA_HALL_SCRUB_DEED,           Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON),
-            CHECK(RC_ZORA_HALL_SCRUB_PIECE_OF_HEART, Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON && CAN_BE_DEKU),
-            CHECK(RC_ZORA_HALL_SCRUB_POTION_REFILL,  CAN_BE_ZORA),
+            CHECK(RC_ZORA_HALL_SCRUB_DEED,           HAS_NPC_SOUL(BUSINESS_SCRUBS) && Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON),
+            CHECK(RC_ZORA_HALL_SCRUB_PIECE_OF_HEART, HAS_NPC_SOUL(BUSINESS_SCRUBS) && Flags_GetRandoInf(RANDO_INF_OBTAINED_DEED_MOUNTAIN) && CAN_BE_GORON && CAN_BE_DEKU),
+            CHECK(RC_ZORA_HALL_SCRUB_POTION_REFILL,  HAS_NPC_SOUL(BUSINESS_SCRUBS) && CAN_BE_ZORA),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(ZORA_HALL, 3),                    ENTRANCE(ZORA_HALL_ROOMS, 2), true),
         },
         .events = {
-            EVENT(RE_ACCESS_GREEN_POTION_REFILL, CAN_BE_ZORA),
+            EVENT(RE_ACCESS_GREEN_POTION_REFILL, HAS_NPC_SOUL(BUSINESS_SCRUBS) && CAN_BE_ZORA),
         },
     };
     Regions[RR_ZORA_HALL_MIKAUS_ROOM] = RandoRegion{ .name = "Mikau's Room", .sceneId = SCENE_BANDROOM,
@@ -422,9 +422,9 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_ZORA_HALL_SHOP] = RandoRegion{ .name = "Shop", .sceneId = SCENE_BANDROOM,
         .checks = {
-            CHECK(RC_ZORA_SHOP_ITEM_01, CAN_AFFORD(RC_ZORA_SHOP_ITEM_01)),
-            CHECK(RC_ZORA_SHOP_ITEM_02, CAN_AFFORD(RC_ZORA_SHOP_ITEM_02)),
-            CHECK(RC_ZORA_SHOP_ITEM_03, CAN_AFFORD(RC_ZORA_SHOP_ITEM_03)),
+            CHECK(RC_ZORA_SHOP_ITEM_01, HAS_NPC_SOUL(SHOPKEEPER_ZORA) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_01)),
+            CHECK(RC_ZORA_SHOP_ITEM_02, HAS_NPC_SOUL(SHOPKEEPER_ZORA) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_02)),
+            CHECK(RC_ZORA_SHOP_ITEM_03, HAS_NPC_SOUL(SHOPKEEPER_ZORA) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_03)),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(ZORA_HALL, 2),                    ENTRANCE(ZORA_HALL_ROOMS, 5), true),
@@ -432,18 +432,18 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_ZORA_HALL] = RandoRegion{ .sceneId = SCENE_33ZORACITY,
         .checks = {
-            CHECK(RC_ZORA_HALL_LULU_PHOTO_BAD, CAN_BE_ZORA && CAN_ACCESS(PICTOGRAPH_LULU)),
-            CHECK(RC_ZORA_HALL_LULU_PHOTO_GOOD, CAN_BE_ZORA && CAN_ACCESS(PICTOGRAPH_LULU)),
-            CHECK(RC_ZORA_HALL_SCENE_LIGHTS, CAN_USE_MAGIC_ARROW(FIRE)),
+            CHECK(RC_ZORA_HALL_LULU_PHOTO_BAD, HAS_NPC_SOUL(ZORAS) && CAN_BE_ZORA && CAN_ACCESS(PICTOGRAPH_LULU)),
+            CHECK(RC_ZORA_HALL_LULU_PHOTO_GOOD, HAS_NPC_SOUL(ZORAS) && CAN_BE_ZORA && CAN_ACCESS(PICTOGRAPH_LULU)),
+            CHECK(RC_ZORA_HALL_SCENE_LIGHTS, HAS_NPC_SOUL(ZORAS) && CAN_USE_MAGIC_ARROW(FIRE)),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(ZORA_CAPE, 1),                    ENTRANCE(ZORA_HALL, 0), CAN_BE_ZORA && CAN_USE_ABILITY(SWIM)), // Front entrance
             EXIT(ENTRANCE(ZORA_CAPE, 2),                    ENTRANCE(ZORA_HALL, 1), true), // Back entrance
             EXIT(ENTRANCE(ZORA_HALL_ROOMS, 5),              ENTRANCE(ZORA_HALL, 2), true), // To Shop
-            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 2),              ENTRANCE(ZORA_HALL, 3), CAN_BE_ZORA), // To Lulu's Room
-            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 3),              ENTRANCE(ZORA_HALL, 4), CAN_BE_ZORA), // To Evan's Room
-            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 1),              ENTRANCE(ZORA_HALL, 5), CAN_BE_ZORA), // To Japas's Room
-            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 0),              ENTRANCE(ZORA_HALL, 6), CAN_BE_ZORA), // To Mikaus's Room
+            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 2),              ENTRANCE(ZORA_HALL, 3), HAS_NPC_SOUL(ZORAS) && CAN_BE_ZORA), // To Lulu's Room
+            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 3),              ENTRANCE(ZORA_HALL, 4), HAS_NPC_SOUL(ZORAS) && CAN_BE_ZORA), // To Evan's Room
+            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 1),              ENTRANCE(ZORA_HALL, 5), HAS_NPC_SOUL(ZORAS) && CAN_BE_ZORA), // To Japas's Room
+            EXIT(ENTRANCE(ZORA_HALL_ROOMS, 0),              ENTRANCE(ZORA_HALL, 6), HAS_NPC_SOUL(ZORAS) && CAN_BE_ZORA), // To Mikaus's Room
         },
     };
 }, {});

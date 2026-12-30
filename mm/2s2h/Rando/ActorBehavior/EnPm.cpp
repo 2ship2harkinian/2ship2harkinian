@@ -1,5 +1,6 @@
 #include "ActorBehavior.h"
 #include <libultraship/bridge/consolevariablebridge.h>
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 extern "C" {
 #include "variables.h"
@@ -40,6 +41,16 @@ void Rando::ActorBehavior::InitEnPmBehavior() {
                 default:
                     break;
             }
+        }
+    });
+
+    COND_VB_SHOULD(VB_MSG_SCRIPT_CHECK_ITEM, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS], {
+        Actor* actor = va_arg(args, Actor*);
+        u16 item = va_arg(args, u16);
+
+        // The postman can't deliver the letter if Madame Aroma doesn't exist.
+        if (actor->id == ACTOR_EN_PM && item == ITEM_LETTER_MAMA) {
+            *should = !IsNpcSoulMissing(RI_SOUL_NPC_MADAME_AROMA);
         }
     });
 }

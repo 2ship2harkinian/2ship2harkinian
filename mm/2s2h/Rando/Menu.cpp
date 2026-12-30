@@ -74,6 +74,7 @@ std::vector<int32_t> incompatibleWithVanilla = {
     RO_SHUFFLE_BOSS_SOULS,
     RO_SHUFFLE_SWIM,
     RO_SHUFFLE_ENEMY_SOULS,
+    RO_SHUFFLE_NPC_SOULS,
     RO_SHUFFLE_OCARINA_BUTTONS,
     RO_PLENTIFUL_ITEMS,
     RO_ADDITIONAL_ITEMS,
@@ -465,6 +466,7 @@ static RegisterShipInitFunc refreshMetricsInit(RefreshMetrics, {
                                                                    "gRando.Options.RO_SHUFFLE_GOLD_SKULLTULAS",
                                                                    "gRando.Options.RO_SHUFFLE_GRASS_DROPS",
                                                                    "gRando.Options.RO_SHUFFLE_HIVE_DROPS",
+                                                                   "gRando.Options.RO_SHUFFLE_NPC_SOULS",
                                                                    "gRando.Options.RO_SHUFFLE_OCARINA_BUTTONS",
                                                                    "gRando.Options.RO_SHUFFLE_OWL_STATUES",
                                                                    "gRando.Options.RO_SHUFFLE_POT_DROPS",
@@ -1263,6 +1265,10 @@ static void DrawItemPoolTab() {
                      "Adds the \"souls\" of regular enemies to the item pool. An enemy will be "
                      "immune to damage until its corresponding soul has been obtained.",
                      RI_SOUL_ENEMY_WOLFOS - RI_SOUL_ENEMY_ALIEN + 1);
+    ItemPoolCheckbox("NPC Souls", RO_SHUFFLE_NPC_SOULS,
+                     "Adds the \"souls\" of all NPCs to the item pool. An NPC will not spawn until its corresponding "
+                     "soul has been obtained.",
+                     RI_SOUL_NPC_ZORAS - RI_SOUL_NPC_ANJU + 1);
     UIWidgets::EndCard();
 
     UIWidgets::BeginCard("itemPoolTime");

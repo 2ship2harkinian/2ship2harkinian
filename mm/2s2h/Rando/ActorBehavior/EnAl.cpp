@@ -1,12 +1,16 @@
 #include "ActorBehavior.h"
 #include <libultraship/bridge/consolevariablebridge.h>
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 extern "C" {
 #include "variables.h"
+#include "overlays/actors/ovl_En_Al/z_en_al.h"
+
 void Player_SetupTalk(PlayState* play, Player* player);
 s32 Player_SetupWaitForPutAway(PlayState* play, Player* player, AfterPutAwayFunc afterPutAwayFunc);
 void func_80848250(PlayState* play, Player* player);
 void Player_StartTalking(PlayState* play, Actor* actor);
+MsgScript* EnAl_GetMsgScript(EnAl* enAl, PlayState* play);
 }
 
 static std::vector<u8> skipCmds = {};
@@ -64,6 +68,21 @@ void Rando::ActorBehavior::InitEnAlBehavior() {
                 skipCmds.erase(skipCmds.begin());
                 *should = false;
             }
+        }
+    });
+
+    COND_VB_SHOULD(VB_EN_AL_START_CONVERSATION, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS], {
+        EnAl* enAl = va_arg(args, EnAl*);
+        u8 scheduleResult = enAl->scheduleResult;
+        if (scheduleResult == 3) {
+            // Talking to Gorman and Toto.
+            *should = !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN) && !IsNpcSoulMissing(RI_SOUL_NPC_TOTO);
+        }
+        if (!*should) {
+            // Before/After Gorman dialogue
+            enAl->scheduleResult = 1;
+            enAl->msgScript = EnAl_GetMsgScript(enAl, gPlayState);
+            enAl->scheduleResult = scheduleResult;
         }
     });
 }

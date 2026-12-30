@@ -67,6 +67,12 @@ std::vector<RandoItemId> GetComputedStartingItems(RandoSaveInfo& randoSaveInfo) 
         }
     }
 
+    if (randoSaveInfo.randoSaveOptions[RO_SHUFFLE_NPC_SOULS] != RO_GENERIC_YES) {
+        for (int i = RI_SOUL_NPC_ANJU; i <= RI_SOUL_NPC_ZORAS; i++) {
+            startingItems.push_back((RandoItemId)i);
+        }
+    }
+
     if (randoSaveInfo.randoSaveOptions[RO_SHUFFLE_OCARINA_BUTTONS] != RO_GENERIC_YES) {
         for (int i = RI_OCARINA_BUTTON_A; i <= RI_OCARINA_BUTTON_C_UP; i++) {
             startingItems.push_back((RandoItemId)i);

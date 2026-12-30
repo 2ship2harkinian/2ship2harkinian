@@ -1,5 +1,6 @@
 #include "ActorBehavior.h"
 #include <libultraship/bridge/consolevariablebridge.h>
+#include "Rando/ActorBehavior/NpcSouls.h"
 
 extern "C" {
 #include "variables.h"
@@ -49,6 +50,12 @@ void Rando::ActorBehavior::InitEnAnBehavior() {
                 skipCmds.erase(skipCmds.begin());
                 *should = false;
             }
+        }
+    });
+
+    COND_VB_SHOULD(VB_PREVENT_SETUP_MIDNIGHT_MEETING, IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS], {
+        if (IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) || IsNpcSoulMissing(RI_SOUL_NPC_POSTMAN)) {
+            *should = true;
         }
     });
 }

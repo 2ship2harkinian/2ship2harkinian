@@ -10,7 +10,7 @@ static RegisterShipInitFunc initFunc([]() {
     Regions[RR_WOODFALL_TEMPLE_BOSS_KEY_ROOM] = RandoRegion{ .name = "Boss Key Room", .sceneId = SCENE_MITURIN,
         .checks = {
             CHECK(RC_WOODFALL_TEMPLE_BOSS_KEY_CHEST, CanKillEnemy(ACTOR_EN_PAMETFROG)),
-            CHECK(RC_WOODFALL_TEMPLE_GEKKO_FROG, CanKillEnemy(ACTOR_EN_PAMETFROG) && HAS_ITEM(ITEM_MASK_DON_GERO)),
+            CHECK(RC_WOODFALL_TEMPLE_GEKKO_FROG, CanKillEnemy(ACTOR_EN_PAMETFROG) && HAS_ITEM(ITEM_MASK_DON_GERO) && HAS_NPC_SOUL(FROGS)),
             CHECK(RC_WOODFALL_TEMPLE_MINIBOSS_ROOM_POT_01, CanKillEnemy(ACTOR_EN_PAMETFROG)),
             CHECK(RC_WOODFALL_TEMPLE_MINIBOSS_ROOM_POT_02, CanKillEnemy(ACTOR_EN_PAMETFROG)),
             CHECK(RC_WOODFALL_TEMPLE_MINIBOSS_ROOM_POT_03, CanKillEnemy(ACTOR_EN_PAMETFROG)),
@@ -90,7 +90,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(WOODFALL, 3),                     ENTRANCE(WOODFALL_TEMPLE, 2), true),
         },
         .events = {
-            EVENT(RE_ACCESS_DEKU_PRINCESS,  CAN_USE_SWORD),
+            EVENT(RE_ACCESS_DEKU_PRINCESS,  CAN_USE_SWORD && HAS_NPC_SOUL(DEKU_PRINCESS)),
         },
         .oneWayEntrances = {
             ENTRANCE(WOODFALL_TEMPLE, 1), // From boss room
