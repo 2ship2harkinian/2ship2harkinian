@@ -1277,6 +1277,10 @@ extern "C" void Graph_ProcessGfxCommands(Gfx* commands) {
 
 float divisor_num = 0.0f;
 
+extern "C" int32_t GfxGetCurrentGameTick() {
+    return gPlayState != nullptr ? static_cast<int32_t>(gPlayState->gameplayFrames) : 0;
+}
+
 // Batch a coordinate to have its depth read later by OTRGetPixelDepth
 extern "C" void OTRGetPixelDepthPrepare(float x, float y) {
     // Invert the Y value to match the origin values used in the renderer

@@ -6189,6 +6189,9 @@ void Interface_Dpad_DrawAmmoCount(PlayState* play, s16 button, s16 alpha) {
         }
 
         gDPPipeSync(OVERLAY_DISP++);
+        //! @bug Same missing gDPSetEnvColor as in Interface_DrawAmmoCount. The D-pad ammo counts
+        //! will be drawn with the last env color set prior to obtaining magic.
+        GameInteractor_Should(VB_SET_BUTTON_ENV_COLOR, false);
 
         if (((i == ITEM_BOW) && (AMMO(i) == CUR_CAPACITY(UPG_QUIVER))) ||
             ((i == ITEM_BOMB) && (AMMO(i) == CUR_CAPACITY(UPG_BOMB_BAG))) ||

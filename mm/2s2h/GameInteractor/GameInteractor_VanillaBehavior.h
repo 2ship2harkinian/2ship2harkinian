@@ -1081,6 +1081,14 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - None
+    VB_GIVE_POT_GAME_REWARD,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `*EnMaYto`
     VB_GIVE_ROMANI_MASK,
 
@@ -2024,6 +2032,14 @@ typedef enum {
     // #### `args`
     // - None
     VB_PLAYER_UPDATE_BOTTLE_HELD,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_PLAYER_START_TALKING,
 
     // #### `result`
     // ```c
