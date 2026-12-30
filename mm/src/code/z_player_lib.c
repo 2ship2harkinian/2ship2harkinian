@@ -3771,7 +3771,6 @@ s32 func_80128640(PlayState* play, Player* player, Gfx* dlist) {
         if (GameInteractor_Should(VB_DRAW_BOTTLE_GLASS, true)) {
             gSPDisplayList(POLY_XLU_DISP++, gBottleGlassDL);
         }
-        
 
         Matrix_Pop();
 
