@@ -24,6 +24,18 @@ void EndEnFsnDialogue(EnFsn* actor) {
     actor->actionFunc = EnFsn_ResumeInteraction;
 }
 
+static RandoSaveCheck* waitingCheck;
+
+void modified_EnFsn_GiveItem(EnFsn* enFsn, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    if (waitingCheck->cycleObtained && !(player->stateFlags1 & PLAYER_STATE1_20000000)) {
+        EndEnFsnDialogue(enFsn);
+        Player_UpdateBottleHeld(play, player, ITEM_BOTTLE, PLAYER_IA_BOTTLE_EMPTY);
+        enFsn->actor.textId = 0;
+        enFsn->flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+    }
+}
+
 void Rando::ActorBehavior::InitEnFsnBehavior() {
     COND_VB_SHOULD(VB_GIVE_ITEM_FROM_OFFER, IS_RANDO, {
         GetItemId* item = va_arg(args, GetItemId*);
@@ -56,6 +68,33 @@ void Rando::ActorBehavior::InitEnFsnBehavior() {
                      */
                     if (randoCheckId == RC_CURIOSITY_SHOP_SPECIAL_ITEM) {
                         Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_RECEIVED_ALL_NIGHT_MASK);
+                    }
+                }
+            } else {
+                // Handle rupees given for bottle contents
+                RandoCheckId randoCheckId = RC_UNKNOWN;
+                switch (*item) {
+                    case GI_RUPEE_BLUE:
+                        randoCheckId = RC_CURIOSITY_SHOP_RUPEE_005;
+                        break;
+                    case GI_RUPEE_RED:
+                        randoCheckId = RC_CURIOSITY_SHOP_RUPEE_020;
+                        break;
+                    case GI_RUPEE_PURPLE:
+                        randoCheckId = RC_CURIOSITY_SHOP_RUPEE_050;
+                        break;
+                    case GI_RUPEE_HUGE:
+                        randoCheckId = RC_CURIOSITY_SHOP_RUPEE_200;
+                        break;
+                }
+                if (randoCheckId != RC_UNKNOWN) {
+                    RandoSaveCheck& randoSaveCheck = RANDO_SAVE_CHECKS[randoCheckId];
+                    if (randoSaveCheck.shuffled && !randoSaveCheck.cycleObtained) {
+                        *should = false;
+                        randoSaveCheck.eligible = true;
+                        enFsn->actionFunc = modified_EnFsn_GiveItem;
+                        // Used to determine when to pop the player back into conversation.
+                        waitingCheck = &randoSaveCheck;
                     }
                 }
             }

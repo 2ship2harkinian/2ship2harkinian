@@ -776,11 +776,16 @@ inline bool CanKillEnemy(ActorId EnemyId) {
             return ((CAN_USE_SWORD || HAS_ITEM(ITEM_HOOKSHOT) || CAN_BE_ZORA || CAN_BE_GORON ||
                      (CAN_BE_DEKU && HAS_MAGIC)) &&
                     CAN_USE_MAGIC_ARROW(LIGHT));
+        case ACTOR_EN_POH: // Poe
+            return (CAN_USE_SWORD || CAN_USE_PROJECTILE || CAN_USE_EXPLOSIVE || HAS_ITEM(ITEM_DEKU_STICK) ||
+                    CAN_BE_GORON || CAN_BE_ZORA || (CAN_BE_DEKU && HAS_MAGIC));
         default: // Incorrect actor ID inputed.
             assert(false);
             return false;
     }
 }
+
+#define CAN_SPAWN_GOSSIP_FAIRY (CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA))
 
 } // namespace Logic
 

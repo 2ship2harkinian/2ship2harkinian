@@ -140,6 +140,9 @@ static RegisterShipInitFunc initFunc([]() {
         .connections = {
             CONNECTION(RR_GREAT_BAY_TEMPLE_WATER_WHEEL_ROOM,  true),
         },
+        .events = {
+            EVENT(RE_ACCESS_FAIRY, true),
+        },
     };
     Regions[RR_GREAT_BAY_TEMPLE_GEKKO] = RandoRegion{ .sceneId = SCENE_SEA,
         .checks = {

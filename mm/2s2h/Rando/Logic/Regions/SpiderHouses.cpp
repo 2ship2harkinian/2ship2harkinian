@@ -302,6 +302,7 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .events = {
             EVENT(RE_ACCESS_BUGS, true),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
         },
     };
 }, {});
