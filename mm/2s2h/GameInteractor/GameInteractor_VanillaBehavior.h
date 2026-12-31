@@ -629,6 +629,17 @@ typedef enum {
     // ```c
     // true
     // ```
+    // Whether a pause page draws its 15 sections. A handler that draws the page itself sets this to false.
+    // #### `args`
+    // - `**Gfx` (`&gfx`)
+    // - `*Vtx` (the sections' vertices)
+    // - `*TexturePtr` (the sections' textures)
+    VB_DRAW_PAUSE_PAGE_SECTIONS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
     // #### `args`
     // - `*EnSlime`
     VB_DRAW_SLIME_BODY_ITEM,
@@ -1048,6 +1059,14 @@ typedef enum {
     // #### `args`
     // - None
     VB_GIVE_PENDANT_OF_MEMORIES_FROM_KAFEI,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_GIVE_POT_GAME_REWARD,
 
     // #### `result`
     // ```c
@@ -1989,6 +2008,14 @@ typedef enum {
     // #### `args`
     // - `*Actor`
     VB_PLAYER_CUTSCENE_ACTION,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_PLAYER_START_TALKING,
 
     // #### `result`
     // ```c

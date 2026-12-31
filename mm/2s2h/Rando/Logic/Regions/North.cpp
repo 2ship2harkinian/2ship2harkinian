@@ -15,7 +15,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(MOUNTAIN_VILLAGE_WINTER, 3),      ENTRANCE(GORON_GRAVERYARD, 0), true),
         },
         .events = {
-            EVENT(RE_ACCESS_HOT_SPRING_WATER, CAN_BE_GORON),
+            EVENT(RE_ACCESS_GORON_HOT_SPRING_WATER, CAN_BE_GORON),
             EVENT(RE_ACCESS_SPRING_WATER, CAN_BE_GORON),
         },
     };
@@ -133,6 +133,9 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_GORON_VILLAGE_SMALL_SNOWBALL_10, true),
             CHECK(RC_GORON_VILLAGE_SMALL_SNOWBALL_11, true),
             CHECK(RC_GORON_VILLAGE_SMALL_SNOWBALL_12, true),
+            CHECK(RC_GORON_VILLAGE_POWDER_KEG_SIGN,   true),
+            CHECK(RC_GORON_VILLAGE_GORON_SHRINE_SIGN, true),
+            CHECK(RC_GORON_VILLAGE_LONE_PEAK_SIGN,    true),
             CHECK(RC_ENEMY_DROP_TEKTITE, CanKillEnemy(ACTOR_EN_TITE)),
         },
         .exits = { //     TO                                         FROM
@@ -197,7 +200,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(MOUNTAIN_VILLAGE_WINTER, 1),      ENTRANCE(MOUNTAIN_SMITHY, 0), true),
         },
         .events = {
-            EVENT(RE_ACCESS_SMITHY, (RANDO_EVENTS[RE_CLEARED_SNOWHEAD_TEMPLE] || CAN_USE_MAGIC_ARROW(FIRE) || (HAS_BOTTLE && CAN_ACCESS(HOT_SPRING_WATER))) && (FIRST_DAY() || SECOND_DAY())),
+            EVENT(RE_ACCESS_SMITHY, (RANDO_EVENTS[RE_CLEARED_SNOWHEAD_TEMPLE] || CAN_USE_MAGIC_ARROW(FIRE) || (HAS_BOTTLE && (CAN_ACCESS(GORON_HOT_SPRING_WATER) || (CAN_ACCESS(WELL_HOT_SPRING_WATER) && CAN_PLAY_SONG(SOARING) && CAN_OWL_WARP(OWL_WARP_MOUNTAIN_VILLAGE))))) && (FIRST_DAY() || SECOND_DAY())),
         },
     };
     Regions[RR_MOUNTAIN_VILLAGE_TUNNEL_GROTTO] = RandoRegion{ .name = "Mountain Village Tunnel Grotto", .sceneId = SCENE_KAKUSIANA,
@@ -302,6 +305,11 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_MOUNTAIN_VILLAGE_SMALL_SNOWBALL_09, true),
             CHECK(RC_MOUNTAIN_VILLAGE_SMALL_SNOWBALL_10, HAS_ITEM(ITEM_LENS_OF_TRUTH) && HAS_MAGIC),
             CHECK(RC_MOUNTAIN_VILLAGE_SMALL_SNOWBALL_11, HAS_ITEM(ITEM_LENS_OF_TRUTH) && HAS_MAGIC),
+            CHECK(RC_MOUNTAIN_VILLAGE_SMITHY_SIGN,        true),
+            CHECK(RC_MOUNTAIN_VILLAGE_BRIDGE_SIGN,        true),
+            CHECK(RC_MOUNTAIN_VILLAGE_SNOWHEAD_SIGN,      true),
+            CHECK(RC_MOUNTAIN_VILLAGE_WATER_SIGN,         true),
+            CHECK(RC_MOUNTAIN_VILLAGE_GORON_VILLAGE_SIGN, true),
             CHECK(RC_ENEMY_DROP_GUAY, RANDO_EVENTS[RE_CLEARED_SNOWHEAD_TEMPLE] && CanKillEnemy(ACTOR_EN_CROW)),
             CHECK(RC_ENEMY_DROP_GIANT_BEE, CanKillEnemy(ACTOR_EN_BEE) && RANDO_EVENTS[RE_CLEARED_SNOWHEAD_TEMPLE]),
             CHECK(RC_ENEMY_DROP_BOE, CanKillEnemy(ACTOR_EN_MKK) && RANDO_EVENTS[RE_CLEARED_SNOWHEAD_TEMPLE]),
@@ -332,7 +340,8 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(PATH_TO_GORON_VILLAGE_WINTER, 0), ENTRANCE(GROTTOS, 5), true),
         },
         .events = {
-            EVENT(RE_ACCESS_HOT_SPRING_WATER, true),
+            EVENT(RE_ACCESS_GORON_HOT_SPRING_WATER, true),
+            EVENT(RE_ACCESS_SPRING_WATER, true),
         },
     };
     Regions[RR_PATH_TO_GORON_VILLAGE_RAMP_GROTTO] = RandoRegion{ .name = "Path to Goron Village Ramp Grotto", .sceneId = SCENE_KAKUSIANA,
@@ -364,7 +373,7 @@ static RegisterShipInitFunc initFunc([]() {
     Regions[RR_PATH_TO_GORON_VILLAGE] = RandoRegion{ .sceneId = SCENE_17SETUGEN,
         .checks = {
             // TODO : Add Spring only checks.
-            CHECK(RC_PATH_TO_GORON_VILLAGE_LULLABY_INTRO, CAN_BE_GORON && (CAN_USE_MAGIC_ARROW(FIRE) || (CAN_ACCESS(HOT_SPRING_WATER) && HAS_BOTTLE))),
+            CHECK(RC_PATH_TO_GORON_VILLAGE_LULLABY_INTRO, CAN_BE_GORON && (CAN_USE_MAGIC_ARROW(FIRE) || ((CAN_ACCESS(GORON_HOT_SPRING_WATER) || (CAN_ACCESS(WELL_HOT_SPRING_WATER) && CAN_PLAY_SONG(SOARING) && CAN_OWL_WARP(OWL_WARP_MOUNTAIN_VILLAGE))) && HAS_BOTTLE))),
             CHECK(RC_TWIN_ISLANDS_TINGLE_MAP_01,          CAN_USE_PROJECTILE && CAN_AFFORD(RC_TWIN_ISLANDS_TINGLE_MAP_01)),
             CHECK(RC_TWIN_ISLANDS_TINGLE_MAP_02,          CAN_USE_PROJECTILE && CAN_AFFORD(RC_TWIN_ISLANDS_TINGLE_MAP_02)),
             CHECK(RC_TWIN_ISLANDS_UNDERWATER_CHEST_01,    CAN_BE_ZORA && CAN_USE_ABILITY(SWIM) && RANDO_EVENTS[RE_CLEARED_SNOWHEAD_TEMPLE]),
@@ -410,6 +419,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_TWIN_ISLANDS_TREE_01, true),
             CHECK(RC_TWIN_ISLANDS_TREE_02, true),
             CHECK(RC_TWIN_ISLANDS_TREE_03, CAN_BE_GORON || CAN_HOOK_SCARECROW),
+            CHECK(RC_TWIN_ISLANDS_SLOPE_SIGN, CAN_BE_GORON),
             CHECK(RC_ENEMY_DROP_GUAY, RANDO_EVENTS[RE_CLEARED_SNOWHEAD_TEMPLE] && CanKillEnemy(ACTOR_EN_CROW)),
             CHECK(RC_ENEMY_DROP_WOLFOS, CanKillEnemy(ACTOR_EN_WF)),
             CHECK(RC_ENEMY_DROP_TEKTITE, CanKillEnemy(ACTOR_EN_TITE)),
@@ -439,7 +449,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_SMALL_SNOWBALL_03, true),
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_TREE_01, true),
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_TREE_02, true),
-            CHECK(RC_ENEMY_DROP_TEKTITE, CanKillEnemy(ACTOR_EN_TITE)),
+            CHECK(RC_ENEMY_DROP_TEKTITE, CanKillEnemy(ACTOR_EN_TITE) && (IS_DAY() || (CanKillEnemy(ACTOR_OBJ_SNOWBALL) && IS_NIGHT()))),
             CHECK(RC_ENEMY_DROP_BOE, CanKillEnemy(ACTOR_EN_MKK) && IS_NIGHT()), // Night only
             CHECK(RC_ENEMY_DROP_WOLFOS, CanKillEnemy(ACTOR_OBJ_SNOWBALL) && CanKillEnemy(ACTOR_EN_WF) && SECOND_DAY()), // Day 2 only
             CHECK(RC_ENEMY_DROP_SNAPPER, CanKillEnemy(ACTOR_OBJ_SNOWBALL) && CanKillEnemy(ACTOR_EN_KAME) && FINAL_DAY()), // Day 3 only
@@ -466,6 +476,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_SMALL_SNOWBALL_04, true),
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_TREE_03, true),
             CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_TREE_04, true),
+            CHECK(RC_PATH_TO_MOUNTAIN_VILLAGE_SIGN,    true),
             CHECK(RC_ENEMY_DROP_BOE, CanKillEnemy(ACTOR_EN_MKK) && IS_NIGHT()), // Night only
             CHECK(RC_ENEMY_DROP_WOLFOS, CanKillEnemy(ACTOR_OBJ_SNOWBALL) && CanKillEnemy(ACTOR_EN_WF) && SECOND_DAY()), // Day 2 only
             CHECK(RC_ENEMY_DROP_SNAPPER, CanKillEnemy(ACTOR_OBJ_SNOWBALL) && CanKillEnemy(ACTOR_EN_KAME) && FINAL_DAY()), // Day 3 only
@@ -506,6 +517,7 @@ static RegisterShipInitFunc initFunc([]() {
     Regions[RR_PATH_TO_SNOWHEAD_LOWER] = RandoRegion{ .sceneId = SCENE_14YUKIDAMANOMITI,
         .checks = {
             CHECK(RC_PATH_TO_SNOWHEAD_TREE_04, true),
+            CHECK(RC_PATH_TO_SNOWHEAD_LOWER_SIGN, true),
             CHECK(RC_ENEMY_DROP_KEESE, CanKillEnemy(ACTOR_EN_FIREFLY)),
         },
         .exits = { //     TO                                         FROM
@@ -537,6 +549,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_PATH_TO_SNOWHEAD_TREE_01, true),
             CHECK(RC_PATH_TO_SNOWHEAD_TREE_02, true),
             CHECK(RC_PATH_TO_SNOWHEAD_TREE_03, true),
+            CHECK(RC_PATH_TO_SNOWHEAD_UPPER_SIGN, true),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(SNOWHEAD, 0),                     ENTRANCE(PATH_TO_SNOWHEAD, 1), true),
@@ -561,6 +574,7 @@ static RegisterShipInitFunc initFunc([]() {
             CHECK(RC_SNOWHEAD_SMALL_SNOWBALL_02, true),
             CHECK(RC_SNOWHEAD_SMALL_SNOWBALL_03, true),
             CHECK(RC_SNOWHEAD_SMALL_SNOWBALL_04, true),
+            CHECK(RC_SNOWHEAD_SIGN,              true),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(PATH_TO_SNOWHEAD, 1),             ENTRANCE(SNOWHEAD, 0), true),
