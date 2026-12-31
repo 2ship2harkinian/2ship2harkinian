@@ -25,6 +25,9 @@ static RegisterShipInitFunc initFunc([]() {
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(IKANA_GRAVEYARD, 4),                       ONE_WAY_EXIT, true),
         },
+        .events = {
+            EVENT(RE_ACCESS_BIG_POE, CanKillEnemy(ACTOR_EN_BIGPO)),
+        },
         .oneWayEntrances = {
             ENTRANCE(DAMPES_HOUSE, 0), // Day 3 grave
         }
@@ -167,7 +170,7 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .events = {
             EVENT(RE_ACCESS_BLUE_POTION_REFILL, CUR_UPG_VALUE(UPG_WALLET) >= 1),
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
         },
     };
     Regions[RR_IKANA_CANYON_UPPER] = RandoRegion{ .name = "Upper", .sceneId = SCENE_IKANA,
@@ -195,7 +198,7 @@ static RegisterShipInitFunc initFunc([]() {
             CONNECTION(RR_IKANA_CANYON_LOWER, true),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, true),
             EVENT(RE_ACCESS_PICTOGRAPH_TINGLE, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
         },
         .oneWayEntrances = {
@@ -327,7 +330,7 @@ static RegisterShipInitFunc initFunc([]() {
             CONNECTION(RR_ROAD_TO_IKANA_ABOVE_LEDGE, HAS_ITEM(ITEM_HOOKSHOT) && (HAS_ITEM(ITEM_MASK_GARO) || HAS_ITEM(ITEM_MASK_GIBDO))),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY || CAN_HOOK_SCARECROW),
         },
     };
     Regions[RR_ROAD_TO_IKANA_FIELD_SIDE] = RandoRegion{ .name = "Field Side", .sceneId = SCENE_IKANAMAE,
@@ -468,6 +471,8 @@ static RegisterShipInitFunc initFunc([]() {
             CONNECTION(RR_SECRET_SHRINE_ENTRANCE, true),
         },
         .events = {
+            // Need to be able bottle the fairy
+            EVENT(RE_ACCESS_FAIRY, CAN_USE_ABILITY(SWIM) && CAN_BE_ZORA),
             // TODO: Allow opting in to health checks
             EVENT(RE_SECRET_SHRINE_DINOLFOS, /* CHECK_MAX_HP(4) && */ CanKillEnemy(ACTOR_EN_DINOFOS)),
             EVENT(RE_SECRET_SHRINE_WIZZROBE, /* CHECK_MAX_HP(8) && */ CanKillEnemy(ACTOR_EN_WIZ)),
@@ -519,7 +524,10 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .connections = {
             CONNECTION(RR_STONE_TOWER_INVERTED_LOWER, true),
-        }
+        },
+        .events = {
+            EVENT(RE_ACCESS_FAIRY, true),
+        },
     };
     Regions[RR_STONE_TOWER_MIDDLE] = RandoRegion{ .name = "Middle", .sceneId = SCENE_F40,
         .checks = {
@@ -542,6 +550,9 @@ static RegisterShipInitFunc initFunc([]() {
             CONNECTION(RR_STONE_TOWER_BOTTOM, HAS_ITEM(ITEM_HOOKSHOT) && CAN_PLAY_SONG(ELEGY) && CAN_BE_GORON && CAN_BE_ZORA),
             CONNECTION(RR_STONE_TOWER_UPPER, HAS_ITEM(ITEM_HOOKSHOT)),
         },
+        .events = {
+            EVENT(RE_ACCESS_FAIRY, CAN_HOOK_SCARECROW),
+        }
     };
     // TODO: Probably need to split this up to account for entrance rando later
     Regions[RR_STONE_TOWER_TOP] = RandoRegion{ .name = "Top", .sceneId = SCENE_F40,
@@ -559,6 +570,9 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .connections = {
             CONNECTION(RR_STONE_TOWER_UPPER, HAS_ITEM(ITEM_HOOKSHOT)),
+        },
+        .events = {
+            EVENT(RE_ACCESS_FAIRY, true),
         },
         .oneWayEntrances = {
             ENTRANCE(STONE_TOWER, 3), // From Song of Soaring
@@ -581,6 +595,9 @@ static RegisterShipInitFunc initFunc([]() {
         .connections = {
             CONNECTION(RR_STONE_TOWER_MIDDLE, HAS_ITEM(ITEM_HOOKSHOT)),
             CONNECTION(RR_STONE_TOWER_TOP, HAS_ITEM(ITEM_HOOKSHOT))
+        },
+        .events = {
+            EVENT(RE_ACCESS_FAIRY, CAN_HOOK_SCARECROW),
         },
     };
 }, {});

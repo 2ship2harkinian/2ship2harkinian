@@ -80,6 +80,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(DEKU_PALACE, 9),                  ENTRANCE(GROTTOS, 12), true),
         },
         .events = {
+            EVENT(RE_ACCESS_FAIRY, HAS_ITEM(ITEM_DEKU_STICK)),
             EVENT(RE_ACCESS_MAGIC_MUSHROOM, HAS_ITEM(ITEM_MASK_SCENTS)),
         },
     };
@@ -308,7 +309,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(SWAMP_SHOOTING_GALLERY, 0),       ENTRANCE(ROAD_TO_SOUTHERN_SWAMP, 2), BEFORE(TIME_NIGHT1_PM_10_00) || BETWEEN(TIME_DAY2_AM_06_00, TIME_NIGHT2_PM_10_00) || BETWEEN(TIME_DAY3_AM_06_00, TIME_NIGHT3_PM_10_00)),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
             EVENT(RE_ACCESS_PICTOGRAPH_TINGLE, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
             EVENT(RE_ACCESS_SPRING_WATER, true),
         },
@@ -386,6 +387,7 @@ static RegisterShipInitFunc initFunc([]() {
     		CONNECTION(RR_SOUTHERN_SWAMP_NEAR_WOODS, CAN_TRAVERSE_WAIST_DEEP_WATER),
         },
         .events = {
+            EVENT(RE_ACCESS_FAIRY, true),
             EVENT(RE_ACCESS_MAGIC_MUSHROOM, HAS_ITEM(ITEM_MASK_SCENTS)),
             EVENT(RE_ACCESS_SPRING_WATER, true),
             EVENT(RE_ACCESS_BEANS_REFILL, CAN_BE_DEKU && HAS_ITEM(ITEM_MAGIC_BEANS)),
@@ -476,7 +478,7 @@ static RegisterShipInitFunc initFunc([]() {
     		CONNECTION(RR_SOUTHERN_SWAMP_NORTH, CAN_TRAVERSE_WAIST_DEEP_WATER),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
             EVENT(RE_ACCESS_MAGIC_MUSHROOM, HAS_ITEM(ITEM_MASK_SCENTS)),
             EVENT(RE_ACCESS_SPRING_WATER, true),
             EVENT(RE_ACCESS_PICTOGRAPH_SWAMP_GENERIC, HAS_ITEM(ITEM_PICTOGRAPH_BOX)),
@@ -589,6 +591,9 @@ static RegisterShipInitFunc initFunc([]() {
         },
         .connections = {
             CONNECTION(RR_WOODFALL, CAN_BE_DEKU),
+        },
+        .events = {
+            EVENT(RE_ACCESS_FAIRY, true),
         },
         .oneWayEntrances = {
             ENTRANCE(WOODFALL, 4), // From Song of Soaring

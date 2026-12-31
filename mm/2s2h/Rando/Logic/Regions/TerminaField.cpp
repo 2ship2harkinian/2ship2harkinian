@@ -125,6 +125,8 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(TERMINA_FIELD, 0),                ENTRANCE(GROTTOS, 17), true),
         },
         .events = {
+            EVENT(RE_ACCESS_FAIRY, HAS_ITEM(ITEM_DEKU_STICK)),
+            EVENT(RE_ACCESS_MILK_REFILL, CAN_PLAY_SONG(EPONA)),
             EVENT(RE_ACCESS_MAGIC_MUSHROOM, HAS_ITEM(ITEM_MASK_SCENTS)),
         },
     };
@@ -146,7 +148,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(TERMINA_FIELD, 0),                ENTRANCE(GROTTOS, 1), true),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
             EVENT(RE_ACCESS_MAGIC_MUSHROOM, HAS_ITEM(ITEM_MASK_SCENTS)),
             // TODO: gSaveContext.save.saveInfo.unk_EA0 for gossip stone check
         },
@@ -156,7 +158,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(TERMINA_FIELD, 0),                ENTRANCE(GROTTOS, 3), true),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
             // TODO: gSaveContext.save.saveInfo.unk_EA0 for gossip stone check
         },
     };
@@ -177,7 +179,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(TERMINA_FIELD, 0),                ENTRANCE(GROTTOS, 0), true),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY || HAS_ITEM(ITEM_DEKU_STICK)),
             EVENT(RE_ACCESS_MAGIC_MUSHROOM, HAS_ITEM(ITEM_MASK_SCENTS)),
             // TODO: gSaveContext.save.saveInfo.unk_EA0 for gossip stone check
         },
@@ -194,7 +196,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(TERMINA_FIELD, 0),                ENTRANCE(GROTTOS, 2), true),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY),
             EVENT(RE_ACCESS_MAGIC_MUSHROOM, HAS_ITEM(ITEM_MASK_SCENTS)),
             // TODO: gSaveContext.save.saveInfo.unk_EA0 for gossip stone check
         },
@@ -610,7 +612,10 @@ static RegisterShipInitFunc initFunc([]() {
             CONNECTION(RR_ASTRAL_OBSERVATORY_OUTSIDE, CAN_BE_DEKU),
         },
         .events = {
-            EVENT(RE_ACCESS_FAIRY, CAN_PLAY_SONG(HEALING) || CAN_PLAY_SONG(EPONA) || CAN_PLAY_SONG(STORMS)),
+            // Currently, the pillar pot fairy drops as an item that requires bean plant to reach. After this item has
+            // been collected, the fairy that spawns will tend towards Link's Y value if the pot can be broken. If
+            // fairies in containers are changed in the future, this needs to be revisited.
+            EVENT(RE_ACCESS_FAIRY, CAN_SPAWN_GOSSIP_FAIRY || HAS_ITEM(ITEM_DEKU_STICK) || CAN_GROW_BEAN_PLANT),
         },
     };
 }, {});
