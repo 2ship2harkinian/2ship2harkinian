@@ -24,6 +24,18 @@ void EndEnFsnDialogue(EnFsn* actor) {
     actor->actionFunc = EnFsn_ResumeInteraction;
 }
 
+static RandoSaveCheck* waitingCheck;
+
+void modified_EnFsn_GiveItem(EnFsn* enFsn, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    if (waitingCheck->cycleObtained && !(player->stateFlags1 & PLAYER_STATE1_20000000)) {
+        EndEnFsnDialogue(enFsn);
+        Player_UpdateBottleHeld(play, player, ITEM_BOTTLE, PLAYER_IA_BOTTLE_EMPTY);
+        enFsn->actor.textId = 0;
+        enFsn->flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+    }
+}
+
 void Rando::ActorBehavior::InitEnFsnBehavior() {
     COND_VB_SHOULD(VB_GIVE_ITEM_FROM_OFFER, IS_RANDO, {
         GetItemId* item = va_arg(args, GetItemId*);
@@ -80,7 +92,9 @@ void Rando::ActorBehavior::InitEnFsnBehavior() {
                     if (randoSaveCheck.shuffled && !randoSaveCheck.cycleObtained) {
                         *should = false;
                         randoSaveCheck.eligible = true;
-                        // TODO: immediately give rando item, but still continue the conversation.
+                        enFsn->actionFunc = modified_EnFsn_GiveItem;
+                        // Used to determine when to pop the player back into conversation.
+                        waitingCheck = &randoSaveCheck;
                     }
                 }
             }
