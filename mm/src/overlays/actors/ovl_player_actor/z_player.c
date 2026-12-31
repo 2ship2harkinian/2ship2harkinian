@@ -13517,6 +13517,8 @@ void Player_Destroy(Actor* thisx, PlayState* play) {
     func_80831454(this);
 }
 
+#include "2s2h/Enhancements/Camera/MouseCamera.h"
+
 s32 Ship_HandleFirstPersonAiming(PlayState* play, Player* this, s32 arg2) {
     s16 var_s0;
     s32 stickX = 0;
@@ -13561,10 +13563,20 @@ s32 Ship_HandleFirstPersonAiming(PlayState* play, Player* this, s32 arg2) {
     stickX = CLAMP(stickX, -60, 60);
     stickY = CLAMP(stickY, -60, 60);
 
+    // Mouse aim: added straight to the angles, so it is not limited by the stick range
+    f32 mouseX = 0.0f;
+    f32 mouseY = 0.0f;
+    bool mouseEnabled = CVarGetInteger("gEnhancements.Camera.Mouse.Enable", 0);
+    MouseCamera_GetDelta(&mouseX, &mouseY);
+    mouseX *= -GameInteractor_InvertControl(GI_INVERT_FIRST_PERSON_RIGHT_STICK_X);
+    mouseY *= -GameInteractor_InvertControl(GI_INVERT_FIRST_PERSON_RIGHT_STICK_Y);
+    gyroX += CLAMP(mouseX, -8000.0f, 8000.0f);
+    gyroY += CLAMP(mouseY, -8000.0f, 8000.0f);
+
     if (!func_800B7128(this) && !func_8082EF20(this) && !arg2) { // First person without weapon
         var_s0 = stickY * 0xF0;
         if (CVarGetInteger("gEnhancements.Camera.FirstPerson.DisableFirstPersonAutoCenterView", 0) ||
-            CVarGetInteger("gEnhancements.Camera.FirstPerson.GyroEnabled", 0)) {
+            CVarGetInteger("gEnhancements.Camera.FirstPerson.GyroEnabled", 0) || mouseEnabled) {
             this->actor.focus.rot.x += var_s0 * 0.1f;
         } else {
             Math_SmoothStepToS(&this->actor.focus.rot.x, var_s0, 0xE, 0xFA0, 0x1E);

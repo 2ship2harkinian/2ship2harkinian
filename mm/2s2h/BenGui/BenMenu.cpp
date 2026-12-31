@@ -904,6 +904,22 @@ void BenMenu::AddEnhancements() {
         .Options(CheckboxOptions().Tooltip(
             "Enables free look camera control.\nNote: You must remap C buttons off of the right "
             "stick in the controller config menu, and map the camera stick to the right stick."));
+    AddWidget(path, "Mouse Camera", WIDGET_CVAR_CHECKBOX)
+        .CVar("gEnhancements.Camera.Mouse.Enable")
+        .Callback([](WidgetInfo& info) {
+            bool mouse = CVarGetInteger("gEnhancements.Camera.Mouse.Enable", 0) ||
+                         (CVarGetInteger("gSettings.EnableMouse", 0) && CVarGetInteger("gSettings.AutoCaptureMouse", 1));
+            Ship::Context::GetRawInstance()->GetWindow()->SetAutoCaptureMouse(mouse);
+        })
+        .Options(CheckboxOptions().Tooltip(
+            "Move the camera with the mouse. Third person needs Free Look enabled; first person aiming works "
+            "without it. The mouse is captured when the menu closes (F2 releases it)."));
+    AddWidget(path, "Mouse Sensitivity X: %.2f", WIDGET_CVAR_SLIDER_FLOAT)
+        .CVar("gEnhancements.Camera.Mouse.SensitivityX")
+        .Options(FloatSliderOptions().Format("%.2f").Min(0.1f).Max(5.0f).DefaultValue(1.0f));
+    AddWidget(path, "Mouse Sensitivity Y: %.2f", WIDGET_CVAR_SLIDER_FLOAT)
+        .CVar("gEnhancements.Camera.Mouse.SensitivityY")
+        .Options(FloatSliderOptions().Format("%.2f").Min(0.1f).Max(5.0f).DefaultValue(1.0f));
     AddWidget(path, "Camera Distance: %d", WIDGET_CVAR_SLIDER_INT)
         .CVar("gEnhancements.Camera.FreeLook.MaxCameraDistance")
         .PreFunc([](WidgetInfo& info) { info.isHidden = mBenMenu->disabledMap.at(DISABLE_FOR_FREE_LOOK_OFF).active; })
