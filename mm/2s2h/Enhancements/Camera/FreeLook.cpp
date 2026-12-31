@@ -2,6 +2,7 @@
 #include "2s2h/GameInteractor/GameInteractor.h"
 #include "2s2h/ShipInit.hpp"
 #include "CameraUtils.h"
+#include "MouseCamera.h"
 
 extern "C" {
 #include "macros.h"
@@ -104,6 +105,12 @@ bool Camera_FreeLook(Camera* camera) {
     yaw += yawDiff * GameInteractor_InvertControl(GI_INVERT_CAMERA_RIGHT_STICK_X);
     pitch += pitchDiff * -GameInteractor_InvertControl(GI_INVERT_CAMERA_RIGHT_STICK_Y);
 
+    f32 mouseX, mouseY;
+    if (MouseCamera_GetDelta(&mouseX, &mouseY)) {
+        yaw -= mouseX * GameInteractor_InvertControl(GI_INVERT_CAMERA_RIGHT_STICK_X);
+        pitch += mouseY * -GameInteractor_InvertControl(GI_INVERT_CAMERA_RIGHT_STICK_Y);
+    }
+
     s16 maxPitch = DEG_TO_BINANG(CVarGetFloat("gEnhancements.Camera.FreeLook.MaxPitch", 72.0f));
     s16 minPitch = DEG_TO_BINANG(CVarGetFloat("gEnhancements.Camera.FreeLook.MinPitch", -49.0f));
 
@@ -122,7 +129,7 @@ bool Camera_FreeLook(Camera* camera) {
 
     // Setup new camera angle based on the calculations from stick inputs
     eyeAdjustment.r = camera->dist;
-    eyeAdjustment.yaw = yaw;
+    eyeAdjustment.yaw = (s16)(s32)yaw; // wrap around on fast mouse flicks
     eyeAdjustment.pitch = pitch;
 
     *eyeNext = OLib_AddVecGeoToVec3f(at, &eyeAdjustment);
@@ -155,6 +162,10 @@ bool Camera_CanFreeLook(Camera* camera) {
     f32 camX = sCamPlayState->state.input[0].cur.right_stick_x * 10.0f;
     f32 camY = sCamPlayState->state.input[0].cur.right_stick_y * 10.0f;
     if (!sCanFreeLook && (fabsf(camX) >= 15.0f || fabsf(camY) >= 15.0f)) {
+        sCanFreeLook = true;
+    }
+    f32 mouseX, mouseY;
+    if (!sCanFreeLook && MouseCamera_GetDelta(&mouseX, &mouseY) && (fabsf(mouseX) + fabsf(mouseY) >= 60.0f)) {
         sCanFreeLook = true;
     }
     // Pressing Z will "Reset" Camera
