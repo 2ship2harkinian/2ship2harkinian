@@ -1040,6 +1040,9 @@ void BenMenu::AddEnhancements() {
     AddWidget(path, "Hookshot Anywhere", WIDGET_CVAR_CHECKBOX)
         .CVar("gCheats.HookshotAnywhere")
         .Options(CheckboxOptions().Tooltip("Allows most surfaces to be hookshot-able."));
+    AddWidget(path, "Hookshot Elegy Statues", WIDGET_CVAR_CHECKBOX)
+        .CVar("gCheats.HookshotElegyStatues")
+        .Options(CheckboxOptions().Tooltip("Allows Elegy of Emptiness statues to be hookshot-able."));
     AddWidget(path, "Moon Jump on L", WIDGET_CVAR_CHECKBOX)
         .CVar("gCheats.MoonJumpOnL")
         .Options(CheckboxOptions().Tooltip("Holding L makes you float into the air."));
