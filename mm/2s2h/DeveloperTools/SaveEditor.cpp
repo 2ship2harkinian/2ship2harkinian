@@ -8,6 +8,7 @@
 #include "2s2h/BenGui/Notification.h"
 #include "2s2h/Rando/Spoiler/Spoiler.h"
 #include "2s2h/ShipUtils.h"
+#include "2s2h/SaveManager/SaveManager.h"
 
 #include "interface/icon_item_dungeon_static/icon_item_dungeon_static.h"
 #include "archives/icon_item_24_static/icon_item_24_static_yar.h"
@@ -47,6 +48,7 @@ void EnTest4_GetBellTimeOnDay3(EnTest4* thisx);
 void EnTest4_GetBellTimeAndShrinkScreenBeforeDay3(EnTest4* thisx, PlayState* play);
 }
 
+bool byteSwapExport = true;
 bool safeMode = true;
 constexpr float INV_GRID_WIDTH = 46.0f;
 constexpr float INV_GRID_HEIGHT = 58.0f;
@@ -367,6 +369,18 @@ void DrawTempleClears() {
     ImGui::Columns(1);
 }
 
+void DrawSaveExport() {
+    UIWidgets::Checkbox("Byte Swap", &byteSwapExport);
+    UIWidgets::Tooltip("Enable if your target platform uses byteswapped saves.");
+    ImGui::SameLine();
+    if (UIWidgets::Button("Export Save As Binary",
+                          { .size = UIWidgets::Sizes::Inline, .color = UIWidgets::Colors::Gray })) {
+        BinarySaveExporter(byteSwapExport);
+    }
+    UIWidgets::Tooltip(
+        "Generates a .fla save from at most two valid 2ship2harkinian saves. Not compatible with Pause Menu Saves.");
+}
+
 void DrawGeneralTab() {
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 3.0f);
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(8.0f, 8.0f));
@@ -618,6 +632,11 @@ void DrawGeneralTab() {
     // Card 6: Temple Progress
     UIWidgets::BeginCard("progressCard");
     DrawTempleClears();
+    UIWidgets::EndCard();
+
+    // Card 7: Save Export
+    UIWidgets::BeginCard("exportCard");
+    DrawSaveExport();
     UIWidgets::EndCard();
 
     UIWidgets::EndCardLayout();
